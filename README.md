@@ -88,6 +88,15 @@ python3 -m http.server 8777 --directory outputs/listening
 
 ### Putting it online
 
+**Just want to see the site?** The built copy `outputs/site/` is committed (the rest of `outputs/` and `data/` are not), so
+no `.venv`, models or photos are needed. From the repo root:
+
+```bash
+python3 -m http.server 8778 --directory outputs/site    # then open http://localhost:8778 (test: /test.html)
+```
+
+To rebuild it after changing the pipeline or the pages, follow the steps below and commit the new `outputs/site/`.
+
 `outputs/listening/` is for local use (WAV audio, ~270 MB). For a public link, build the small copy:
 
 ```bash

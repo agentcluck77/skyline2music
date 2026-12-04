@@ -3,6 +3,7 @@ data/
 .ipynb_checkpoints/
 __pycache__/
 .env
-outputs/
+outputs/*
+!outputs/site/
 .venv/
 .claude/launch.json

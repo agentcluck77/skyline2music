@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>skyline2music - melodies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+ :root{--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e3e8;--navy:#1d3557;--orange:#e4572e;--bg:#f6f6f8}
+ *{box-sizing:border-box} body{margin:0;font:15px/1.5 Lato,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+ main{max-width:1120px;margin:0 auto;padding:36px 20px 80px}
+ h1{font-size:26px;margin:0 0 4px} .mute{color:var(--mute)} a{color:var(--navy)}
+ .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:var(--mute)}
+ .legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+ section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:22px 0}
+ .head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+ .head h2{margin:0;font-size:20px}
+ nav{position:sticky;top:0;z-index:5;background:rgba(246,246,248,.94);backdrop-filter:blur(6px);margin:14px -20px 0;padding:10px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+ nav .grp{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;margin:2px 0}
+ nav a{text-decoration:none} nav a:hover{text-decoration:underline}
+ section{scroll-margin-top:calc(var(--navh, 64px) + 10px)}
+ .chips{display:flex;gap:6px;flex-wrap:wrap}
+ .chip{font-size:12px;background:#f0f1f4;border-radius:999px;padding:2px 10px;color:#3a3a3c}
+ .chip b{font-weight:600}
+ .stage{position:relative;line-height:0;border-radius:10px;overflow:hidden;cursor:crosshair}
+ .stage canvas{width:100%;display:block}
+ .stage canvas.ph{position:absolute;inset:0;height:100%;pointer-events:none}
+ .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+ button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+ button:hover{border-color:#b9bcc6}
+ button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+ .time{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute)}
+ .roll{margin-top:6px}
+ .rl{font-size:12.5px;color:var(--mute);margin:2px 0 2px 2px}
+ .rl b{color:var(--ink);font-weight:600}
+ .roll canvas{width:100%;display:block;cursor:pointer;border-radius:6px}
+ .roll.dim{opacity:.5} .roll.dim:hover{opacity:.8}
+ footer{margin-top:30px;font-size:13px}
+</style></head><body><main>
+<h1>Skyline → melody</h1>
+<div class="mute">
+  <p>
+    <b>v4</b> (newest): the v3 outline melody arranged as music: phrases that end at sky gaps and valleys, one chord per bar with a bass line, notes on a beat, and a mode and tempo measured from the photo (sky colour → mode: grey = minor, vivid blue = bright; jaggedness → tempo).
+  </p>
+  <p>
+    <b>v3</b>: the lead traces the top edge of the skyline, one note per outline segment, landmarks held; buildings hidden below the outline play a quiet accompaniment.
+  </p>
+  <p>
+    <b>v2</b>: one note per building, pitch stretched to C3–C6. <b>naive</b>: a continuous pitch that follows the pixel height.
+  </p>
+</div>
+<nav id="nav"></nav>
+<div class="legend">
+ <span><i style="background:#ffd23f"></i>now playing (lead)</span>
+ <span><i style="background:var(--orange)"></i>landmark (held)</span>
+ <span><i style="background:#58b4e8"></i>now playing (accompaniment)</span>
+ <span><i style="background:var(--navy)"></i>lead</span>
+ <span><i style="background:#7a8fb0"></i>passing note (v4)</span>
+ <span><i style="background:#8d6e63"></i>bass (v4)</span>
+ <span><i style="background:#b8c2cf"></i>accompaniment</span>
+ <span><i style="background:#4c78a8"></i><i style="background:#f2a541"></i><i style="background:#e4572e"></i>v2 far / mid / near</span>
+</div>
+<div id="cities"></div>
+<footer class="mute">Listening test for participants (ratings + photo matching): <a href="test.html">test.html</a> · <a href="credits.html">Photo credits</a></footer>
+</main>
+<script src="viewer/data.js"></script>
+<script>
+const D = window.SKY, VERS = ["v4", "v3", "v2", "naive"];
+const AUDIO = "m4a"; // export_site.py switches this to "m4a" (compressed) for the hosted copy
+const LABELS = "bin.gz"; // ... and this to "bin.gz" (label maps are mostly runs of equal bytes: ~1 MB -> ~10 KB)
+// gzip magic bytes: decompress here unless the host already did (some send .gz with Content-Encoding: gzip)
+const labelMap = buf => { const b = new Uint8Array(buf, 0, 2); return b[0] === 0x1f && b[1] === 0x8b
+  ? new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : buf; };
+const PAL = ["#1f77b4","#ff7f0e","#2ca02c","#d62728","#9467bd","#8c564b","#e377c2","#17becf","#bcbd22","#aec7e8",
+             "#ffbb78","#98df8a","#ff9896","#c5b0d5","#c49c94","#f7b6d2","#9edae5","#dbdb8d"];
+const LAYER = ["#4c78a8", "#f2a541", "#e4572e"];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const label = (c, v) => ({
+  v4: `<b>v4</b> · C ${c.v4.mode}, ${c.v4.bpm} bpm · phrases, chords (bar lines + numerals, bass brown, pad shaded), lead dark, landmark orange`,
+  v3: "<b>v3</b> · C major pentatonic, 120 bpm · lead follows the outline (dark; landmark orange), accompaniment light grey",
+  v2: "<b>v2</b> · every building in left-to-right order (colour = depth layer)",
+  naive: "<b>naive</b> · pitch = pixel height of the skyline, continuous",
+})[v];
+const audio = new Audio();
+let cur = null; // {c, v}
+const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+const vEnd = (c, v) => v === "naive" ? c.naive.end_s : v === "v2" ? Math.max(...c.v2.map(n => n.t1))
+                     : Math.max(...[...c[v].lead, ...c[v].acc, ...(c[v].band || [])].map(n => n.t1));
+
+// ---------------------------------------------------------------- time <-> photo x, per version
+function knots(c, v) {
+  if (v === "v3" || v === "v4") {
+    const k = [[0, 0]];
+    for (const n of c[v].lead) if (!n.passing) k.push([n.t0, n.x0], [n.t1, n.x1]);
+    k.push([vEnd(c, v) + 1.5, c.W]);
+    return k;
+  }
+  if (v === "v2") return [[0, 0], [c.v2_sweep_s, c.W], [vEnd(c, v) + 1.5, c.W]]; // onsets are linear in x
+  return [[0, 0], [c.naive.end_s, c.W], [c.naive.end_s + 1.5, c.W]];
+}
+function interp(k, t, a = 0, b = 1) {
+  if (t <= k[0][a]) return k[0][b];
+  for (let i = 1; i < k.length; i++) if (t <= k[i][a]) {
+    const [p, q] = [k[i - 1], k[i]];
+    return q[a] === p[a] ? q[b] : p[b] + (q[b] - p[b]) * (t - p[a]) / (q[a] - p[a]);
+  }
+  return k[k.length - 1][b];
+}
+function activeNotes(c, v, t) {
+  const on = n => n.t0 <= t && t < n.t1;
+  if (v === "v3" || v === "v4") return [...c[v].lead, ...c[v].acc, ...(c[v].band || [])].filter(on);
+  if (v === "v2") return c.v2.filter(on);
+  return [];
+}
+
+// ---------------------------------------------------------------- photo
+function paint(c, active) {
+  const mode = c.mode, P = c.photo, out = c.img.data, N = c.w * c.h;
+  const act = new Set(active);
+  // look-up tables: [r, g, b, alpha, brightness]
+  const segL = new Array(256).fill(null), bldL = new Array(256).fill(null);
+  if (mode === "v3" || mode === "v4") {
+    c[mode].lead.forEach(n => { if (!segL[n.seg] || act.has(n)) segL[n.seg] = act.has(n)
+        ? [...rgb(n.landmark ? "#e4572e" : "#ffd23f"), .45, 1.15] : [...rgb(PAL[(n.seg - 1) % PAL.length]), .42, .62]; });
+    c[mode].acc.forEach(n => bldL[n.bld + 1] = act.has(n) ? [...rgb("#58b4e8"), .5, 1.1] : [150, 160, 175, .35, .5]);
+  } else if (mode === "v2") {
+    c.v2.forEach(n => bldL[n.bld + 1] = act.has(n) ? [...rgb(n.layer === 2 ? "#ffd23f" : LAYER[n.layer]), .5, 1.15]
+                                                     : [...rgb(LAYER[n.layer]), .38, .62]);
+  } else {
+    c.v2.forEach(n => bldL[n.bld + 1] = [0, 0, 0, 0, .75]);
+  }
+  const useSeg = mode === "v3" || mode === "v4";
+  for (let p = 0; p < N; p++) {
+    const L = (useSeg && c.seg[p] ? segL[c.seg[p]] : null) || bldL[c.bld[p]];
+    const i = 4 * p;
+    if (L) {
+      const f = L[4] * (1 - L[3]);
+      out[i] = P[i] * f + L[0] * L[3]; out[i + 1] = P[i + 1] * f + L[1] * L[3]; out[i + 2] = P[i + 2] * f + L[2] * L[3];
+    } else { out[i] = P[i] * .45; out[i + 1] = P[i + 1] * .45; out[i + 2] = P[i + 2] * .45; }
+    out[i + 3] = 255;
+  }
+  c.ctx.putImageData(c.img, 0, 0);
+}
+function drawPlayhead(c, t) {
+  const g = c.phCtx, cv = c.ph;
+  g.clearRect(0, 0, cv.width, cv.height);
+  if (t == null) return;
+  const x = interp(knots(c, c.mode), t) / c.W * cv.width;
+  if (c.mode === "naive") {
+    g.fillStyle = "rgba(255,210,63,.28)"; g.fillRect(x - cv.width * .015, 0, cv.width * .03, cv.height);
+  }
+  g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(x - 2, 0, 4, cv.height);
+  g.fillStyle = "#fff"; g.fillRect(x - 1, 0, 2, cv.height);
+}
+
+// ---------------------------------------------------------------- piano rolls (x axis = seconds, shared per city)
+const ROLL_H = { v4: 170, v3: 140, v2: 110, naive: 110 };
+const ML = 34, MR = 8, RANGE = { v4: [34, 89], v3: [45, 89], v2: [45, 89], naive: [45, 89] };
+function rollGeom(c, cv, v) {
+  const w = cv.width, h = cv.height, d = devicePixelRatio || 1, [LO, HI] = RANGE[v];
+  return { w, h, d, x: s => ML * d + s / c.T * (w - (ML + MR) * d), y: m => 6 * d + (HI - m) / (HI - LO) * (h - 12 * d),
+           s: px => (px - ML * d) / (w - (ML + MR) * d) * c.T, semi: (h - 12 * d) / (HI - LO) };
+}
+function bar(g, G, n, col, hSemi, stroke) {
+  const x0 = G.x(n.t0), x1 = G.x(n.t1), hh = Math.max(4 * G.d, G.semi * hSemi), y = G.y(n.midi) - hh / 2;
+  const w = Math.max(x1 - x0 - G.d, G.d);
+  g.fillStyle = col; g.fillRect(x0, y, w, hh);
+  if (stroke) { g.lineWidth = 1.5 * G.d; g.strokeStyle = stroke; g.strokeRect(x0, y, w, hh); }
+}
+function drawStaticRoll(c, v) {
+  const cv = c.rolls[v], d = devicePixelRatio || 1;
+  cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(ROLL_H[v] * d);
+  const off = c.rollStatic[v] = document.createElement("canvas");
+  off.width = cv.width; off.height = cv.height;
+  const g = off.getContext("2d"), G = rollGeom(c, off, v);
+  g.fillStyle = "#fbfbfc"; g.fillRect(0, 0, G.w, G.h);
+  g.font = `${11 * d}px Lato, system-ui, sans-serif`; g.textBaseline = "middle";
+  if (v === "v4") { // bar lines + chord numerals
+    c.v4.chords.forEach((ch, b) => {
+      const x = G.x(b * c.v4.bar_s);
+      g.fillStyle = "#dcdce2"; g.fillRect(x, 0, d, G.h);
+      g.fillStyle = "#8e8e93"; g.fillText(ch, x + 3 * d, 10 * d);
+    });
+  } else for (let s = 0; s <= c.T; s += 2) { g.fillStyle = "#efeff3"; g.fillRect(G.x(s), 0, d, G.h); }
+  const [LO] = RANGE[v];
+  for (const m of [36, 48, 60, 72, 84].filter(m => m >= LO)) {
+    g.fillStyle = "#e3e3e8"; g.fillRect(ML * d, G.y(m), G.w, d);
+    g.fillStyle = "#8e8e93"; g.fillText("C" + (m / 12 - 1), 6 * d, G.y(m));
+  }
+  const line = L => {
+    g.strokeStyle = "rgba(29,53,87,.35)"; g.lineWidth = d; g.beginPath();
+    L.forEach((n, i) => { const y = G.y(n.midi); i ? g.lineTo(G.x(n.t0), y) : g.moveTo(G.x(n.t0), y); g.lineTo(G.x(n.t1), y); });
+    g.stroke();
+  };
+  if (v === "v4") {
+    c.v4.band.filter(n => n.role === "pad").forEach(n => bar(g, G, n, "#e9ecf2", 1));
+    c.v4.band.filter(n => n.role === "bass").forEach(n => bar(g, G, n, "#8d6e63", 1.4));
+    c.v4.acc.forEach(n => bar(g, G, n, "#b8c2cf", .9));
+    line(c.v4.lead);
+    c.v4.lead.forEach(n => bar(g, G, n, n.landmark ? "#e4572e" : n.passing ? "#7a8fb0" : "#1d3557", 1.4));
+  } else if (v === "v3") {
+    c.v3.acc.forEach(n => bar(g, G, n, "#b8c2cf", .9));
+    line(c.v3.lead);
+    c.v3.lead.forEach(n => bar(g, G, n, n.landmark ? "#e4572e" : "#1d3557", 1.6));
+  } else if (v === "v2") {
+    c.v2.forEach(n => bar(g, G, n, LAYER[n.layer], 1.6));
+  } else {
+    const m = c.naive.midi, e = c.naive.end_s;
+    g.strokeStyle = "#6e7a8a"; g.lineWidth = 2 * d; g.beginPath();
+    m.forEach((p, i) => { const x = G.x(i / (m.length - 1) * e), y = G.y(p); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+  }
+}
+function drawRoll(c, v, t, active) {
+  const cv = c.rolls[v], g = cv.getContext("2d"), G = rollGeom(c, cv, v);
+  g.drawImage(c.rollStatic[v], 0, 0);
+  if (t == null) return;
+  for (const n of active) {
+    if (n.role === "pad") continue;
+    if (n.role === "bass") bar(g, G, n, "#c79a6b", 1.4, "#1d1d1f");
+    else if (n.role === "acc") bar(g, G, n, "#58b4e8", .9, "#1d1d1f");
+    else if (v === "v2") bar(g, G, n, n.layer === 2 ? "#ffd23f" : LAYER[n.layer], 1.6, "#1d1d1f");
+    else bar(g, G, n, n.landmark ? "#ff7b4f" : "#ffd23f", v === "v4" ? 1.4 : 1.6, "#1d1d1f");
+  }
+  const x = G.x(t);
+  g.fillStyle = "#d62728"; g.fillRect(x - G.d, 0, 2 * G.d, G.h);
+}
+
+// ---------------------------------------------------------------- page
+const root = document.getElementById("cities");
+document.getElementById("nav").innerHTML = Object.entries(D.splits).map(([k, lab]) =>
+  `<span class="grp"><span>${lab[0].toUpperCase() + lab.slice(1)}:</span>${D.cities.filter(c => c.split === k)
+    .map(c => `<a href="#${c.city}">${c.name}</a>`).join("")}</span>`).join("");
+const navH = () => document.documentElement.style.setProperty("--navh", document.getElementById("nav").offsetHeight + "px");
+navH(); addEventListener("resize", navH);
+// photos and label maps load only when a city comes near the screen (18 cities on one page)
+const lazy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  lazy.unobserve(e.target); setup(D.cities.find(c => c.el === e.target));
+}), { rootMargin: "800px 0px" });
+for (const c of D.cities) {
+  c.T = Math.max(...VERS.map(v => vEnd(c, v))) + .5;
+  c.mode = "v4";
+  const S = c.stats;
+  const chips = [`v4 <b>C ${c.v4.mode}</b>, <b>${c.v4.bpm}</b> bpm`, `v3 range <b>${S.v3_range}</b> (v2 ${S.v2_range})`,
+                 `<b>${S.n_lead}</b> outline segments + <b>${S.n_acc}</b> hidden buildings`,
+                 S.landmarks.length ? `landmark <b>${S.landmarks.join(", ")}</b>` : "no landmark"];
+  const el = document.createElement("section");
+  el.id = c.city;
+  el.innerHTML = `<div class="head"><h2>${c.name}</h2><span>${D.splits[c.split][0].toUpperCase() + D.splits[c.split].slice(1)}</span><div class="chips">${chips.map(x => `<span class="chip">${x}</span>`).join("")}</div></div>
+    <div class="stage"><canvas class="photo"></canvas><canvas class="ph"></canvas></div>
+    <div class="bar">${VERS.map(v => `<button data-v="${v}">▶ ${v}</button>`).join("")}<span class="time"></span></div>
+    ${VERS.map(v => `<div class="roll" data-v="${v}"><div class="rl">${label(c, v)}</div><canvas data-v="${v}" style="height:${ROLL_H[v]}px"></canvas></div>`).join("")}`;
+  root.appendChild(el);
+  Object.assign(c, { el, rolls: {}, rollStatic: {}, timeEl: el.querySelector(".time") });
+  const pc = el.querySelector("canvas.photo"); pc.width = c.w; pc.height = c.h; // reserve the photo's space before it loads
+  el.querySelectorAll(".roll canvas").forEach(cv => {
+    c.rolls[cv.dataset.v] = cv;
+    cv.addEventListener("click", e => {
+      const G = rollGeom(c, cv, cv.dataset.v), r = cv.getBoundingClientRect();
+      play(c, cv.dataset.v, Math.max(0, G.s((e.clientX - r.left) * G.d)));
+    });
+  });
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => toggle(c, b.dataset.v)));
+  lazy.observe(el);
+  el.querySelector(".stage").addEventListener("click", e => {
+    const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * c.W;
+    play(c, c.mode, Math.max(0, interp(knots(c, c.mode), x, 1, 0) - .05));
+  });
+}
+const setup = c => c.loading ||= load(c); // one load per city, shared by the observer and a click
+async function load(c) {
+  const [, im, buf] = await Promise.all([
+    document.fonts.load("11px Lato").catch(() => {}),  // canvas labels need the font ready
+    new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = `img/${c.city}_view.jpg`; }),
+    fetch(`viewer/${c.city}.${LABELS}`).then(r => r.arrayBuffer()).then(labelMap)]);
+  const cv = c.el.querySelector("canvas.photo");
+  cv.width = c.w; cv.height = c.h;
+  c.ctx = cv.getContext("2d"); c.ctx.drawImage(im, 0, 0, c.w, c.h);
+  c.photo = c.ctx.getImageData(0, 0, c.w, c.h).data.slice();
+  c.img = c.ctx.createImageData(c.w, c.h);
+  c.seg = new Uint8Array(buf, 0, c.w * c.h); c.bld = new Uint8Array(buf, c.w * c.h, c.w * c.h);
+  c.ph = c.el.querySelector("canvas.ph"); c.ph.width = c.w; c.ph.height = c.h; c.phCtx = c.ph.getContext("2d");
+  c.ready = true; c.key = null;
+  for (const v of VERS) { drawStaticRoll(c, v); drawRoll(c, v, null, []); }
+  setMode(c, "v4");
+}
+function setMode(c, v) {
+  c.mode = v; c.key = null;
+  c.el.querySelectorAll(".roll").forEach(r => r.classList.toggle("dim", r.dataset.v !== v));
+  if (c.ready) paint(c, []);
+}
+function toggle(c, v) {
+  if (cur && cur.c === c && cur.v === v) { audio.paused ? audio.play() : audio.pause(); return; }
+  play(c, v, 0);
+}
+// clips are loaded as blobs: simple static servers (python -m http.server) don't support range requests,
+// and without them the browser can't seek inside the clip
+const blobs = {};
+const blobURL = u => blobs[u] ||= fetch(u).then(r => r.blob()).then(b => URL.createObjectURL(b));
+async function play(c, v, t) {
+  if (!c.ready) { await setup(c); if (!c.ready) return; }
+  if (!(cur && cur.c === c && cur.v === v)) {
+    if (cur) { audio.pause(); stopVisual(cur.c, cur.v); }
+    cur = { c, v };
+    setMode(c, v);
+    audio.src = await blobURL(`audio/${c.city}_${v === "naive" ? "naivesweep" : v}.${AUDIO}`);
+    if (cur.c !== c || cur.v !== v) return; // another click won meanwhile
+  }
+  const go = () => { audio.currentTime = t; audio.play(); };
+  audio.readyState >= 1 ? go() : audio.addEventListener("loadedmetadata", go, { once: true });
+}
+function stopVisual(c, v) {
+  c.key = null; paint(c, []); drawPlayhead(c, null); drawRoll(c, v, null, []); c.timeEl.textContent = "";
+}
+function syncButtons() {
+  document.querySelectorAll("section button").forEach(b => {
+    const on = cur && cur.c.el.contains(b) && cur.v === b.dataset.v && !audio.paused;
+    b.classList.toggle("on", !!on); b.textContent = `${on ? "❚❚" : "▶"} ${b.dataset.v}`;
+  });
+}
+audio.addEventListener("play", syncButtons); audio.addEventListener("pause", syncButtons);
+audio.addEventListener("ended", () => { if (cur) stopVisual(cur.c, cur.v); syncButtons(); });
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && cur) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+addEventListener("resize", () => D.cities.forEach(c => {
+  if (!c.ready) return;
+  for (const v of VERS) { drawStaticRoll(c, v); drawRoll(c, v, null, []); }
+}));
+(function frame() {
+  if (cur && cur.c.ready && !audio.ended && audio.src) {
+    const { c, v } = cur, t = audio.currentTime, act = activeNotes(c, v, t);
+    const key = act.filter(n => n.role !== "pad" && n.role !== "bass").map(n => n.t0 + ":" + n.bld + ":" + (n.seg || 0)).join(",");
+    if (key !== c.key) { c.key = key; paint(c, act); }
+    drawPlayhead(c, t); drawRoll(c, v, t, act);
+    c.timeEl.textContent = `${fmt(t)} / ${fmt(audio.duration || 0)}`;
+  }
+  requestAnimationFrame(frame);
+})();
+</script></body></html>
