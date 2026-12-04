@@ -60,9 +60,27 @@ def load_image(path):
     return im
 
 
-def city_images():
-    paths = sorted(p for p in DATA.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
-    return {p.stem: load_image(p) for p in paths}
+HELDOUT = DATA / "heldout"  # photos never used to tune any setting (see data/heldout/CREDITS.md)
+HELDOUT2 = DATA / "heldout2"  # fresh test set added after the iteration-3 fixes were chosen using HELDOUT
+
+
+def city_paths(split="all"):
+    """{city: photo path}. split = "tune" (data/*, the photos every setting was tuned on), "heldout", "heldout2"
+    or "all"."""
+    dirs = {"tune": [DATA], "heldout": [HELDOUT], "heldout2": [HELDOUT2], "all": [DATA, HELDOUT, HELDOUT2]}[split]
+    return {p.stem: p for d in dirs if d.exists() for p in sorted(d.iterdir())
+            if p.suffix.lower() in {".jpg", ".jpeg", ".png"}}
+
+
+CITY_NAMES = {"buenosaires": "Buenos Aires", "hongkong": "Hong Kong", "kualalumpur": "Kuala Lumpur", "panama": "Panama City"}
+
+
+def city_name(city):
+    return CITY_NAMES.get(city, city.title())
+
+
+def city_images(split="all"):
+    return {k: load_image(p) for k, p in city_paths(split).items()}
 
 
 def free():
@@ -427,11 +445,14 @@ def build_notes_v3(kept, masks, H, W, layer):
 # Same outline -> lead line as v3, but arranged as music: (1) phrases that end on a held chord tone, split at sky
 # gaps and deep valleys; (2) one chord per bar picked to fit the melody, with a bass line and a soft pad;
 # (3) note lengths snapped to musical values in 4/4 (mostly starting on a beat), leaps filled with stepping notes;
-# (4) each photo picks its own mode (brightness) and tempo (how jagged the outline is).
+# (4) each photo picks its own mode (sky colour) and tempo (how jagged the outline is).
 MODES = {  # ordered darkest -> brightest (the usual "brightness of the modes" ordering); intervals from the tonic
     "phrygian": [0, 1, 3, 5, 7, 8, 10], "aeolian": [0, 2, 3, 5, 7, 8, 10], "dorian": [0, 2, 3, 5, 7, 9, 10],
     "mixolydian": [0, 2, 4, 5, 7, 9, 10], "ionian": [0, 2, 4, 5, 7, 9, 11], "lydian": [0, 2, 4, 6, 7, 9, 11]}
-V4_LUM = (0.35, 0.70)  # mean photo luminance, mapped linearly onto the modes above
+V4_SKY_MODES = ["aeolian", "dorian", "mixolydian", "ionian", "lydian"]  # grey sky -> vivid blue sky
+V4_SKY_SAT = (0.05, 0.55)  # mean HSV saturation of the sky (pixels above the outline), mapped linearly onto them.
+#   Iteration 3: replaces mean photo luminance, which barely varies between daytime photos (0.43-0.69 over the tuning +
+#   held-out photos; 7 of 9 held-out cities got mixolydian/ionian); sky saturation spans 0.03 (haze, overcast) - 0.61 (clear blue).
 V4_BPM = (70, 80, 76, 126)  # bpm = 70 + 80 * jaggedness (mean height change between segments / typical height)
 V4_TONIC = 48  # C3
 V4_CENTER = 7  # ladder index of the typical rooftop (C4)
@@ -441,6 +462,8 @@ V4_DURS = np.array([1, 2, 3, 4, 6, 8])  # allowed lead lengths in 8th notes
 V4_VALLEY = 0.65  # a segment lower than this x typical height, below both neighbours, ends a phrase
 V4_PHRASE = (3, 10)  # min / max notes per phrase
 BAR = 8  # 4/4 in 8th-note steps
+V4_LANDMARK_EXTRA = (2, 2)  # extra 8th notes on a landmark (ordinary, very prominent): one beat. Every extra step delays the
+#                             rest of the melody, which costs skyline match
 
 
 def outline_profile(kept, masks, H, W):
@@ -464,14 +487,26 @@ def outline_profile(kept, masks, H, W):
     return segs, hgt, h_ref
 
 
-def photo_identity(img, segs, h_ref):
+def sky_saturation(img, kept, masks, H, W):
+    """Mean HSV saturation of the sky: pixels above the building outline (2% margin). Grey ~0, deep blue ~0.6."""
+    hsv = np.asarray(img.convert("HSV"), float)[..., 1] / 255
+    if not kept:
+        return float(hsv.mean())
+    union = np.any(masks[[b["i"] for b in kept]], 0)
+    top = np.where(union.any(0), union.argmax(0), int(np.median([b["top"] for b in kept])))
+    sky = np.arange(H)[:, None] < top[None, :] - 0.02 * H
+    return float(hsv[sky].mean() if sky.sum() > 0.01 * H * W else hsv.mean())
+
+
+def photo_identity(img, segs, h_ref, sky_sat):
     lum = float((np.asarray(img, float) / 255 @ [.299, .587, .114]).mean())
     h = np.array([s["h"] for s in segs])
     jag = float(np.abs(np.diff(h)).mean() / h_ref) if len(h) > 1 else 0.0
-    names = list(MODES)
-    k = int(np.clip(round((lum - V4_LUM[0]) / (V4_LUM[1] - V4_LUM[0]) * (len(names) - 1)), 0, len(names) - 1))
+    names = V4_SKY_MODES
+    k = int(np.clip(round((sky_sat - V4_SKY_SAT[0]) / (V4_SKY_SAT[1] - V4_SKY_SAT[0]) * (len(names) - 1)),
+                    0, len(names) - 1))
     bpm = int(np.clip(round(V4_BPM[0] + V4_BPM[1] * jag), V4_BPM[2], V4_BPM[3]))
-    return dict(mode=names[k], bpm=bpm, luminance=lum, jaggedness=jag)
+    return dict(mode=names[k], bpm=bpm, sky_saturation=sky_sat, luminance=lum, jaggedness=jag)
 
 
 def _triad(mode, d):
@@ -481,7 +516,7 @@ def _triad(mode, d):
 def build_notes_v4(kept, masks, H, W, layer, img, off=()):
     """off: ingredients to switch off for ablations: "phrase_end", "landmark", "snap", "passing", "beat"."""
     segs, hgt, h_ref = outline_profile(kept, masks, H, W)
-    ident = photo_identity(img, segs, h_ref)
+    ident = photo_identity(img, segs, h_ref, sky_saturation(img, kept, masks, H, W))
     mode = MODES[ident["mode"]]
     ladder = [V4_TONIC + 12 * o + m for o in range(3) for m in mode] + [V4_TONIC + 36]
     pc = lambda i: (ladder[i] - V4_TONIC) % 12  # pitch class relative to the tonic
@@ -537,7 +572,7 @@ def build_notes_v4(kept, masks, H, W, layer, img, off=()):
         cost = np.abs(cur + V4_DURS - sx(s["x1"])) + (0 if "beat" in off else 0.6) * ((cur + V4_DURS) % 2)
         dur = int(V4_DURS[np.argmin(cost)])
         if s.get("landmark") and "landmark" not in off:
-            dur = max(dur, 4) + (4 if s["prom"] >= 1.5 else 2)  # held like v3's fermata
+            dur = max(dur, 4) + V4_LANDMARK_EXTRA[int(s["prom"] >= 1.5)]  # held: at least a half note, plus a little
         if i in last_of and "phrase_end" not in off:  # phrase end: at least a beat, ending on a beat (on the half bar if within one step)
             end = cur + max(dur, 2)
             end = -(-end // 2) * 2

@@ -1,5 +1,6 @@
 """Interactive version of fig_melody_v3/v4.png: every city on one page, photo + piano rolls, with a playhead that
-moves across the photo and the roll while the audio plays (v4, v3, v2 or the naive baseline).
+moves across the photo and the roll while the audio plays (v4, v3, v2 or the naive baseline). Covers every city:
+the 4 tuning photos, then data/heldout/ and data/heldout2/ (labelled on the page).
 
 Run after `experiments/iter2.py extract`:   .venv/bin/python experiments/make_viewer.py
 Writes outputs/listening/index.html (+ viewer/ data, audio, photos). Serve the folder over http
@@ -24,6 +25,7 @@ VD = LT / "viewer"
 for d in (VD, LT / "audio", LT / "img"):
     d.mkdir(parents=True, exist_ok=True)
 THUMB_W = 1000
+SPLITS = [("tune", "tuning photo"), ("heldout", "held-out"), ("heldout2", "fresh test")]
 
 
 def note_name(m):
@@ -47,7 +49,7 @@ def slim(n, bld_of, step_s, seg_of=None):
 
 
 site = []
-for city in iter2.cities():
+for split, city in [(sp, c) for sp, _ in SPLITS for c in iter2.cities(sp)]:
     masks, scores, depth, img = iter2.load_city(city)
     H, W = masks.shape[1:]
     kept, _ = C.select_buildings(masks, scores, depth, dedupe="contain")
@@ -57,6 +59,7 @@ for city in iter2.cities():
     v3 = C.build_notes_v3(kept, masks, H, W, layer)
     v4, meta = C.build_notes_v4(kept, masks, H, W, layer, img)
     bld_of = {b["i"]: j for j, b in enumerate(kept)}
+    assert len(kept) < 255 and len(v3) < 255, "label maps are uint8"
 
     # audio: the three versions, all starting at t = 0 with note onset * STEP_S
     a3 = C.render_notes(v3, W)
@@ -91,7 +94,7 @@ for city in iter2.cities():
     line3, line2 = melody_line(v3), sorted(v2, key=lambda n: n["onset"])
     i3, i2 = np.array([C.SCALE.index(n["midi"]) for n in line3]), np.array([C.SCALE.index(n["midi"]) for n in line2])
     site.append(dict(
-        city=city, W=W, H=H, w=tw, h=th,
+        city=city, name=C.city_name(city), split=split, W=W, H=H, w=tw, h=th,
         v4=dict(lead=[slim(n, bld_of, S4, seg_of) for n in v4 if n["role"] == "lead"],
                 acc=[slim(n, bld_of, S4) for n in v4 if n["role"] == "acc"],
                 band=[slim(n, bld_of, S4) for n in v4 if n["role"] in ("bass", "pad")],
@@ -108,6 +111,6 @@ for city in iter2.cities():
             landmarks=[note_name(n["midi"]) for n in lead if n.get("landmark")])))
     print("prepared", city, f"{tw}x{th}", len(lead), "segments")
 
-(VD / "data.js").write_text("window.SKY = " + json.dumps(dict(cities=site)) + ";\n")
+(VD / "data.js").write_text("window.SKY = " + json.dumps(dict(cities=site, splits=dict(SPLITS))) + ";\n")
 (LT / "index.html").write_text((Path(__file__).parent / "viewer.html").read_text())
 print("wrote", LT / "index.html")

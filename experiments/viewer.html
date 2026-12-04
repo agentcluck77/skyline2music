@@ -1,16 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>skyline2music - melodies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
  :root{--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e3e8;--navy:#1d3557;--orange:#e4572e;--bg:#f6f6f8}
- *{box-sizing:border-box} body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+ *{box-sizing:border-box} body{margin:0;font:15px/1.5 Lato,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
  main{max-width:1120px;margin:0 auto;padding:36px 20px 80px}
  h1{font-size:26px;margin:0 0 4px} .mute{color:var(--mute)} a{color:var(--navy)}
  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:var(--mute)}
  .legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:22px 0}
  .head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
- .head h2{margin:0;font-size:20px;text-transform:capitalize}
+ .head h2{margin:0;font-size:20px}
+ nav{position:sticky;top:0;z-index:5;background:rgba(246,246,248,.94);backdrop-filter:blur(6px);margin:14px -20px 0;padding:10px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+ nav .grp{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;margin:2px 0}
+ nav a{text-decoration:none} nav a:hover{text-decoration:underline}
+ section{scroll-margin-top:calc(var(--navh, 64px) + 10px)}
  .chips{display:flex;gap:6px;flex-wrap:wrap}
  .chip{font-size:12px;background:#f0f1f4;border-radius:999px;padding:2px 10px;color:#3a3a3c}
  .chip b{font-weight:600}
@@ -21,7 +27,7 @@
  button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
  button:hover{border-color:#b9bcc6}
  button.on{background:var(--navy);border-color:var(--navy);color:#fff}
- .time{margin-left:auto;font:13px ui-monospace,monospace;color:var(--mute)}
+ .time{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute)}
  .roll{margin-top:6px}
  .rl{font-size:12.5px;color:var(--mute);margin:2px 0 2px 2px}
  .rl b{color:var(--ink);font-weight:600}
@@ -30,11 +36,18 @@
  footer{margin-top:30px;font-size:13px}
 </style></head><body><main>
 <h1>Skyline → melody</h1>
-<div class="mute">Each skyline photo is read left to right.
-<b>v4</b> (newest): the v3 outline melody arranged as music: phrases that end at sky gaps and valleys, one chord per bar with a bass line, notes on a beat, and a mode and tempo measured from the photo (brightness → mode, jaggedness → tempo).
-<b>v3</b>: the lead traces the top edge of the skyline, one note per outline segment, landmarks held; buildings hidden below the outline play a quiet accompaniment.
-<b>v2</b>: one note per building, pitch stretched to C3–C6. <b>naive</b>: a continuous pitch that follows the pixel height.
-Press play, or click a piano roll or the photo to jump there. Space bar pauses.</div>
+<div class="mute">
+  <p>
+    <b>v4</b> (newest): the v3 outline melody arranged as music: phrases that end at sky gaps and valleys, one chord per bar with a bass line, notes on a beat, and a mode and tempo measured from the photo (sky colour → mode: grey = minor, vivid blue = bright; jaggedness → tempo).
+  </p>
+  <p>
+    <b>v3</b>: the lead traces the top edge of the skyline, one note per outline segment, landmarks held; buildings hidden below the outline play a quiet accompaniment.
+  </p>
+  <p>
+    <b>v2</b>: one note per building, pitch stretched to C3–C6. <b>naive</b>: a continuous pitch that follows the pixel height.
+  </p>
+</div>
+<nav id="nav"></nav>
 <div class="legend">
  <span><i style="background:#ffd23f"></i>now playing (lead)</span>
  <span><i style="background:var(--orange)"></i>landmark (held)</span>
@@ -46,11 +59,16 @@ Press play, or click a piano roll or the photo to jump there. Space bar pauses.<
  <span><i style="background:#4c78a8"></i><i style="background:#f2a541"></i><i style="background:#e4572e"></i>v2 far / mid / near</span>
 </div>
 <div id="cities"></div>
-<footer class="mute">Listening test for participants (ratings + photo matching): <a href="test.html">test.html</a></footer>
+<footer class="mute">Listening test for participants (ratings + photo matching): <a href="test.html">test.html</a> · <a href="credits.html">Photo credits</a></footer>
 </main>
 <script src="viewer/data.js"></script>
 <script>
 const D = window.SKY, VERS = ["v4", "v3", "v2", "naive"];
+const AUDIO = "wav"; // export_site.py switches this to "m4a" (compressed) for the hosted copy
+const LABELS = "bin"; // ... and this to "bin.gz" (label maps are mostly runs of equal bytes: ~1 MB -> ~10 KB)
+// gzip magic bytes: decompress here unless the host already did (some send .gz with Content-Encoding: gzip)
+const labelMap = buf => { const b = new Uint8Array(buf, 0, 2); return b[0] === 0x1f && b[1] === 0x8b
+  ? new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : buf; };
 const PAL = ["#1f77b4","#ff7f0e","#2ca02c","#d62728","#9467bd","#8c564b","#e377c2","#17becf","#bcbd22","#aec7e8",
              "#ffbb78","#98df8a","#ff9896","#c5b0d5","#c49c94","#f7b6d2","#9edae5","#dbdb8d"];
 const LAYER = ["#4c78a8", "#f2a541", "#e4572e"];
@@ -134,6 +152,7 @@ function drawPlayhead(c, t) {
 }
 
 // ---------------------------------------------------------------- piano rolls (x axis = seconds, shared per city)
+const ROLL_H = { v4: 170, v3: 140, v2: 110, naive: 110 };
 const ML = 34, MR = 8, RANGE = { v4: [34, 89], v3: [45, 89], v2: [45, 89], naive: [45, 89] };
 function rollGeom(c, cv, v) {
   const w = cv.width, h = cv.height, d = devicePixelRatio || 1, [LO, HI] = RANGE[v];
@@ -148,12 +167,12 @@ function bar(g, G, n, col, hSemi, stroke) {
 }
 function drawStaticRoll(c, v) {
   const cv = c.rolls[v], d = devicePixelRatio || 1;
-  cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round((v === "v4" ? 170 : v === "v3" ? 140 : 110) * d);
+  cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(ROLL_H[v] * d);
   const off = c.rollStatic[v] = document.createElement("canvas");
   off.width = cv.width; off.height = cv.height;
   const g = off.getContext("2d"), G = rollGeom(c, off, v);
   g.fillStyle = "#fbfbfc"; g.fillRect(0, 0, G.w, G.h);
-  g.font = `${11 * d}px system-ui`; g.textBaseline = "middle";
+  g.font = `${11 * d}px Lato, system-ui, sans-serif`; g.textBaseline = "middle";
   if (v === "v4") { // bar lines + chord numerals
     c.v4.chords.forEach((ch, b) => {
       const x = G.x(b * c.v4.bar_s);
@@ -207,6 +226,16 @@ function drawRoll(c, v, t, active) {
 
 // ---------------------------------------------------------------- page
 const root = document.getElementById("cities");
+document.getElementById("nav").innerHTML = Object.entries(D.splits).map(([k, lab]) =>
+  `<span class="grp"><span>${lab[0].toUpperCase() + lab.slice(1)}:</span>${D.cities.filter(c => c.split === k)
+    .map(c => `<a href="#${c.city}">${c.name}</a>`).join("")}</span>`).join("");
+const navH = () => document.documentElement.style.setProperty("--navh", document.getElementById("nav").offsetHeight + "px");
+navH(); addEventListener("resize", navH);
+// photos and label maps load only when a city comes near the screen (18 cities on one page)
+const lazy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  lazy.unobserve(e.target); setup(D.cities.find(c => c.el === e.target));
+}), { rootMargin: "800px 0px" });
 for (const c of D.cities) {
   c.T = Math.max(...VERS.map(v => vEnd(c, v))) + .5;
   c.mode = "v4";
@@ -215,12 +244,14 @@ for (const c of D.cities) {
                  `<b>${S.n_lead}</b> outline segments + <b>${S.n_acc}</b> hidden buildings`,
                  S.landmarks.length ? `landmark <b>${S.landmarks.join(", ")}</b>` : "no landmark"];
   const el = document.createElement("section");
-  el.innerHTML = `<div class="head"><h2>${c.city}</h2><div class="chips">${chips.map(x => `<span class="chip">${x}</span>`).join("")}</div></div>
+  el.id = c.city;
+  el.innerHTML = `<div class="head"><h2>${c.name}</h2><span>${D.splits[c.split][0].toUpperCase() + D.splits[c.split].slice(1)}</span><div class="chips">${chips.map(x => `<span class="chip">${x}</span>`).join("")}</div></div>
     <div class="stage"><canvas class="photo"></canvas><canvas class="ph"></canvas></div>
     <div class="bar">${VERS.map(v => `<button data-v="${v}">▶ ${v}</button>`).join("")}<span class="time"></span></div>
-    ${VERS.map(v => `<div class="roll" data-v="${v}"><div class="rl">${label(c, v)}</div><canvas data-v="${v}"></canvas></div>`).join("")}`;
+    ${VERS.map(v => `<div class="roll" data-v="${v}"><div class="rl">${label(c, v)}</div><canvas data-v="${v}" style="height:${ROLL_H[v]}px"></canvas></div>`).join("")}`;
   root.appendChild(el);
   Object.assign(c, { el, rolls: {}, rollStatic: {}, timeEl: el.querySelector(".time") });
+  const pc = el.querySelector("canvas.photo"); pc.width = c.w; pc.height = c.h; // reserve the photo's space before it loads
   el.querySelectorAll(".roll canvas").forEach(cv => {
     c.rolls[cv.dataset.v] = cv;
     cv.addEventListener("click", e => {
@@ -229,16 +260,18 @@ for (const c of D.cities) {
     });
   });
   el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => toggle(c, b.dataset.v)));
+  lazy.observe(el);
   el.querySelector(".stage").addEventListener("click", e => {
     const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * c.W;
     play(c, c.mode, Math.max(0, interp(knots(c, c.mode), x, 1, 0) - .05));
   });
-  setup(c);
 }
-async function setup(c) {
-  const [im, buf] = await Promise.all([
+const setup = c => c.loading ||= load(c); // one load per city, shared by the observer and a click
+async function load(c) {
+  const [, im, buf] = await Promise.all([
+    document.fonts.load("11px Lato").catch(() => {}),  // canvas labels need the font ready
     new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = `img/${c.city}_view.jpg`; }),
-    fetch(`viewer/${c.city}.bin`).then(r => r.arrayBuffer())]);
+    fetch(`viewer/${c.city}.${LABELS}`).then(r => r.arrayBuffer()).then(labelMap)]);
   const cv = c.el.querySelector("canvas.photo");
   cv.width = c.w; cv.height = c.h;
   c.ctx = cv.getContext("2d"); c.ctx.drawImage(im, 0, 0, c.w, c.h);
@@ -260,16 +293,16 @@ function toggle(c, v) {
   play(c, v, 0);
 }
 // clips are loaded as blobs: simple static servers (python -m http.server) don't support range requests,
-// and without them the browser can't seek inside a .wav
+// and without them the browser can't seek inside the clip
 const blobs = {};
 const blobURL = u => blobs[u] ||= fetch(u).then(r => r.blob()).then(b => URL.createObjectURL(b));
 async function play(c, v, t) {
-  if (!c.ready) return;
+  if (!c.ready) { await setup(c); if (!c.ready) return; }
   if (!(cur && cur.c === c && cur.v === v)) {
     if (cur) { audio.pause(); stopVisual(cur.c, cur.v); }
     cur = { c, v };
     setMode(c, v);
-    audio.src = await blobURL(`audio/${c.city}_${v === "naive" ? "naivesweep" : v}.wav`);
+    audio.src = await blobURL(`audio/${c.city}_${v === "naive" ? "naivesweep" : v}.${AUDIO}`);
     if (cur.c !== c || cur.v !== v) return; // another click won meanwhile
   }
   const go = () => { audio.currentTime = t; audio.play(); };

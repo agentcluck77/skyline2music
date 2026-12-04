@@ -4,6 +4,8 @@ photo). Then: are the cities more distinct, and does each melody still match its
 Run after `experiments/iter2.py extract`:
     .venv/bin/python experiments/melody_v4.py            # audio, midi, notes, figures, stats (seconds)
     .venv/bin/python experiments/melody_v4.py roundtrip  # v3 vs v4 lead lines through ControlNet + SAM3 (~10 min)
+Add --heldout (or --heldout2) to either command to run the frozen settings on data/heldout/ (data/heldout2/)
+instead of the 4 tuning photos (outputs get a _heldout / _heldout2 suffix; nothing is tuned on them).
 """
 import sys
 from pathlib import Path
@@ -23,6 +25,8 @@ from s2m import core as C
 import iter2
 
 IT = iter2.IT
+SPLIT = next((a[2:] for a in sys.argv[1:] if a in ("--heldout", "--heldout2")), "tune")
+TAG = "" if SPLIT == "tune" else "_" + SPLIT
 NM = "C C# D Eb E F F# G Ab A Bb B".split()
 ROMAN = "I II III IV V VI VII".split()
 BINS = 200
@@ -84,7 +88,7 @@ def rank_corr(a, b):  # Spearman: one held tall peak can't dominate it
 
 def build():
     rows, stats = [], []
-    for city in iter2.cities():
+    for city in iter2.cities(SPLIT):
         masks, img, kept, layer, H, W = load(city)
         v2 = C.build_notes(kept, H, W, layer)
         v3 = C.build_notes_v3(kept, masks, H, W, layer)
@@ -92,13 +96,17 @@ def build():
         C.save_wav(IT / f"{city}_v4.wav", C.render_notes(v4, W, meta["step_s"]))
         C.save_midi(IT / f"{city}_v4.mid", v4, bpm=meta["bpm"])
         C.save_json(IT / f"{city}_v4_notes.json", dict(H=H, W=W, meta=meta, notes=v4))
+        if SPLIT != "tune":  # melody_v3.py only covers the tuning photos; the round trip needs these
+            C.save_json(IT / f"{city}_v3_notes.json", dict(H=H, W=W, n_steps=C.N_STEPS, step_s=C.STEP_S, notes=v3))
+            C.save_wav(IT / f"{city}_v3.wav", C.render_notes(v3, W))
         naive = C.naive_curve(kept, masks, H, W)
         rows.append(dict(city=city, v2=v2, v3=v3, v4=v4, meta=meta, sky=skyline_curve(kept, masks, H, W),
                          naive=np.array([c.mean() for c in np.array_split(naive, BINS)])))
         lead = sorted((n for n in v4 if n["role"] == "lead"), key=lambda n: n["onset"])
         l3 = sorted((n for n in v3 if n["role"] == "lead"), key=lambda n: n["onset"])
         stats.append(dict(
-            city=city, mode=meta["mode"], bpm=meta["bpm"], luminance=round(meta["luminance"], 3),
+            city=city, mode=meta["mode"], bpm=meta["bpm"], sky_saturation=round(meta["sky_saturation"], 3),
+            luminance=round(meta["luminance"], 3),
             jaggedness=round(meta["jaggedness"], 3), bars=meta["n_bars"], phrases=meta["n_phrases"],
             seconds_v3=round(max(n["onset"] + n["dur"] for n in v3) * C.STEP_S, 1),
             seconds_v4=round(meta["total_steps"] * meta["step_s"], 1),
@@ -145,15 +153,15 @@ def build():
         abl["-".join(off) or "full v4"] = dict(
             own=float(np.diag(M).mean()),
             pairwise=float(np.mean([M[i, i] > M[i, j] for i in range(len(rows)) for j in range(len(rows)) if i != j])))
-    C.save_json(IT / "melody_v4_stats.json", dict(cities=stats, pc_distance=dist, skyline_match=match, ablation=abl))
+    C.save_json(IT / f"melody_v4_stats{TAG}.json", dict(cities=stats, pc_distance=dist, skyline_match=match, ablation=abl))
 
-    print(f"{'city':10s} {'mode':10s} {'bpm':>3s} {'bars':>4s} {'phr':>3s} {'secs':>9s} {'on-beat':>9s}  chords")
+    print(f"{'city':11s} {'sky sat':>7s} {'mode':10s} {'bpm':>3s} {'bars':>4s} {'phr':>3s} {'secs':>9s} {'on-beat':>9s}  chords")
     for s in stats:
-        print(f"{s['city']:10s} {s['mode']:10s} {s['bpm']:>3d} {s['bars']:>4d} {s['phrases']:>3d} "
+        print(f"{s['city']:11s} {s['sky_saturation']:>7.2f} {s['mode']:10s} {s['bpm']:>3d} {s['bars']:>4d} {s['phrases']:>3d} "
               f"{s['seconds_v3']:>4.1f}>{s['seconds_v4']:<4.1f} {s['on_beat_v3']:.2f}>{s['on_beat_v4']:.2f}  {s['chords']}")
     print("\nE1 mean pairwise pitch-class distance between cities (0 = same notes):",
           "  ".join(f"{v} {d:.3f}" for v, d in dist.items()))
-    print("\nE2 melody vs skyline contour, 4 cities (chance: pairwise 50%, top-1 25%)")
+    print(f"\nE2 melody vs skyline contour, {len(rows)} {SPLIT} cities (chance: pairwise 50%, top-1 {1 / len(rows):.0%})")
     print(f"{'':6s} {'own':>5s} {'other':>6s} {'pairwise':>8s} {'top-1':>6s}   rank corr: {'own':>5s} {'other':>6s} {'pairwise':>8s}")
     for v, m in match.items():
         print(f"{v:6s} {m['own']:>5.2f} {m['other']:>6.2f} {m['pairwise']:>8.0%} {m['top1']:>6.0%}   "
@@ -212,7 +220,7 @@ def figure(rows, match, names):
         ax.imshow(M, vmin=-1, vmax=1, cmap="RdBu_r")
         for y in range(len(names)):
             for x in range(len(names)):
-                ax.text(x, y, f"{M[y, x]:.2f}", ha="center", va="center", fontsize=8)
+                ax.text(x, y, f"{M[y, x]:.2f}", ha="center", va="center", fontsize=8 if len(names) <= 6 else 5)
         ax.set_xticks(range(len(names)), names, rotation=30, fontsize=8)
         ax.set_yticks(range(len(names)), names if i == 0 else [], fontsize=8)
         ax.set_title(f"{v}: own {match[v]['own']:.2f} vs other {match[v]['other']:.2f}\n"
@@ -220,7 +228,7 @@ def figure(rows, match, names):
         if i == 0:
             ax.set_ylabel("melody")
         ax.set_xlabel("skyline")
-    fig.savefig(IT / "fig_melody_v4.png", dpi=95, bbox_inches="tight")
+    fig.savefig(IT / f"fig_melody_v4{TAG}.png", dpi=95, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -230,7 +238,7 @@ def roundtrip():
     iter2.GEN.mkdir(exist_ok=True)
     iter2.SCALES, iter2.SEEDS = [1.0], [0, 1]
     cases = {}
-    for city in iter2.cities():
+    for city in iter2.cities(SPLIT):
         for v in ("v3", "v4"):
             notes = [n for n in json.load(open(IT / f"{city}_{v}_notes.json"))["notes"] if n.get("role") == "lead"]
             steps = max(n["onset"] + n["dur"] for n in notes)
@@ -252,10 +260,10 @@ def roundtrip():
                 R.append(dict(case=k, seed=sd, corr_own=cr[k], top1=max(cr, key=cr.get) == k,
                               pairwise=float(np.mean([cr[k] > cr[j] for j in names if j != k]))))
         out[v] = dict(results=R, **{m: float(np.mean([r[m] for r in R])) for m in ("corr_own", "top1", "pairwise")})
-        print(f"{v}: contour corr own {out[v]['corr_own']:.2f}  top-1 (4-way) {out[v]['top1']:.0%}  "
+        print(f"{v}: contour corr own {out[v]['corr_own']:.2f}  top-1 ({len(names)}-way) {out[v]['top1']:.0%}  "
               f"pairwise {out[v]['pairwise']:.0%}  (n={len(R)})")
-    C.save_json(IT / "roundtrip_v34.json", out)
+    C.save_json(IT / f"roundtrip_v34{TAG}.json", out)
 
 
 if __name__ == "__main__":
-    roundtrip() if sys.argv[1:] == ["roundtrip"] else build()
+    roundtrip() if "roundtrip" in sys.argv[1:] else build()

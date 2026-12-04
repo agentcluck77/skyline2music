@@ -59,12 +59,15 @@ def load_city(name):
     z = np.load(C.OUT / "masks" / f"{name}.npz")
     depth = np.load(C.OUT / "depth" / f"{name}.npy")
     H, W = z["masks"].shape[1:]
-    img = next(p for p in C.DATA.iterdir() if p.stem == name)
+    img = C.city_paths()[name]
     return z["masks"], z["scores"], depth, Image.open(img).convert("RGB").resize((W, H))
 
 
-def cities():
-    return sorted(p.stem for p in (C.OUT / "masks").glob("*.npz"))
+def cities(split="tune"):
+    """Cities with extracted masks. Default = the 4 tuning photos, so every existing experiment is unchanged;
+    split="heldout" / "heldout2" for data/heldout/ / data/heldout2/, "all" for every folder."""
+    have = {p.stem for p in (C.OUT / "masks").glob("*.npz")}
+    return sorted(have & set(C.city_paths(split)))
 
 
 # ============================================================ E1 + E2
