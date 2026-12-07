@@ -114,3 +114,7 @@ for split, city in [(sp, c) for sp, _ in SPLITS for c in iter2.cities(sp)]:
 (VD / "data.js").write_text("window.SKY = " + json.dumps(dict(cities=site, splits=dict(SPLITS))) + ";\n")
 (LT / "index.html").write_text((Path(__file__).parent / "viewer.html").read_text())
 print("wrote", LT / "index.html")
+
+import make_m2s_section  # the "Melody -> skyline" section (skipped if outputs/m2s/ is not there)
+
+make_m2s_section.main()

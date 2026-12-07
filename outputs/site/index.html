@@ -34,6 +34,15 @@
  .roll canvas{width:100%;display:block;cursor:pointer;border-radius:6px}
  .roll.dim{opacity:.5} .roll.dim:hover{opacity:.8}
  footer{margin-top:30px;font-size:13px}
+ /* melody -> skyline section (viewer/m2s.js) */
+ article.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:22px 0}
+ .m2h{margin:56px 0 4px;padding-top:18px;border-top:1px solid var(--line)} .m2g{font-size:18px;margin:30px 0 4px}
+ .m2h,.m2g{scroll-margin-top:calc(var(--navh, 64px) + 10px)}
+ .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .trio figure{margin:0} .trio img{width:100%;display:block;border-radius:8px;aspect-ratio:2/1;object-fit:cover;background:#eef0f3}
+ .trio figcaption{font-size:12.5px;color:var(--mute);margin-top:4px}
+ .m2roll{width:100%;height:120px;display:block;border-radius:6px;background:#fbfbfc;margin-top:4px}
+ @media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><main>
 <h1>Skyline → melody</h1>
 <div class="mute">
@@ -59,9 +68,11 @@
  <span><i style="background:#4c78a8"></i><i style="background:#f2a541"></i><i style="background:#e4572e"></i>v2 far / mid / near</span>
 </div>
 <div id="cities"></div>
+<div id="m2s"></div>
 <footer class="mute">Listening test for participants (ratings + photo matching): <a href="test.html">test.html</a> · <a href="credits.html">Photo credits</a></footer>
 </main>
 <script src="viewer/data.js"></script>
+<script src="viewer/m2s.js"></script>
 <script>
 const D = window.SKY, VERS = ["v4", "v3", "v2", "naive"];
 const AUDIO = "m4a"; // export_site.py switches this to "m4a" (compressed) for the hosted copy
@@ -81,6 +92,7 @@ const label = (c, v) => ({
 })[v];
 const audio = new Audio();
 let cur = null; // {c, v}
+let lastPlayer = "main"; // which player the space bar controls: city melodies or the melody -> skyline section
 const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 const vEnd = (c, v) => v === "naive" ? c.naive.end_s : v === "v2" ? Math.max(...c.v2.map(n => n.t1))
                      : Math.max(...[...c[v].lead, ...c[v].acc, ...(c[v].band || [])].map(n => n.t1));
@@ -300,6 +312,7 @@ async function play(c, v, t) {
   if (!c.ready) { await setup(c); if (!c.ready) return; }
   if (!(cur && cur.c === c && cur.v === v)) {
     if (cur) { audio.pause(); stopVisual(cur.c, cur.v); }
+    lastPlayer = "main";
     cur = { c, v };
     setMode(c, v);
     audio.src = await blobURL(`audio/${c.city}_${v === "naive" ? "naivesweep" : v}.${AUDIO}`);
@@ -320,7 +333,8 @@ function syncButtons() {
 audio.addEventListener("play", syncButtons); audio.addEventListener("pause", syncButtons);
 audio.addEventListener("ended", () => { if (cur) stopVisual(cur.c, cur.v); syncButtons(); });
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && cur) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+  const p = lastPlayer === "m2" ? window.m2a : audio;
+  if (e.code === "Space" && p && p.src) { e.preventDefault(); p.paused ? p.play() : p.pause(); }
 });
 addEventListener("resize", () => D.cities.forEach(c => {
   if (!c.ready) return;
@@ -336,4 +350,90 @@ addEventListener("resize", () => D.cities.forEach(c => {
   }
   requestAnimationFrame(frame);
 })();
+
+// ---------------------------------------------------------------- melody -> skyline (viewer/m2s.js; hidden if not built)
+{
+const M = window.M2S;
+if (M) {
+  const pct = x => Math.round(x * 100) + "%", S = M.summary;
+  const ROLE = { rec: "recording (mp4)", found: "notes found in it", inp: "original tune", out: "read back from the skyline" };
+  const GROUPS = [["demo", "Demo: a recording in, a skyline out"], ["fresh", "New tunes (method frozen before these were run)"],
+                  ["design", "Tunes used to design the method"]];
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+  const box = document.getElementById("m2s");
+  box.innerHTML = `<h1 class="m2h" id="m2s-top">Melody → skyline</h1>
+<div class="mute">
+  <p><b>Input</b>: a melody (notes, or a recording of one melody line). <b>Output</b>: a skyline photo. Each note becomes one
+  building (height = pitch, width = length, a gap between notes); the edges of that silhouette (Canny) steer Stable Diffusion 1.5
+  + ControlNet. To check that the photo really carries the tune, SAM3 finds the buildings again and turns them back into notes.</p>
+  <p>On ${S.n_tunes} new tunes, run with everything frozen: tune shape correlation ${S.corr}, the right tune picked from the image
+  ${pct(S.top1)} of the time, ${pct(S.recall)} of notes found, ${pct(S.exact)} at exactly the right pitch. Weak spots: runs of
+  repeated notes merge into one building, and ControlNet sometimes moves the whole skyline.</p>
+</div>` + GROUPS.map(([g, title]) => {
+    const cs = M.cards.filter(c => c.group === g);
+    return !cs.length ? "" : `<h2 class="m2g" id="m2s-${g}">${title}</h2>` + cs.map(c => `
+<article class="card" data-id="${esc(c.id)}">
+  <div class="head"><h2>${esc(c.name)}</h2><div class="chips">
+    <span class="chip">shape r <b>${c.corr.toFixed(2)}</b></span>
+    <span class="chip"><b>${c.n_out}</b> buildings for <b>${c.n_in}</b> notes</span>
+    <span class="chip">pitch exact <b>${pct(c.exact)}</b></span></div></div>
+  <div class="trio">
+    <figure><img loading="lazy" src="img/m2s_${esc(c.id)}_sil.png" alt="melody drawn as building silhouette"><figcaption>melody as a silhouette (input)</figcaption></figure>
+    <figure><img loading="lazy" src="img/m2s_${esc(c.id)}_gen.jpg" alt="generated skyline"><figcaption>generated skyline (output)</figcaption></figure>
+    <figure><img loading="lazy" src="img/m2s_${esc(c.id)}_read.jpg" alt="buildings found by SAM3"><figcaption>read back: buildings SAM3 found</figcaption></figure>
+  </div>
+  <div class="bar">${c.audio.map(a => `<button class="m2b" data-a="${a}">▶ ${ROLE[a]}</button>`).join("")}</div>
+  <canvas class="m2roll"></canvas>
+  <div class="rl">notes in (<b style="color:#1d3557">filled</b>) vs read back from the skyline (<b style="color:#e4572e">outlined</b>)</div>
+</article>`).join("");
+  }).join("");
+  document.getElementById("nav").insertAdjacentHTML("beforeend", `<span class="grp"><span>Melody → skyline:</span>` +
+    GROUPS.filter(([g]) => M.cards.some(c => c.group === g)).map(([g]) => `<a href="#m2s-${g}">${{ demo: "Demo (mp4)", fresh: "New tunes", design: "Design tunes" }[g]}</a>`).join("") + `</span>`);
+  navH();
+
+  const m2a = window.m2a = new Audio();
+  let m2 = null; // {c, a}
+  const cards = M.cards.map(c => Object.assign(c, { el: box.querySelector(`article[data-id="${CSS.escape(c.id)}"]`) }));
+  function drawM2(c, t) {
+    const cv = c.el.querySelector(".m2roll"), d = devicePixelRatio || 1;
+    cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(120 * d);
+    const g = cv.getContext("2d"), W = cv.width, H = cv.height, ms = c.notes.map(n => n[0]);
+    const lo = Math.min(...ms) - 3, hi = Math.max(...ms) + 3, x = s => s / c.steps * W, y = m => H - (m - lo) / (hi - lo) * H;
+    const hs = Math.max(3, H / (hi - lo) * .8);
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "rgba(29,53,87,.35)";
+    for (const [m, o, du] of c.notes) g.fillRect(x(o), y(m) - hs / 2, Math.max(2, x(du) - 1), hs);
+    g.strokeStyle = "#e4572e"; g.lineWidth = 1.6 * d;
+    for (const [m, o, du] of c.dec) if (m > lo - 6 && m < hi + 6) g.strokeRect(x(o), y(Math.min(Math.max(m, lo), hi)) - hs / 2, Math.max(2, x(du) - 1), hs);
+    if (t != null) { g.fillStyle = "#ffd23f"; g.fillRect(x(t / c.step_s) - d, 0, 2 * d, H); }
+  }
+  function syncM2() {
+    for (const c of cards) c.el.querySelectorAll(".m2b").forEach(b => {
+      const on = m2 && m2.c === c && m2.a === b.dataset.a && !m2a.paused;
+      b.classList.toggle("on", !!on); b.textContent = `${on ? "❚❚" : "▶"} ${ROLE[b.dataset.a]}`;
+    });
+  }
+  for (const c of cards) {
+    drawM2(c, null);
+    c.el.querySelectorAll(".m2b").forEach(b => b.addEventListener("click", async () => {
+      const a = b.dataset.a;
+      lastPlayer = "m2";
+      if (!audio.paused) audio.pause();
+      if (m2 && m2.c === c && m2.a === a) { m2a.paused ? m2a.play() : m2a.pause(); return; }
+      if (m2) drawM2(m2.c, null);
+      m2 = { c, a };
+      m2a.src = await blobURL(`audio/m2s_${c.id}_${a}.${AUDIO}`);
+      if (m2.c === c && m2.a === a) m2a.play();
+    }));
+  }
+  m2a.addEventListener("play", syncM2); m2a.addEventListener("pause", syncM2);
+  m2a.addEventListener("ended", () => { if (m2) drawM2(m2.c, null); syncM2(); });
+  audio.addEventListener("play", () => m2a.pause());
+  addEventListener("resize", () => cards.forEach(c => drawM2(c, null)));
+  (function m2frame() {  // playhead on the roll (not for the raw recording: its timing includes the silence before the tune)
+    if (m2 && !m2a.paused && m2.a !== "rec") drawM2(m2.c, m2a.currentTime);
+    requestAnimationFrame(m2frame);
+  })();
+}
+}
 </script></body></html>
