@@ -15,6 +15,7 @@ UC Berkeley CS180 final project: turn a city skyline photo into a melody (each b
 | `experiments/melody_v4.py` | v4 (v3 arranged as music) vs v3: audio, piano rolls, skyline-match test, ablation, round trip |
 | `experiments/melody2skyline.py` | feasibility study of the reverse direction on melodies that did not come from a skyline (public-domain tunes, stress tests): melody -> silhouette -> ControlNet -> read back with SAM3; encodings, decoders, mode via sky colour |
 | `experiments/audio2skyline.py` | your own recording (mp4/m4a/mp3/wav, one melody line) -> notes (YIN pitch tracking) -> skyline -> notes read back, in `outputs/m2s/audio/<name>/` |
+| `experiments/wave2skyline.py` | waveform -> skyline without notes (TA suggestion): building edges from onsets, heights from loudness, setbacks from how long the sound stays loud, frequency bands as depth rows; works on chords, drums, full mixes, speech. Stage 1: silhouettes + Canny only, side by side with the note route, in `outputs/w2s/` |
 | `experiments/make_viewer.py` (+ `viewer.html`) | the results page `outputs/listening/index.html`: every city's photo and piano rolls, with a playhead that follows the audio |
 | `experiments/make_m2s_section.py` | the results page's "Melody -> skyline" section (demo mp4 + every tune: silhouette, generated skyline, read-back, audio); `make_viewer.py` runs it |
 | `experiments/make_listening_test.py` | builds the listening test page `outputs/listening/test.html` |
@@ -69,6 +70,8 @@ Models downloaded on first run: SAM3 (~3.4 GB), Depth Anything V2 Large (~1.3 GB
 .venv/bin/python experiments/melody_v4.py roundtrip --heldout2  # fresh round trip (20 images, ~10 min)
 .venv/bin/python experiments/melody2skyline.py       # reverse direction on real tunes (~112 images, ~50 min) -> outputs/m2s/
 .venv/bin/python experiments/audio2skyline.py clip.mp4 --start 0 --dur 15   # your own recording -> skyline (~1 min)
+.venv/bin/python experiments/wave2skyline.py demo    # waveform route on 8 synthesised clips: silhouettes vs note route (seconds)
+.venv/bin/python experiments/wave2skyline.py clip.m4a --start 0 --dur 15   # same on your own audio (any kind, not just one melody)
 .venv/bin/python experiments/make_viewer.py           # results page with synced playhead
 .venv/bin/python experiments/make_listening_test.py   # v4 by default; add "v3" or "v2" to test another mapping
 .venv/bin/python experiments/export_site.py           # hostable copy in outputs/site/ (see below)
