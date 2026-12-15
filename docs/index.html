@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skyline2music</title>
+<style>
+:root{--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e3e8;--navy:#1d3557;--orange:#e4572e;--bg:#f6f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--navy)}
+header.hero{background:linear-gradient(180deg,#1d3557 0%,#3b4f7a 55%,#e9a27b 100%);color:#fff;padding:72px 20px 56px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero h1{font-size:44px;margin:0 0 6px;letter-spacing:-.5px}
+.hero p{max-width:720px;margin:6px 0;font-size:18px;opacity:.95}
+.hero .by{font-size:14px;opacity:.8;margin-top:18px}
+nav{position:sticky;top:0;z-index:5;background:rgba(246,246,248,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;padding:12px 20px;font-size:14.5px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600} nav a:hover{text-decoration:underline}
+section{padding:48px 0 12px;scroll-margin-top:56px}
+h2{font-size:30px;margin:0 0 4px} h3{font-size:20px;margin:34px 0 8px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.lead{font-size:17px;max-width:780px;color:#333}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.steps .card b{display:block;margin-bottom:4px}
+.steps .card{font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.city{padding:0;overflow:hidden}
+.city img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#eef0f3}
+.city .body{padding:12px 14px 14px}
+.city .name{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.city .name b{font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.chip{font-size:12px;background:#f0f1f4;border-radius:999px;padding:2px 10px;color:#3a3a3c}
+.chip.tune{background:#e6eef8} .chip.heldout{background:#fdf0e6} .chip.heldout2{background:#e9f6ec}
+.toggle{display:flex;gap:6px;margin-bottom:6px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+audio{width:100%;height:36px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+figure{margin:0} figure img{width:100%;display:block;border-radius:10px;background:#eef0f3}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.row-label{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 8px}
+.compare{display:grid;grid-template-columns:200px 1fr 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.compare .lab{font-size:14px} .compare .lab b{display:block;font-size:15px}
+.placeholder{border:2px dashed #c9ccd6;border-radius:14px;padding:22px;color:var(--mute);background:repeating-linear-gradient(45deg,#fafafc,#fafafc 10px,#f3f4f7 10px,#f3f4f7 20px)}
+.placeholder b{color:#4a4a50}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+td,th{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f7f7f9}
+td.todo{color:#a0a3ad;font-style:italic}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.stat .card{flex:1;min-width:150px;padding:14px}
+.stat .n{font-size:26px;font-weight:700;color:var(--navy)}
+.stat .l{font-size:13px;color:var(--mute)}
+footer{margin:60px 0 40px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:860px){.grid,.three{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.compare{grid-template-columns:1fr}}
+@media(max-width:560px){.grid,.three,.two,.steps{grid-template-columns:1fr}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>skyline2music</h1>
+    <p>We turn a city skyline photo into a melody, and turn music back into a skyline.</p>
+    <p style="font-size:15.5px">In a skyline melody, each building plays one note. Taller buildings play higher notes, wider ones play longer notes, and depth decides the instrument layer. In the other direction, the sound's loudness, onsets and frequency bands set the shape of a silhouette, and ControlNet paints a city from that silhouette.</p>
+    <p class="by">[PLACEHOLDER: team names · course · date]</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#s2m">1 · Skyline → music</a>
+  <a href="#m2s">2 · Music → skyline (full mix)</a>
+  <a href="#eval">3 · Evaluation</a>
+  <a href="credits.html">Photo credits</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============================================================ 1. SKYLINE -> MUSIC -->
+<section id="s2m">
+  <div class="kicker">Part 1</div>
+  <h2>Skyline → music</h2>
+  <p class="lead">SAM3 finds each building in the photo, and Depth Anything V2 estimates how far away it is. Each building then becomes a note. The final mapping (<b>v4</b>) makes the lead line trace the top edge of the skyline. The melody is arranged in phrases that end at gaps in the sky, with one chord per bar and a bass line. The <b>mode</b> comes from the sky colour (grey or overcast gives aeolian, vivid blue gives lydian), and the <b>tempo</b> comes from how jagged the outline is.</p>
+
+  <div class="steps">
+    <div class="card"><b>1. Segment</b>SAM3 "building" instance masks. Nested masks are cleaned up.</div>
+    <div class="card"><b>2. Depth</b>Depth Anything V2 sorts the buildings into adaptive near, mid and far layers.</div>
+    <div class="card"><b>3. Map</b>The outline sets the lead pitch and width sets note length. Landmarks are held one beat longer.</div>
+    <div class="card"><b>4. Arrange</b>Phrases, chords, a 4/4 beat, and a mode and tempo chosen for each photo.</div>
+  </div>
+
+  <p class="mute" style="font-size:14.5px">All 18 cities are below. <b>Tuning photos</b> are the 4 we tuned on. <b>Held-out</b> (9) and <b>fresh test</b> (5) were never used for tuning. Each card can switch between our v4 melody and the <b>naive baseline</b>, a continuous pitch that follows the pixel height.</p>
+
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All 18</button>
+    <button data-f="tune">Tuning (4)</button>
+    <button data-f="heldout">Held-out (9)</button>
+    <button data-f="heldout2">Fresh test (5)</button>
+  </div>
+  <div class="grid" id="cities"></div>
+
+  <h3>Interactive viewer</h3>
+  <div class="placeholder"><b>[PLACEHOLDER]</b> Link to the full results viewer, where a playhead follows the audio over the photo and piano rolls and v2/v3/v4 can be compared. It is built in <code>outputs/site/</code>. Once it is hosted (for example at <code>/viewer/</code> on this site), put the link here.</div>
+</section>
+
+<!-- ============================================================ 2. MUSIC -> SKYLINE -->
+<section id="m2s">
+  <div class="kicker">Part 2</div>
+  <h2>Music → skyline: a full mix</h2>
+  <p class="lead">Turning audio into notes only works when there is one clean melody line. Chords, drums and full mixes come out wrong, or come out empty. So this route reads the <b>waveform itself</b> and never transcribes notes:</p>
+  <div class="steps">
+    <div class="card"><b>Building edges</b>Onsets, which are peaks of spectral flux. A drum hit or a strummed chord starts a building just as a note does.</div>
+    <div class="card"><b>Height</b>The segment's peak loudness, scaled over the clip's own range.</div>
+    <div class="card"><b>Setbacks</b>How long the sound stays loud. The tiers sit within 12 dB and 6 dB of the peak.</div>
+    <div class="card"><b>Bands</b>The "bands" version stacks three rows: high = far towers, mid, and low (bass) = wide front row.</div>
+  </div>
+
+  <h3>The input</h3>
+  <div class="card">
+    <p style="margin-top:0">An 8.3-second synthesized <b>full mix</b>: <i>Ode to Joy</i> lead + a chord track + a drum kit. That gives three overlapping sources, which is the case the note route cannot handle.</p>
+    <audio controls preload="none" src="assets/w2s/full_mix.m4a"></audio>
+    <div class="stat">
+      <div class="card"><div class="n">31</div><div class="l">buildings from onsets (waveform route)</div></div>
+      <div class="card"><div class="n">21</div><div class="l">notes found by the note route (YIN pitch)</div></div>
+      <div class="card"><div class="n">12.2 dB</div><div class="l">loudness range → "scattered clouds"</div></div>
+      <div class="card"><div class="n">432 Hz</div><div class="l">spectral centroid → "at dusk"</div></div>
+    </div>
+  </div>
+
+  <h3>From waveform to silhouette</h3>
+  <figure class="card">
+    <img src="assets/w2s/fig_full_mix.png" alt="Waveform, loudness, onsets and spectrogram of the full mix, with the three resulting silhouettes and their Canny control images" loading="lazy">
+    <figcaption>Top: the waveform and loudness. Dashed lines are building boundaries and green bars are segment peaks. Middle: the spectrogram with the low/mid/high band edges at 250 Hz and 2 kHz. Bottom: the silhouettes and the Canny edges that ControlNet receives.</figcaption>
+  </figure>
+
+  <h3>Generated skylines (SD 1.5 + ControlNet)</h3>
+  <p class="mute" style="font-size:14.5px">Each row is one encoding: the control image, then two seeds. Every row uses the same fixed prompt, so the encodings are compared fairly. The last row uses a prompt built from the audio itself.</p>
+
+  <div class="compare">
+    <div class="lab"><b>Loud · Canny</b>waveform route, one row</div>
+    <figure><img src="assets/w2s/full_mix__loud__canny__s0.jpg" loading="lazy" alt=""><figcaption>seed 0</figcaption></figure>
+    <figure><img src="assets/w2s/full_mix__loud__canny__s1.jpg" loading="lazy" alt=""><figcaption>seed 1</figcaption></figure>
+  </div>
+  <div class="compare">
+    <div class="lab"><b>Loud · Depth</b>grey level used as depth</div>
+    <figure><img src="assets/w2s/full_mix__loud__depth__s0.jpg" loading="lazy" alt=""><figcaption>seed 0</figcaption></figure>
+    <figure><img src="assets/w2s/full_mix__loud__depth__s1.jpg" loading="lazy" alt=""><figcaption>seed 1</figcaption></figure>
+  </div>
+  <div class="compare">
+    <div class="lab"><b>Bands · Canny</b>three frequency rows</div>
+    <figure><img src="assets/w2s/full_mix__bands__canny__s0.jpg" loading="lazy" alt=""><figcaption>seed 0</figcaption></figure>
+    <figure><img src="assets/w2s/full_mix__bands__canny__s1.jpg" loading="lazy" alt=""><figcaption>seed 1</figcaption></figure>
+  </div>
+  <div class="compare">
+    <div class="lab"><b>Bands · Depth</b></div>
+    <figure><img src="assets/w2s/full_mix__bands__depth__s0.jpg" loading="lazy" alt=""><figcaption>seed 0</figcaption></figure>
+    <figure><img src="assets/w2s/full_mix__bands__depth__s1.jpg" loading="lazy" alt=""><figcaption>seed 1</figcaption></figure>
+  </div>
+  <div class="compare">
+    <div class="lab"><b>Note route · Canny</b>baseline: one building per pitched note</div>
+    <figure><img src="assets/w2s/full_mix__notes__canny__s0.jpg" loading="lazy" alt=""><figcaption>seed 0</figcaption></figure>
+    <figure><img src="assets/w2s/full_mix__notes__canny__s1.jpg" loading="lazy" alt=""><figcaption>seed 1</figcaption></figure>
+  </div>
+  <div class="compare">
+    <div class="lab"><b>Loud · Canny · prompt from the audio</b>"…at dusk, …scattered clouds"</div>
+    <figure><img src="assets/w2s/full_mix__loud__canny__mood.jpg" loading="lazy" alt=""><figcaption>seed 0</figcaption></figure>
+    <div></div>
+  </div>
+
+  <h3>Side by side: what each route sees</h3>
+  <div class="three">
+    <figure><img src="assets/w2s/full_mix_loud.png" loading="lazy" alt=""><figcaption><b>Waveform: loud.</b> 31 buildings. Every drum hit and chord counts.</figcaption></figure>
+    <figure><img src="assets/w2s/full_mix_bands.png" loading="lazy" alt=""><figcaption><b>Waveform: bands.</b> Bass in the front row, cymbals as thin far towers.</figcaption></figure>
+    <figure><img src="assets/w2s/full_mix_notes.png" loading="lazy" alt=""><figcaption><b>Note route.</b> 21 wide blocks. The drums and chords blur the pitch track.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ 3. EVALUATION -->
+<section id="eval">
+  <div class="kicker">Part 3</div>
+  <h2>Evaluation</h2>
+
+  <h3>Skyline → music: listening test</h3>
+  <div class="placeholder"><b>[PLACEHOLDER: listening-test results]</b> Run <code>experiments/analyze_listening.py</code> once responses are collected, then add: matching accuracy against 50% chance (binomial test, 95% interval), the held-out-only accuracy, the musicality rating of ours vs the naive baseline (Wilcoxon), and <code>fig_listening.png</code>.</div>
+
+  <h3>Music → skyline: read-back scores for the full mix</h3>
+  <p class="mute" style="font-size:14.5px">SAM3 reads the buildings back from each generated image. The scores check how well the image kept the audio's shape.</p>
+  <table>
+    <tr><th>Encoding / control</th><th>Outline r</th><th>Buildings recall</th><th>Buildings precision</th><th>Clip identified (top-1)</th><th>Read-back vs loudness r</th></tr>
+    <tr><td>loud / canny</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
+    <tr><td>loud / depth</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
+    <tr><td>bands / canny</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
+    <tr><td>bands / depth</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
+    <tr><td>note route / canny</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
+  </table>
+  <p class="mute" style="font-size:13.5px">[PLACEHOLDER] Fill this in from <code>outputs/w2s/gen/results.json</code>, which <code>wave2skyline.py roundtrip</code> writes after the SAM3 scoring step. That file has not been generated yet.</p>
+</section>
+
+<footer>
+  skyline2music · Photos: Wikimedia Commons and Magnific, used under their licences, see <a href="credits.html">photo credits</a>. · Code: [PLACEHOLDER: repo link]
+</footer>
+</main>
+
+<script>
+const SPLIT = {tune: "tuning photo", heldout: "held-out", heldout2: "fresh test"};
+const CITIES = [
+  ["chicago","Chicago","tune","mixolydian",106],["singapore","Singapore","tune","ionian",95],
+  ["taipei","Taipei","tune","mixolydian",116],["toronto","Toronto","tune","lydian",104],
+  ["auckland","Auckland","heldout","dorian",112],["buenosaires","Buenos Aires","heldout","aeolian",112],
+  ["doha","Doha","heldout","aeolian",88],["frankfurt","Frankfurt","heldout","dorian",109],
+  ["hongkong","Hong Kong","heldout","aeolian",102],["kualalumpur","Kuala Lumpur","heldout","aeolian",94],
+  ["melbourne","Melbourne","heldout","aeolian",119],["shanghai","Shanghai","heldout","lydian",109],
+  ["sydney","Sydney","heldout","dorian",94],["bangkok","Bangkok","heldout2","aeolian",126],
+  ["brisbane","Brisbane","heldout2","dorian",126],["panama","Panama City","heldout2","dorian",97],
+  ["rotterdam","Rotterdam","heldout2","ionian",126],["shenzhen","Shenzhen","heldout2","ionian",102],
+];
+const grid = document.getElementById("cities");
+for (const [id, name, split, mode, bpm] of CITIES) {
+  const el = document.createElement("article");
+  el.className = "card city"; el.dataset.split = split;
+  el.innerHTML = `<img src="assets/s2m/${id}.jpg" alt="${name} skyline" loading="lazy">
+    <div class="body">
+      <div class="name"><b>${name}</b></div>
+      <div class="chips"><span class="chip ${split}">${SPLIT[split]}</span><span class="chip">${mode}</span><span class="chip">${bpm} bpm</span></div>
+      <div class="toggle"><button class="on" data-v="v4">Ours (v4)</button><button data-v="naive">Naive baseline</button></div>
+      <audio controls preload="none" src="assets/s2m/${id}_v4.m4a"></audio>
+    </div>`;
+  const audio = el.querySelector("audio");
+  el.querySelectorAll(".toggle button").forEach(b => b.onclick = () => {
+    el.querySelectorAll(".toggle button").forEach(x => x.classList.toggle("on", x === b));
+    const playing = !audio.paused; audio.src = `assets/s2m/${id}_${b.dataset.v}.m4a`;
+    if (playing) audio.play();
+  });
+  audio.addEventListener("play", () => document.querySelectorAll("audio").forEach(a => a !== audio && a.pause()));
+  grid.appendChild(el);
+}
+document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".city").forEach(c => c.style.display = (b.dataset.f === "all" || c.dataset.split === b.dataset.f) ? "" : "none");
+});
+document.querySelector("#m2s audio").addEventListener("play", e => document.querySelectorAll("audio").forEach(a => a !== e.target && a.pause()));
+</script>
+</body>
+</html>
