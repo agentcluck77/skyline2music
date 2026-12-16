@@ -1,0 +1,6398 @@
+{
+ "summary": {
+  "bands/canny/fixed": {
+   "roof_r": 0.3126606180045334,
+   "recall": 0.8467261904761905,
+   "precision": 0.9675726059654631,
+   "top1": 0.5,
+   "audio_r_sil": 0.2768612789236246,
+   "audio_r_img": 0.19071744570919544,
+   "n": 14
+  },
+  "bands/depth/fixed": {
+   "roof_r": 0.37407856478441565,
+   "recall": 0.8311011904761905,
+   "precision": 0.9343820861678005,
+   "top1": 0.5,
+   "audio_r_sil": 0.2768612789236246,
+   "audio_r_img": 0.13304384957700416,
+   "n": 14
+  },
+  "loud/canny/fixed": {
+   "roof_r": 0.5729584868178106,
+   "recall": 0.9129464285714286,
+   "precision": 0.6867988981343018,
+   "top1": 0.8571428571428571,
+   "audio_r_sil": 0.820047477040957,
+   "audio_r_img": 0.6654047374733271,
+   "n": 14
+  },
+  "loud/canny/mood": {
+   "roof_r": 0.6428206141599971,
+   "recall": 0.9419642857142857,
+   "precision": 0.7623603380746238,
+   "top1": 0.7142857142857143,
+   "audio_r_sil": 0.8200474770409569,
+   "audio_r_img": 0.7021436785852962,
+   "n": 7
+  },
+  "loud/depth/fixed": {
+   "roof_r": 0.5552157752121525,
+   "recall": 0.9241071428571429,
+   "precision": 0.729877593329822,
+   "top1": 0.8571428571428571,
+   "audio_r_sil": 0.820047477040957,
+   "audio_r_img": 0.5855060146606625,
+   "n": 14
+  },
+  "notes/canny/fixed": {
+   "roof_r": 0.5306486826701502,
+   "recall": 0.7790178571428571,
+   "precision": 0.8286601265187435,
+   "top1": 0.6666666666666666,
+   "audio_r_sil": 0.02962865585924269,
+   "audio_r_img": -0.009637639410287552,
+   "n": 12
+  }
+ },
+ "images": {
+  "amazing_grace__loud__canny__s0": {
+   "clip": "amazing_grace",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 22,
+   "recall": 0.875,
+   "precision": 0.6363636363636364,
+   "roof_r": 0.4600160846239683,
+   "audio_r_sil": 0.820692833448041,
+   "audio_r_img": 0.5191489893048653,
+   "kept": [
+    [
+     0,
+     27
+    ],
+    [
+     30,
+     64
+    ],
+    [
+     57,
+     92
+    ],
+    [
+     93,
+     130
+    ],
+    [
+     130,
+     160
+    ],
+    [
+     157,
+     191
+    ],
+    [
+     191,
+     223
+    ],
+    [
+     227,
+     259
+    ],
+    [
+     256,
+     289
+    ],
+    [
+     282,
+     318
+    ],
+    [
+     322,
+     354
+    ],
+    [
+     353,
+     385
+    ],
+    [
+     386,
+     419
+    ],
+    [
+     420,
+     443
+    ],
+    [
+     443,
+     465
+    ],
+    [
+     471,
+     521
+    ],
+    [
+     519,
+     551
+    ],
+    [
+     553,
+     586
+    ],
+    [
+     587,
+     602
+    ],
+    [
+     602,
+     647
+    ],
+    [
+     654,
+     696
+    ],
+    [
+     699,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "amazing_grace__loud__canny__s1": {
+   "clip": "amazing_grace",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 26,
+   "recall": 0.9375,
+   "precision": 0.5769230769230769,
+   "roof_r": 0.3756492397712117,
+   "audio_r_sil": 0.820692833448041,
+   "audio_r_img": 0.6504103215834925,
+   "kept": [
+    [
+     0,
+     18
+    ],
+    [
+     6,
+     33
+    ],
+    [
+     32,
+     66
+    ],
+    [
+     68,
+     97
+    ],
+    [
+     93,
+     110
+    ],
+    [
+     109,
+     159
+    ],
+    [
+     131,
+     159
+    ],
+    [
+     159,
+     189
+    ],
+    [
+     188,
+     208
+    ],
+    [
+     205,
+     223
+    ],
+    [
+     225,
+     259
+    ],
+    [
+     261,
+     288
+    ],
+    [
+     288,
+     319
+    ],
+    [
+     320,
+     358
+    ],
+    [
+     332,
+     382
+    ],
+    [
+     381,
+     418
+    ],
+    [
+     422,
+     450
+    ],
+    [
+     455,
+     505
+    ],
+    [
+     492,
+     519
+    ],
+    [
+     519,
+     548
+    ],
+    [
+     547,
+     586
+    ],
+    [
+     589,
+     617
+    ],
+    [
+     619,
+     652
+    ],
+    [
+     653,
+     695
+    ],
+    [
+     696,
+     743
+    ],
+    [
+     747,
+     767
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "amazing_grace__loud__depth__s0": {
+   "clip": "amazing_grace",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 23,
+   "recall": 0.875,
+   "precision": 0.6086956521739131,
+   "roof_r": 0.5849088819485804,
+   "audio_r_sil": 0.820692833448041,
+   "audio_r_img": 0.667471968085377,
+   "kept": [
+    [
+     0,
+     24
+    ],
+    [
+     24,
+     38
+    ],
+    [
+     38,
+     64
+    ],
+    [
+     60,
+     90
+    ],
+    [
+     99,
+     122
+    ],
+    [
+     129,
+     158
+    ],
+    [
+     159,
+     187
+    ],
+    [
+     190,
+     221
+    ],
+    [
+     229,
+     256
+    ],
+    [
+     256,
+     287
+    ],
+    [
+     293,
+     318
+    ],
+    [
+     328,
+     354
+    ],
+    [
+     338,
+     382
+    ],
+    [
+     385,
+     417
+    ],
+    [
+     424,
+     441
+    ],
+    [
+     440,
+     452
+    ],
+    [
+     460,
+     522
+    ],
+    [
+     525,
+     549
+    ],
+    [
+     555,
+     585
+    ],
+    [
+     556,
+     619
+    ],
+    [
+     621,
+     646
+    ],
+    [
+     654,
+     695
+    ],
+    [
+     697,
+     763
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "amazing_grace__loud__depth__s1": {
+   "clip": "amazing_grace",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 17,
+   "recall": 0.875,
+   "precision": 0.8235294117647058,
+   "roof_r": 0.46340627543800367,
+   "audio_r_sil": 0.820692833448041,
+   "audio_r_img": 0.5564508150255285,
+   "kept": [
+    [
+     0,
+     11
+    ],
+    [
+     12,
+     34
+    ],
+    [
+     36,
+     87
+    ],
+    [
+     104,
+     124
+    ],
+    [
+     129,
+     185
+    ],
+    [
+     187,
+     206
+    ],
+    [
+     205,
+     222
+    ],
+    [
+     229,
+     258
+    ],
+    [
+     259,
+     287
+    ],
+    [
+     293,
+     319
+    ],
+    [
+     325,
+     357
+    ],
+    [
+     424,
+     450
+    ],
+    [
+     461,
+     513
+    ],
+    [
+     523,
+     547
+    ],
+    [
+     546,
+     610
+    ],
+    [
+     620,
+     651
+    ],
+    [
+     653,
+     759
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "amazing_grace__bands__canny__s0": {
+   "clip": "amazing_grace",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 11,
+   "recall": 0.6875,
+   "precision": 1.0,
+   "roof_r": 0.3077518021957267,
+   "audio_r_sil": 0.11313322641684767,
+   "audio_r_img": 0.11182019929888135,
+   "kept": [
+    [
+     0,
+     29
+    ],
+    [
+     33,
+     71
+    ],
+    [
+     97,
+     126
+    ],
+    [
+     134,
+     188
+    ],
+    [
+     194,
+     231
+    ],
+    [
+     229,
+     289
+    ],
+    [
+     352,
+     383
+    ],
+    [
+     420,
+     454
+    ],
+    [
+     558,
+     603
+    ],
+    [
+     619,
+     648
+    ],
+    [
+     667,
+     744
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "amazing_grace__bands__canny__s1": {
+   "clip": "amazing_grace",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 16,
+   "recall": 0.9375,
+   "precision": 0.9375,
+   "roof_r": -0.019423489854827027,
+   "audio_r_sil": 0.11313322641684767,
+   "audio_r_img": 0.03373745611231641,
+   "kept": [
+    [
+     0,
+     4
+    ],
+    [
+     3,
+     33
+    ],
+    [
+     36,
+     91
+    ],
+    [
+     91,
+     113
+    ],
+    [
+     98,
+     128
+    ],
+    [
+     131,
+     187
+    ],
+    [
+     189,
+     226
+    ],
+    [
+     229,
+     287
+    ],
+    [
+     291,
+     319
+    ],
+    [
+     325,
+     417
+    ],
+    [
+     418,
+     453
+    ],
+    [
+     457,
+     518
+    ],
+    [
+     517,
+     551
+    ],
+    [
+     553,
+     614
+    ],
+    [
+     619,
+     650
+    ],
+    [
+     655,
+     762
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "amazing_grace__bands__depth__s0": {
+   "clip": "amazing_grace",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 16,
+   "recall": 0.9375,
+   "precision": 0.9375,
+   "roof_r": 0.42737420578737834,
+   "audio_r_sil": 0.11313322641684767,
+   "audio_r_img": 0.06995277066946384,
+   "kept": [
+    [
+     0,
+     26
+    ],
+    [
+     36,
+     91
+    ],
+    [
+     100,
+     123
+    ],
+    [
+     130,
+     191
+    ],
+    [
+     186,
+     223
+    ],
+    [
+     231,
+     286
+    ],
+    [
+     293,
+     319
+    ],
+    [
+     330,
+     414
+    ],
+    [
+     423,
+     450
+    ],
+    [
+     458,
+     513
+    ],
+    [
+     514,
+     524
+    ],
+    [
+     525,
+     545
+    ],
+    [
+     541,
+     554
+    ],
+    [
+     558,
+     611
+    ],
+    [
+     621,
+     645
+    ],
+    [
+     663,
+     754
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "amazing_grace__bands__depth__s1": {
+   "clip": "amazing_grace",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 13,
+   "recall": 0.8125,
+   "precision": 1.0,
+   "roof_r": 0.7901444508428922,
+   "audio_r_sil": 0.11313322641684767,
+   "audio_r_img": 0.11451785331034413,
+   "kept": [
+    [
+     0,
+     26
+    ],
+    [
+     38,
+     86
+    ],
+    [
+     136,
+     185
+    ],
+    [
+     196,
+     220
+    ],
+    [
+     231,
+     285
+    ],
+    [
+     293,
+     317
+    ],
+    [
+     329,
+     412
+    ],
+    [
+     425,
+     449
+    ],
+    [
+     461,
+     513
+    ],
+    [
+     523,
+     549
+    ],
+    [
+     558,
+     610
+    ],
+    [
+     621,
+     643
+    ],
+    [
+     662,
+     754
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "amazing_grace__notes__canny__s0": {
+   "clip": "amazing_grace",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 19,
+   "recall": 0.9375,
+   "precision": 0.7894736842105263,
+   "roof_r": 0.8627730948368818,
+   "audio_r_sil": 0.13762795691032984,
+   "audio_r_img": 0.1020898310778106,
+   "kept": [
+    [
+     0,
+     26
+    ],
+    [
+     27,
+     36
+    ],
+    [
+     34,
+     90
+    ],
+    [
+     93,
+     116
+    ],
+    [
+     116,
+     133
+    ],
+    [
+     136,
+     197
+    ],
+    [
+     200,
+     229
+    ],
+    [
+     232,
+     293
+    ],
+    [
+     282,
+     347
+    ],
+    [
+     342,
+     385
+    ],
+    [
+     387,
+     410
+    ],
+    [
+     403,
+     432
+    ],
+    [
+     434,
+     465
+    ],
+    [
+     468,
+     525
+    ],
+    [
+     535,
+     563
+    ],
+    [
+     565,
+     620
+    ],
+    [
+     628,
+     662
+    ],
+    [
+     662,
+     674
+    ],
+    [
+     674,
+     763
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "amazing_grace__notes__canny__s1": {
+   "clip": "amazing_grace",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 16,
+   "recall": 0.875,
+   "precision": 0.875,
+   "roof_r": 0.8493615141044233,
+   "audio_r_sil": 0.13762795691032984,
+   "audio_r_img": 0.17028715027421912,
+   "kept": [
+    [
+     0,
+     34
+    ],
+    [
+     34,
+     90
+    ],
+    [
+     102,
+     197
+    ],
+    [
+     201,
+     228
+    ],
+    [
+     232,
+     294
+    ],
+    [
+     299,
+     331
+    ],
+    [
+     334,
+     401
+    ],
+    [
+     405,
+     431
+    ],
+    [
+     432,
+     463
+    ],
+    [
+     466,
+     525
+    ],
+    [
+     527,
+     545
+    ],
+    [
+     543,
+     564
+    ],
+    [
+     562,
+     620
+    ],
+    [
+     621,
+     657
+    ],
+    [
+     629,
+     660
+    ],
+    [
+     665,
+     763
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "amazing_grace__loud__canny__mood": {
+   "clip": "amazing_grace",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear calm sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 21,
+   "recall": 0.875,
+   "precision": 0.6666666666666666,
+   "roof_r": 0.42098832986192564,
+   "audio_r_sil": 0.820692833448041,
+   "audio_r_img": 0.4541209554404079,
+   "kept": [
+    [
+     0,
+     27
+    ],
+    [
+     29,
+     64
+    ],
+    [
+     57,
+     92
+    ],
+    [
+     93,
+     131
+    ],
+    [
+     129,
+     160
+    ],
+    [
+     156,
+     191
+    ],
+    [
+     184,
+     223
+    ],
+    [
+     227,
+     258
+    ],
+    [
+     256,
+     289
+    ],
+    [
+     280,
+     318
+    ],
+    [
+     321,
+     355
+    ],
+    [
+     341,
+     384
+    ],
+    [
+     386,
+     419
+    ],
+    [
+     421,
+     443
+    ],
+    [
+     467,
+     514
+    ],
+    [
+     519,
+     551
+    ],
+    [
+     552,
+     586
+    ],
+    [
+     587,
+     602
+    ],
+    [
+     609,
+     647
+    ],
+    [
+     654,
+     696
+    ],
+    [
+     699,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__loud__canny__s0": {
+   "clip": "chords",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 20,
+   "recall": 1.0,
+   "precision": 0.4,
+   "roof_r": 0.8556169080474821,
+   "audio_r_sil": 0.8027285987614536,
+   "audio_r_img": 0.7989486293683374,
+   "kept": [
+    [
+     0,
+     26
+    ],
+    [
+     28,
+     68
+    ],
+    [
+     69,
+     89
+    ],
+    [
+     90,
+     119
+    ],
+    [
+     112,
+     163
+    ],
+    [
+     153,
+     183
+    ],
+    [
+     184,
+     211
+    ],
+    [
+     194,
+     273
+    ],
+    [
+     278,
+     303
+    ],
+    [
+     304,
+     365
+    ],
+    [
+     371,
+     398
+    ],
+    [
+     386,
+     461
+    ],
+    [
+     467,
+     492
+    ],
+    [
+     493,
+     524
+    ],
+    [
+     495,
+     552
+    ],
+    [
+     557,
+     586
+    ],
+    [
+     589,
+     650
+    ],
+    [
+     653,
+     677
+    ],
+    [
+     677,
+     708
+    ],
+    [
+     710,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__loud__canny__s1": {
+   "clip": "chords",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 18,
+   "recall": 1.0,
+   "precision": 0.4444444444444444,
+   "roof_r": 0.5947568251393658,
+   "audio_r_sil": 0.8027285987614536,
+   "audio_r_img": 0.6548187999586498,
+   "kept": [
+    [
+     0,
+     22
+    ],
+    [
+     20,
+     86
+    ],
+    [
+     90,
+     118
+    ],
+    [
+     149,
+     181
+    ],
+    [
+     183,
+     208
+    ],
+    [
+     208,
+     273
+    ],
+    [
+     277,
+     303
+    ],
+    [
+     304,
+     333
+    ],
+    [
+     333,
+     367
+    ],
+    [
+     372,
+     398
+    ],
+    [
+     400,
+     462
+    ],
+    [
+     466,
+     493
+    ],
+    [
+     523,
+     556
+    ],
+    [
+     557,
+     582
+    ],
+    [
+     582,
+     648
+    ],
+    [
+     652,
+     678
+    ],
+    [
+     678,
+     708
+    ],
+    [
+     707,
+     765
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__loud__depth__s0": {
+   "clip": "chords",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 11,
+   "recall": 1.0,
+   "precision": 0.7272727272727273,
+   "roof_r": 0.7601210887731261,
+   "audio_r_sil": 0.8027285987614536,
+   "audio_r_img": 0.7364267276203543,
+   "kept": [
+    [
+     0,
+     22
+    ],
+    [
+     9,
+     84
+    ],
+    [
+     94,
+     163
+    ],
+    [
+     185,
+     269
+    ],
+    [
+     280,
+     302
+    ],
+    [
+     292,
+     331
+    ],
+    [
+     302,
+     361
+    ],
+    [
+     378,
+     457
+    ],
+    [
+     471,
+     548
+    ],
+    [
+     562,
+     644
+    ],
+    [
+     659,
+     760
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__loud__depth__s1": {
+   "clip": "chords",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 21,
+   "recall": 1.0,
+   "precision": 0.38095238095238093,
+   "roof_r": 0.9297906884577739,
+   "audio_r_sil": 0.8027285987614536,
+   "audio_r_img": 0.7703307244783278,
+   "kept": [
+    [
+     0,
+     4
+    ],
+    [
+     3,
+     23
+    ],
+    [
+     10,
+     84
+    ],
+    [
+     93,
+     119
+    ],
+    [
+     119,
+     150
+    ],
+    [
+     150,
+     178
+    ],
+    [
+     184,
+     208
+    ],
+    [
+     207,
+     270
+    ],
+    [
+     278,
+     303
+    ],
+    [
+     304,
+     330
+    ],
+    [
+     331,
+     365
+    ],
+    [
+     373,
+     399
+    ],
+    [
+     400,
+     460
+    ],
+    [
+     468,
+     493
+    ],
+    [
+     493,
+     521
+    ],
+    [
+     518,
+     551
+    ],
+    [
+     558,
+     584
+    ],
+    [
+     574,
+     648
+    ],
+    [
+     651,
+     678
+    ],
+    [
+     664,
+     704
+    ],
+    [
+     707,
+     766
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__bands__canny__s0": {
+   "clip": "chords",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 7,
+   "recall": 0.875,
+   "precision": 1.0,
+   "roof_r": 0.4394913090426381,
+   "audio_r_sil": -0.024212871521374423,
+   "audio_r_img": 0.2066902595275544,
+   "kept": [
+    [
+     4,
+     84
+    ],
+    [
+     93,
+     181
+    ],
+    [
+     189,
+     272
+    ],
+    [
+     280,
+     366
+    ],
+    [
+     375,
+     461
+    ],
+    [
+     469,
+     552
+    ],
+    [
+     560,
+     647
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__bands__canny__s1": {
+   "clip": "chords",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 8,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.8281088410850217,
+   "audio_r_sil": -0.024212871521374423,
+   "audio_r_img": -0.06974852350052035,
+   "kept": [
+    [
+     4,
+     83
+    ],
+    [
+     92,
+     178
+    ],
+    [
+     187,
+     273
+    ],
+    [
+     282,
+     364
+    ],
+    [
+     372,
+     461
+    ],
+    [
+     468,
+     552
+    ],
+    [
+     559,
+     648
+    ],
+    [
+     657,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__bands__depth__s0": {
+   "clip": "chords",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 8,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.670252319152628,
+   "audio_r_sil": -0.024212871521374423,
+   "audio_r_img": 0.05675106772646071,
+   "kept": [
+    [
+     2,
+     82
+    ],
+    [
+     95,
+     164
+    ],
+    [
+     189,
+     268
+    ],
+    [
+     282,
+     359
+    ],
+    [
+     379,
+     457
+    ],
+    [
+     470,
+     548
+    ],
+    [
+     564,
+     644
+    ],
+    [
+     661,
+     760
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "chords__bands__depth__s1": {
+   "clip": "chords",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 9,
+   "recall": 1.0,
+   "precision": 0.8888888888888888,
+   "roof_r": 0.4014358765923906,
+   "audio_r_sil": -0.024212871521374423,
+   "audio_r_img": -0.06993856884825041,
+   "kept": [
+    [
+     1,
+     83
+    ],
+    [
+     93,
+     166
+    ],
+    [
+     163,
+     178
+    ],
+    [
+     188,
+     270
+    ],
+    [
+     281,
+     363
+    ],
+    [
+     374,
+     457
+    ],
+    [
+     470,
+     550
+    ],
+    [
+     562,
+     646
+    ],
+    [
+     662,
+     759
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "chords__notes__canny__s0": {
+   "clip": "chords",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 14,
+   "recall": 1.0,
+   "precision": 0.8571428571428571,
+   "roof_r": 0.7691279101654627,
+   "audio_r_sil": -0.20536422331638382,
+   "audio_r_img": -0.1492474025401283,
+   "kept": [
+    [
+     2,
+     72
+    ],
+    [
+     75,
+     135
+    ],
+    [
+     137,
+     183
+    ],
+    [
+     195,
+     224
+    ],
+    [
+     228,
+     291
+    ],
+    [
+     296,
+     377
+    ],
+    [
+     383,
+     471
+    ],
+    [
+     475,
+     511
+    ],
+    [
+     515,
+     561
+    ],
+    [
+     589,
+     612
+    ],
+    [
+     613,
+     631
+    ],
+    [
+     633,
+     668
+    ],
+    [
+     670,
+     703
+    ],
+    [
+     703,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "chords__notes__canny__s1": {
+   "clip": "chords",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 17,
+   "recall": 1.0,
+   "precision": 0.7058823529411765,
+   "roof_r": 0.7818141645519361,
+   "audio_r_sil": -0.20536422331638382,
+   "audio_r_img": -0.2145532057641593,
+   "kept": [
+    [
+     0,
+     4
+    ],
+    [
+     6,
+     77
+    ],
+    [
+     84,
+     134
+    ],
+    [
+     139,
+     182
+    ],
+    [
+     184,
+     196
+    ],
+    [
+     187,
+     223
+    ],
+    [
+     227,
+     275
+    ],
+    [
+     277,
+     292
+    ],
+    [
+     295,
+     376
+    ],
+    [
+     381,
+     473
+    ],
+    [
+     475,
+     489
+    ],
+    [
+     488,
+     515
+    ],
+    [
+     514,
+     580
+    ],
+    [
+     611,
+     630
+    ],
+    [
+     630,
+     671
+    ],
+    [
+     675,
+     696
+    ],
+    [
+     700,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "chords__loud__canny__mood": {
+   "clip": "chords",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at night, city lights glowing, tall glass skyscrapers, clear calm sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 10,
+   "recall": 1.0,
+   "precision": 0.8,
+   "roof_r": 0.7938755355695643,
+   "audio_r_sil": 0.8027285987614536,
+   "audio_r_img": 0.747695514414119,
+   "kept": [
+    [
+     5,
+     85
+    ],
+    [
+     92,
+     161
+    ],
+    [
+     153,
+     183
+    ],
+    [
+     183,
+     211
+    ],
+    [
+     191,
+     272
+    ],
+    [
+     281,
+     365
+    ],
+    [
+     376,
+     461
+    ],
+    [
+     470,
+     552
+    ],
+    [
+     559,
+     647
+    ],
+    [
+     658,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__loud__canny__s0": {
+   "clip": "crescendo",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 23,
+   "recall": 1.0,
+   "precision": 0.5217391304347826,
+   "roof_r": 0.6912113645958836,
+   "audio_r_sil": 0.8533681870256221,
+   "audio_r_img": 0.6528971103440964,
+   "kept": [
+    [
+     0,
+     28
+    ],
+    [
+     28,
+     62
+    ],
+    [
+     61,
+     118
+    ],
+    [
+     121,
+     176
+    ],
+    [
+     165,
+     182
+    ],
+    [
+     181,
+     214
+    ],
+    [
+     188,
+     224
+    ],
+    [
+     224,
+     242
+    ],
+    [
+     241,
+     275
+    ],
+    [
+     255,
+     297
+    ],
+    [
+     302,
+     359
+    ],
+    [
+     363,
+     400
+    ],
+    [
+     383,
+     424
+    ],
+    [
+     428,
+     483
+    ],
+    [
+     492,
+     543
+    ],
+    [
+     544,
+     567
+    ],
+    [
+     550,
+     587
+    ],
+    [
+     589,
+     612
+    ],
+    [
+     617,
+     658
+    ],
+    [
+     659,
+     675
+    ],
+    [
+     675,
+     706
+    ],
+    [
+     707,
+     734
+    ],
+    [
+     728,
+     765
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__loud__canny__s1": {
+   "clip": "crescendo",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 24,
+   "recall": 1.0,
+   "precision": 0.5,
+   "roof_r": 0.8297417565329054,
+   "audio_r_sil": 0.8533681870256221,
+   "audio_r_img": 0.8158355243550829,
+   "kept": [
+    [
+     0,
+     4
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     29,
+     55
+    ],
+    [
+     58,
+     118
+    ],
+    [
+     120,
+     158
+    ],
+    [
+     157,
+     181
+    ],
+    [
+     181,
+     210
+    ],
+    [
+     203,
+     241
+    ],
+    [
+     244,
+     278
+    ],
+    [
+     280,
+     303
+    ],
+    [
+     305,
+     347
+    ],
+    [
+     339,
+     364
+    ],
+    [
+     366,
+     400
+    ],
+    [
+     400,
+     429
+    ],
+    [
+     430,
+     466
+    ],
+    [
+     467,
+     489
+    ],
+    [
+     487,
+     541
+    ],
+    [
+     545,
+     581
+    ],
+    [
+     571,
+     612
+    ],
+    [
+     612,
+     651
+    ],
+    [
+     647,
+     673
+    ],
+    [
+     675,
+     712
+    ],
+    [
+     706,
+     733
+    ],
+    [
+     714,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__loud__depth__s0": {
+   "clip": "crescendo",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 16,
+   "recall": 1.0,
+   "precision": 0.75,
+   "roof_r": 0.79916855898199,
+   "audio_r_sil": 0.8533681870256221,
+   "audio_r_img": 0.7593681705275448,
+   "kept": [
+    [
+     0,
+     27
+    ],
+    [
+     29,
+     52
+    ],
+    [
+     57,
+     113
+    ],
+    [
+     121,
+     169
+    ],
+    [
+     183,
+     233
+    ],
+    [
+     244,
+     294
+    ],
+    [
+     307,
+     357
+    ],
+    [
+     368,
+     396
+    ],
+    [
+     382,
+     418
+    ],
+    [
+     428,
+     478
+    ],
+    [
+     490,
+     540
+    ],
+    [
+     551,
+     600
+    ],
+    [
+     613,
+     660
+    ],
+    [
+     673,
+     701
+    ],
+    [
+     699,
+     727
+    ],
+    [
+     727,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__loud__depth__s1": {
+   "clip": "crescendo",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 18,
+   "recall": 1.0,
+   "precision": 0.6666666666666666,
+   "roof_r": 0.7043472468374591,
+   "audio_r_sil": 0.8533681870256221,
+   "audio_r_img": 0.6923565947002418,
+   "kept": [
+    [
+     3,
+     26
+    ],
+    [
+     27,
+     50
+    ],
+    [
+     60,
+     107
+    ],
+    [
+     121,
+     171
+    ],
+    [
+     182,
+     209
+    ],
+    [
+     209,
+     234
+    ],
+    [
+     245,
+     278
+    ],
+    [
+     279,
+     296
+    ],
+    [
+     305,
+     357
+    ],
+    [
+     368,
+     414
+    ],
+    [
+     429,
+     478
+    ],
+    [
+     491,
+     516
+    ],
+    [
+     509,
+     542
+    ],
+    [
+     545,
+     578
+    ],
+    [
+     575,
+     608
+    ],
+    [
+     614,
+     663
+    ],
+    [
+     668,
+     713
+    ],
+    [
+     697,
+     760
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__bands__canny__s0": {
+   "clip": "crescendo",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 13,
+   "recall": 0.9166666666666666,
+   "precision": 0.8461538461538461,
+   "roof_r": 0.09247548476857279,
+   "audio_r_sil": 0.42416242319172803,
+   "audio_r_img": 0.3314105977270729,
+   "kept": [
+    [
+     0,
+     11
+    ],
+    [
+     11,
+     39
+    ],
+    [
+     27,
+     58
+    ],
+    [
+     59,
+     124
+    ],
+    [
+     121,
+     177
+    ],
+    [
+     182,
+     236
+    ],
+    [
+     242,
+     297
+    ],
+    [
+     300,
+     359
+    ],
+    [
+     363,
+     421
+    ],
+    [
+     427,
+     482
+    ],
+    [
+     487,
+     543
+    ],
+    [
+     549,
+     606
+    ],
+    [
+     612,
+     667
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "crescendo__bands__canny__s1": {
+   "clip": "crescendo",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 13,
+   "recall": 1.0,
+   "precision": 0.9230769230769231,
+   "roof_r": 0.9429066673707241,
+   "audio_r_sil": 0.42416242319172803,
+   "audio_r_img": 0.42420601375440786,
+   "kept": [
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     42
+    ],
+    [
+     59,
+     112
+    ],
+    [
+     121,
+     176
+    ],
+    [
+     183,
+     239
+    ],
+    [
+     244,
+     298
+    ],
+    [
+     304,
+     361
+    ],
+    [
+     367,
+     424
+    ],
+    [
+     430,
+     483
+    ],
+    [
+     492,
+     542
+    ],
+    [
+     547,
+     608
+    ],
+    [
+     617,
+     666
+    ],
+    [
+     676,
+     763
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__bands__depth__s0": {
+   "clip": "crescendo",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 14,
+   "recall": 0.9166666666666666,
+   "precision": 0.7857142857142857,
+   "roof_r": 0.3150644864301053,
+   "audio_r_sil": 0.42416242319172803,
+   "audio_r_img": 0.13536629224438884,
+   "kept": [
+    [
+     0,
+     10
+    ],
+    [
+     9,
+     39
+    ],
+    [
+     28,
+     65
+    ],
+    [
+     57,
+     110
+    ],
+    [
+     99,
+     131
+    ],
+    [
+     122,
+     179
+    ],
+    [
+     182,
+     231
+    ],
+    [
+     243,
+     294
+    ],
+    [
+     305,
+     358
+    ],
+    [
+     372,
+     417
+    ],
+    [
+     429,
+     478
+    ],
+    [
+     492,
+     540
+    ],
+    [
+     612,
+     661
+    ],
+    [
+     676,
+     757
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__bands__depth__s1": {
+   "clip": "crescendo",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 14,
+   "recall": 1.0,
+   "precision": 0.8571428571428571,
+   "roof_r": 0.9021138409441297,
+   "audio_r_sil": 0.42416242319172803,
+   "audio_r_img": 0.4252107542262613,
+   "kept": [
+    [
+     0,
+     7
+    ],
+    [
+     6,
+     39
+    ],
+    [
+     40,
+     50
+    ],
+    [
+     59,
+     110
+    ],
+    [
+     123,
+     171
+    ],
+    [
+     185,
+     232
+    ],
+    [
+     245,
+     294
+    ],
+    [
+     306,
+     356
+    ],
+    [
+     370,
+     416
+    ],
+    [
+     430,
+     478
+    ],
+    [
+     492,
+     540
+    ],
+    [
+     553,
+     600
+    ],
+    [
+     614,
+     662
+    ],
+    [
+     675,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "crescendo__notes__canny__s0": {
+   "clip": "crescendo",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 8,
+   "recall": 0.625,
+   "precision": 0.625,
+   "roof_r": -0.10161867510941858,
+   "audio_r_sil": 0.0,
+   "audio_r_img": -0.06211751273576426,
+   "kept": [
+    [
+     2,
+     112
+    ],
+    [
+     179,
+     235
+    ],
+    [
+     243,
+     304
+    ],
+    [
+     308,
+     381
+    ],
+    [
+     415,
+     445
+    ],
+    [
+     480,
+     508
+    ],
+    [
+     509,
+     563
+    ],
+    [
+     660,
+     744
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 6
+  },
+  "crescendo__notes__canny__s1": {
+   "clip": "crescendo",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 8,
+   "n_out": 3,
+   "recall": 0.375,
+   "precision": 1.0,
+   "roof_r": -0.29260116156414706,
+   "audio_r_sil": 0.0,
+   "audio_r_img": -0.2577729709093565,
+   "kept": [
+    [
+     0,
+     15
+    ],
+    [
+     36,
+     68
+    ],
+    [
+     543,
+     587
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 6
+  },
+  "crescendo__loud__canny__mood": {
+   "clip": "crescendo",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, dramatic stormy clouds, calm water in the foreground, sharp focus, high quality",
+   "n_in": 12,
+   "n_out": 27,
+   "recall": 1.0,
+   "precision": 0.4444444444444444,
+   "roof_r": 0.7198486266168664,
+   "audio_r_sil": 0.8533681870256221,
+   "audio_r_img": 0.6946372756946058,
+   "kept": [
+    [
+     0,
+     27
+    ],
+    [
+     27,
+     64
+    ],
+    [
+     59,
+     117
+    ],
+    [
+     121,
+     161
+    ],
+    [
+     153,
+     180
+    ],
+    [
+     181,
+     214
+    ],
+    [
+     189,
+     224
+    ],
+    [
+     224,
+     242
+    ],
+    [
+     242,
+     277
+    ],
+    [
+     251,
+     286
+    ],
+    [
+     285,
+     301
+    ],
+    [
+     301,
+     339
+    ],
+    [
+     321,
+     361
+    ],
+    [
+     360,
+     383
+    ],
+    [
+     384,
+     425
+    ],
+    [
+     428,
+     470
+    ],
+    [
+     469,
+     492
+    ],
+    [
+     495,
+     545
+    ],
+    [
+     546,
+     567
+    ],
+    [
+     550,
+     587
+    ],
+    [
+     588,
+     613
+    ],
+    [
+     614,
+     646
+    ],
+    [
+     627,
+     658
+    ],
+    [
+     658,
+     674
+    ],
+    [
+     674,
+     706
+    ],
+    [
+     709,
+     733
+    ],
+    [
+     729,
+     765
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "drums__loud__canny__s0": {
+   "clip": "drums",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 6,
+   "recall": 0.1875,
+   "precision": 1.0,
+   "roof_r": 0.10274800652088131,
+   "audio_r_sil": 0.743663382690092,
+   "audio_r_img": 0.0218039179801931,
+   "kept": [
+    [
+     40,
+     67
+    ],
+    [
+     469,
+     489
+    ],
+    [
+     490,
+     510
+    ],
+    [
+     510,
+     542
+    ],
+    [
+     717,
+     743
+    ],
+    [
+     743,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "drums__loud__canny__s1": {
+   "clip": "drums",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 27,
+   "recall": 0.84375,
+   "precision": 1.0,
+   "roof_r": 0.3458833641617894,
+   "audio_r_sil": 0.743663382690092,
+   "audio_r_img": 0.6110505044112957,
+   "kept": [
+    [
+     1,
+     20
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     34,
+     65
+    ],
+    [
+     67,
+     87
+    ],
+    [
+     90,
+     113
+    ],
+    [
+     114,
+     137
+    ],
+    [
+     136,
+     158
+    ],
+    [
+     156,
+     184
+    ],
+    [
+     184,
+     209
+    ],
+    [
+     211,
+     234
+    ],
+    [
+     223,
+     254
+    ],
+    [
+     258,
+     279
+    ],
+    [
+     280,
+     304
+    ],
+    [
+     302,
+     327
+    ],
+    [
+     329,
+     350
+    ],
+    [
+     356,
+     378
+    ],
+    [
+     376,
+     400
+    ],
+    [
+     448,
+     468
+    ],
+    [
+     469,
+     493
+    ],
+    [
+     518,
+     541
+    ],
+    [
+     544,
+     567
+    ],
+    [
+     566,
+     587
+    ],
+    [
+     600,
+     622
+    ],
+    [
+     613,
+     652
+    ],
+    [
+     676,
+     695
+    ],
+    [
+     696,
+     718
+    ],
+    [
+     719,
+     751
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "drums__loud__depth__s0": {
+   "clip": "drums",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 24,
+   "recall": 0.71875,
+   "precision": 0.9583333333333334,
+   "roof_r": 0.40263915099458414,
+   "audio_r_sil": 0.743663382690092,
+   "audio_r_img": 0.3077800072526445,
+   "kept": [
+    [
+     0,
+     21
+    ],
+    [
+     20,
+     39
+    ],
+    [
+     39,
+     65
+    ],
+    [
+     66,
+     91
+    ],
+    [
+     98,
+     136
+    ],
+    [
+     141,
+     163
+    ],
+    [
+     186,
+     211
+    ],
+    [
+     224,
+     251
+    ],
+    [
+     254,
+     282
+    ],
+    [
+     349,
+     359
+    ],
+    [
+     379,
+     434
+    ],
+    [
+     447,
+     471
+    ],
+    [
+     472,
+     494
+    ],
+    [
+     488,
+     515
+    ],
+    [
+     515,
+     543
+    ],
+    [
+     558,
+     586
+    ],
+    [
+     568,
+     599
+    ],
+    [
+     600,
+     628
+    ],
+    [
+     628,
+     652
+    ],
+    [
+     652,
+     676
+    ],
+    [
+     676,
+     695
+    ],
+    [
+     696,
+     724
+    ],
+    [
+     724,
+     757
+    ],
+    [
+     749,
+     767
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "drums__loud__depth__s1": {
+   "clip": "drums",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 20,
+   "recall": 0.5625,
+   "precision": 0.9,
+   "roof_r": 0.21290362969284435,
+   "audio_r_sil": 0.743663382690092,
+   "audio_r_img": 0.37753972836920524,
+   "kept": [
+    [
+     52,
+     68
+    ],
+    [
+     68,
+     87
+    ],
+    [
+     93,
+     132
+    ],
+    [
+     134,
+     158
+    ],
+    [
+     161,
+     189
+    ],
+    [
+     186,
+     224
+    ],
+    [
+     214,
+     257
+    ],
+    [
+     259,
+     280
+    ],
+    [
+     283,
+     330
+    ],
+    [
+     331,
+     353
+    ],
+    [
+     334,
+     362
+    ],
+    [
+     356,
+     378
+    ],
+    [
+     381,
+     443
+    ],
+    [
+     446,
+     470
+    ],
+    [
+     475,
+     518
+    ],
+    [
+     555,
+     583
+    ],
+    [
+     572,
+     596
+    ],
+    [
+     598,
+     624
+    ],
+    [
+     623,
+     643
+    ],
+    [
+     698,
+     759
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "drums__bands__canny__s0": {
+   "clip": "drums",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 28,
+   "recall": 0.84375,
+   "precision": 0.9642857142857143,
+   "roof_r": 0.2196664381417778,
+   "audio_r_sil": 0.20517458310102293,
+   "audio_r_img": 0.27450796700699476,
+   "kept": [
+    [
+     0,
+     22
+    ],
+    [
+     20,
+     41
+    ],
+    [
+     33,
+     61
+    ],
+    [
+     93,
+     114
+    ],
+    [
+     112,
+     136
+    ],
+    [
+     137,
+     161
+    ],
+    [
+     167,
+     185
+    ],
+    [
+     187,
+     210
+    ],
+    [
+     210,
+     228
+    ],
+    [
+     229,
+     254
+    ],
+    [
+     256,
+     279
+    ],
+    [
+     282,
+     301
+    ],
+    [
+     300,
+     325
+    ],
+    [
+     328,
+     349
+    ],
+    [
+     350,
+     370
+    ],
+    [
+     357,
+     377
+    ],
+    [
+     378,
+     399
+    ],
+    [
+     422,
+     443
+    ],
+    [
+     469,
+     491
+    ],
+    [
+     492,
+     519
+    ],
+    [
+     522,
+     542
+    ],
+    [
+     566,
+     597
+    ],
+    [
+     599,
+     617
+    ],
+    [
+     626,
+     648
+    ],
+    [
+     623,
+     698
+    ],
+    [
+     675,
+     695
+    ],
+    [
+     696,
+     720
+    ],
+    [
+     743,
+     765
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "drums__bands__canny__s1": {
+   "clip": "drums",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 24,
+   "recall": 0.75,
+   "precision": 1.0,
+   "roof_r": -0.19207377748268242,
+   "audio_r_sil": 0.20517458310102293,
+   "audio_r_img": -0.07188215085101146,
+   "kept": [
+    [
+     0,
+     20
+    ],
+    [
+     41,
+     67
+    ],
+    [
+     67,
+     86
+    ],
+    [
+     111,
+     135
+    ],
+    [
+     136,
+     159
+    ],
+    [
+     157,
+     183
+    ],
+    [
+     184,
+     209
+    ],
+    [
+     211,
+     234
+    ],
+    [
+     225,
+     256
+    ],
+    [
+     257,
+     279
+    ],
+    [
+     280,
+     304
+    ],
+    [
+     305,
+     328
+    ],
+    [
+     328,
+     350
+    ],
+    [
+     355,
+     377
+    ],
+    [
+     377,
+     399
+    ],
+    [
+     400,
+     423
+    ],
+    [
+     448,
+     468
+    ],
+    [
+     472,
+     493
+    ],
+    [
+     542,
+     596
+    ],
+    [
+     598,
+     620
+    ],
+    [
+     622,
+     645
+    ],
+    [
+     646,
+     672
+    ],
+    [
+     674,
+     695
+    ],
+    [
+     696,
+     717
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "drums__bands__depth__s0": {
+   "clip": "drums",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 18,
+   "recall": 0.5625,
+   "precision": 1.0,
+   "roof_r": 0.04202898859025345,
+   "audio_r_sil": 0.20517458310102293,
+   "audio_r_img": 0.018110407522503192,
+   "kept": [
+    [
+     0,
+     22
+    ],
+    [
+     40,
+     66
+    ],
+    [
+     94,
+     139
+    ],
+    [
+     140,
+     162
+    ],
+    [
+     184,
+     214
+    ],
+    [
+     229,
+     255
+    ],
+    [
+     255,
+     276
+    ],
+    [
+     300,
+     326
+    ],
+    [
+     323,
+     349
+    ],
+    [
+     349,
+     359
+    ],
+    [
+     376,
+     403
+    ],
+    [
+     422,
+     444
+    ],
+    [
+     491,
+     513
+    ],
+    [
+     497,
+     541
+    ],
+    [
+     556,
+     596
+    ],
+    [
+     599,
+     628
+    ],
+    [
+     629,
+     655
+    ],
+    [
+     742,
+     767
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "drums__bands__depth__s1": {
+   "clip": "drums",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 21,
+   "recall": 0.625,
+   "precision": 0.9523809523809523,
+   "roof_r": 0.07997635832901973,
+   "audio_r_sil": 0.20517458310102293,
+   "audio_r_img": 0.10735307662660307,
+   "kept": [
+    [
+     0,
+     16
+    ],
+    [
+     17,
+     40
+    ],
+    [
+     40,
+     68
+    ],
+    [
+     69,
+     87
+    ],
+    [
+     91,
+     118
+    ],
+    [
+     157,
+     180
+    ],
+    [
+     182,
+     208
+    ],
+    [
+     222,
+     257
+    ],
+    [
+     261,
+     280
+    ],
+    [
+     281,
+     330
+    ],
+    [
+     331,
+     348
+    ],
+    [
+     328,
+     359
+    ],
+    [
+     355,
+     376
+    ],
+    [
+     377,
+     399
+    ],
+    [
+     398,
+     429
+    ],
+    [
+     474,
+     521
+    ],
+    [
+     520,
+     542
+    ],
+    [
+     545,
+     595
+    ],
+    [
+     597,
+     620
+    ],
+    [
+     675,
+     695
+    ],
+    [
+     697,
+     763
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "drums__loud__canny__mood": {
+   "clip": "drums",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at midday, bright sunlight, tall glass skyscrapers, dramatic stormy clouds, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 25,
+   "recall": 0.71875,
+   "precision": 0.92,
+   "roof_r": 0.4780511914895039,
+   "audio_r_sil": 0.743663382690092,
+   "audio_r_img": 0.5491245521334965,
+   "kept": [
+    [
+     0,
+     23
+    ],
+    [
+     26,
+     64
+    ],
+    [
+     65,
+     89
+    ],
+    [
+     69,
+     97
+    ],
+    [
+     81,
+     157
+    ],
+    [
+     185,
+     212
+    ],
+    [
+     209,
+     252
+    ],
+    [
+     254,
+     280
+    ],
+    [
+     283,
+     339
+    ],
+    [
+     349,
+     378
+    ],
+    [
+     377,
+     404
+    ],
+    [
+     408,
+     444
+    ],
+    [
+     438,
+     468
+    ],
+    [
+     469,
+     487
+    ],
+    [
+     473,
+     514
+    ],
+    [
+     516,
+     548
+    ],
+    [
+     552,
+     592
+    ],
+    [
+     567,
+     597
+    ],
+    [
+     600,
+     627
+    ],
+    [
+     627,
+     648
+    ],
+    [
+     650,
+     672
+    ],
+    [
+     673,
+     695
+    ],
+    [
+     696,
+     721
+    ],
+    [
+     722,
+     757
+    ],
+    [
+     746,
+     767
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "full_mix__loud__canny__s0": {
+   "clip": "full_mix",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 30,
+   "recall": 0.9375,
+   "precision": 1.0,
+   "roof_r": 0.22668971044505348,
+   "audio_r_sil": 0.8393878511171206,
+   "audio_r_img": 0.6827934799537471,
+   "kept": [
+    [
+     0,
+     23
+    ],
+    [
+     24,
+     49
+    ],
+    [
+     43,
+     70
+    ],
+    [
+     68,
+     93
+    ],
+    [
+     114,
+     140
+    ],
+    [
+     139,
+     160
+    ],
+    [
+     160,
+     183
+    ],
+    [
+     183,
+     205
+    ],
+    [
+     205,
+     230
+    ],
+    [
+     229,
+     253
+    ],
+    [
+     255,
+     277
+    ],
+    [
+     274,
+     296
+    ],
+    [
+     299,
+     324
+    ],
+    [
+     324,
+     345
+    ],
+    [
+     347,
+     375
+    ],
+    [
+     369,
+     389
+    ],
+    [
+     392,
+     414
+    ],
+    [
+     415,
+     439
+    ],
+    [
+     440,
+     460
+    ],
+    [
+     461,
+     481
+    ],
+    [
+     482,
+     508
+    ],
+    [
+     509,
+     533
+    ],
+    [
+     532,
+     552
+    ],
+    [
+     576,
+     602
+    ],
+    [
+     601,
+     623
+    ],
+    [
+     625,
+     648
+    ],
+    [
+     648,
+     671
+    ],
+    [
+     675,
+     695
+    ],
+    [
+     696,
+     730
+    ],
+    [
+     731,
+     751
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "full_mix__loud__canny__s1": {
+   "clip": "full_mix",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 32,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.6357395118533176,
+   "audio_r_sil": 0.8393878511171206,
+   "audio_r_img": 0.8440183603892538,
+   "kept": [
+    [
+     0,
+     18
+    ],
+    [
+     19,
+     40
+    ],
+    [
+     41,
+     65
+    ],
+    [
+     67,
+     87
+    ],
+    [
+     91,
+     112
+    ],
+    [
+     114,
+     136
+    ],
+    [
+     136,
+     158
+    ],
+    [
+     160,
+     182
+    ],
+    [
+     182,
+     205
+    ],
+    [
+     206,
+     229
+    ],
+    [
+     229,
+     251
+    ],
+    [
+     253,
+     275
+    ],
+    [
+     275,
+     297
+    ],
+    [
+     299,
+     321
+    ],
+    [
+     320,
+     343
+    ],
+    [
+     343,
+     368
+    ],
+    [
+     367,
+     391
+    ],
+    [
+     392,
+     420
+    ],
+    [
+     413,
+     437
+    ],
+    [
+     437,
+     460
+    ],
+    [
+     461,
+     482
+    ],
+    [
+     483,
+     507
+    ],
+    [
+     508,
+     528
+    ],
+    [
+     531,
+     551
+    ],
+    [
+     555,
+     577
+    ],
+    [
+     577,
+     599
+    ],
+    [
+     600,
+     621
+    ],
+    [
+     624,
+     652
+    ],
+    [
+     647,
+     669
+    ],
+    [
+     670,
+     692
+    ],
+    [
+     695,
+     730
+    ],
+    [
+     733,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "full_mix__loud__depth__s0": {
+   "clip": "full_mix",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 32,
+   "recall": 0.9375,
+   "precision": 0.9375,
+   "roof_r": 0.4312965018724475,
+   "audio_r_sil": 0.8393878511171206,
+   "audio_r_img": 0.6658329341159666,
+   "kept": [
+    [
+     0,
+     23
+    ],
+    [
+     22,
+     39
+    ],
+    [
+     40,
+     66
+    ],
+    [
+     67,
+     92
+    ],
+    [
+     93,
+     112
+    ],
+    [
+     109,
+     139
+    ],
+    [
+     134,
+     162
+    ],
+    [
+     163,
+     183
+    ],
+    [
+     181,
+     201
+    ],
+    [
+     185,
+     201
+    ],
+    [
+     199,
+     225
+    ],
+    [
+     226,
+     251
+    ],
+    [
+     255,
+     278
+    ],
+    [
+     275,
+     296
+    ],
+    [
+     298,
+     316
+    ],
+    [
+     321,
+     340
+    ],
+    [
+     349,
+     382
+    ],
+    [
+     390,
+     410
+    ],
+    [
+     411,
+     443
+    ],
+    [
+     438,
+     464
+    ],
+    [
+     462,
+     481
+    ],
+    [
+     485,
+     508
+    ],
+    [
+     509,
+     526
+    ],
+    [
+     525,
+     548
+    ],
+    [
+     552,
+     572
+    ],
+    [
+     578,
+     611
+    ],
+    [
+     598,
+     626
+    ],
+    [
+     623,
+     671
+    ],
+    [
+     675,
+     695
+    ],
+    [
+     696,
+     727
+    ],
+    [
+     730,
+     751
+    ],
+    [
+     752,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "full_mix__loud__depth__s1": {
+   "clip": "full_mix",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 34,
+   "recall": 0.96875,
+   "precision": 0.9117647058823529,
+   "roof_r": 0.5400953365529688,
+   "audio_r_sil": 0.8393878511171206,
+   "audio_r_img": 0.6961104843301242,
+   "kept": [
+    [
+     2,
+     18
+    ],
+    [
+     19,
+     36
+    ],
+    [
+     36,
+     57
+    ],
+    [
+     57,
+     87
+    ],
+    [
+     88,
+     107
+    ],
+    [
+     93,
+     116
+    ],
+    [
+     117,
+     133
+    ],
+    [
+     135,
+     157
+    ],
+    [
+     158,
+     181
+    ],
+    [
+     181,
+     202
+    ],
+    [
+     205,
+     226
+    ],
+    [
+     227,
+     250
+    ],
+    [
+     246,
+     275
+    ],
+    [
+     258,
+     276
+    ],
+    [
+     278,
+     292
+    ],
+    [
+     291,
+     317
+    ],
+    [
+     321,
+     361
+    ],
+    [
+     334,
+     367
+    ],
+    [
+     375,
+     399
+    ],
+    [
+     396,
+     410
+    ],
+    [
+     410,
+     435
+    ],
+    [
+     429,
+     454
+    ],
+    [
+     437,
+     457
+    ],
+    [
+     460,
+     478
+    ],
+    [
+     480,
+     506
+    ],
+    [
+     507,
+     527
+    ],
+    [
+     521,
+     546
+    ],
+    [
+     548,
+     574
+    ],
+    [
+     575,
+     596
+    ],
+    [
+     596,
+     618
+    ],
+    [
+     621,
+     662
+    ],
+    [
+     666,
+     692
+    ],
+    [
+     694,
+     730
+    ],
+    [
+     731,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "full_mix__bands__canny__s0": {
+   "clip": "full_mix",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 1,
+   "recall": 0.03125,
+   "precision": 1.0,
+   "roof_r": -0.004390910718987362,
+   "audio_r_sil": 0.2518402835088053,
+   "audio_r_img": 0.07567793869541108,
+   "kept": [
+    [
+     274,
+     294
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "full_mix__bands__canny__s1": {
+   "clip": "full_mix",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 26,
+   "recall": 0.8125,
+   "precision": 1.0,
+   "roof_r": 0.17472330848692774,
+   "audio_r_sil": 0.2518402835088053,
+   "audio_r_img": 0.12662490203234492,
+   "kept": [
+    [
+     0,
+     18
+    ],
+    [
+     19,
+     40
+    ],
+    [
+     36,
+     62
+    ],
+    [
+     67,
+     87
+    ],
+    [
+     89,
+     113
+    ],
+    [
+     114,
+     134
+    ],
+    [
+     135,
+     158
+    ],
+    [
+     158,
+     183
+    ],
+    [
+     182,
+     203
+    ],
+    [
+     205,
+     226
+    ],
+    [
+     227,
+     250
+    ],
+    [
+     256,
+     276
+    ],
+    [
+     277,
+     297
+    ],
+    [
+     297,
+     319
+    ],
+    [
+     321,
+     346
+    ],
+    [
+     346,
+     368
+    ],
+    [
+     369,
+     392
+    ],
+    [
+     412,
+     435
+    ],
+    [
+     461,
+     482
+    ],
+    [
+     485,
+     505
+    ],
+    [
+     508,
+     529
+    ],
+    [
+     527,
+     549
+    ],
+    [
+     548,
+     575
+    ],
+    [
+     624,
+     647
+    ],
+    [
+     694,
+     731
+    ],
+    [
+     733,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "full_mix__bands__depth__s0": {
+   "clip": "full_mix",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 17,
+   "recall": 0.53125,
+   "precision": 1.0,
+   "roof_r": 0.03002886113273656,
+   "audio_r_sil": 0.2518402835088053,
+   "audio_r_img": -0.010223558659431626,
+   "kept": [
+    [
+     0,
+     20
+    ],
+    [
+     40,
+     65
+    ],
+    [
+     67,
+     90
+    ],
+    [
+     90,
+     109
+    ],
+    [
+     110,
+     138
+    ],
+    [
+     206,
+     227
+    ],
+    [
+     226,
+     250
+    ],
+    [
+     253,
+     271
+    ],
+    [
+     272,
+     306
+    ],
+    [
+     323,
+     340
+    ],
+    [
+     360,
+     385
+    ],
+    [
+     409,
+     440
+    ],
+    [
+     436,
+     457
+    ],
+    [
+     492,
+     535
+    ],
+    [
+     616,
+     628
+    ],
+    [
+     625,
+     650
+    ],
+    [
+     697,
+     763
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "full_mix__bands__depth__s1": {
+   "clip": "full_mix",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 9,
+   "recall": 0.25,
+   "precision": 0.8888888888888888,
+   "roof_r": -0.05006758657552057,
+   "audio_r_sil": 0.2518402835088053,
+   "audio_r_img": -0.1022947649150069,
+   "kept": [
+    [
+     66,
+     87
+    ],
+    [
+     89,
+     117
+    ],
+    [
+     117,
+     135
+    ],
+    [
+     279,
+     317
+    ],
+    [
+     347,
+     378
+    ],
+    [
+     429,
+     454
+    ],
+    [
+     440,
+     458
+    ],
+    [
+     547,
+     574
+    ],
+    [
+     731,
+     764
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "full_mix__notes__canny__s0": {
+   "clip": "full_mix",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 21,
+   "n_out": 19,
+   "recall": 0.8571428571428571,
+   "precision": 0.9473684210526315,
+   "roof_r": 0.31823335852080287,
+   "audio_r_sil": 0.21653088230221976,
+   "audio_r_img": 0.12559900197098134,
+   "kept": [
+    [
+     0,
+     35
+    ],
+    [
+     39,
+     92
+    ],
+    [
+     92,
+     140
+    ],
+    [
+     127,
+     143
+    ],
+    [
+     145,
+     181
+    ],
+    [
+     184,
+     227
+    ],
+    [
+     230,
+     276
+    ],
+    [
+     280,
+     334
+    ],
+    [
+     337,
+     380
+    ],
+    [
+     385,
+     428
+    ],
+    [
+     431,
+     478
+    ],
+    [
+     478,
+     490
+    ],
+    [
+     488,
+     525
+    ],
+    [
+     528,
+     574
+    ],
+    [
+     577,
+     629
+    ],
+    [
+     632,
+     645
+    ],
+    [
+     649,
+     736
+    ],
+    [
+     739,
+     759
+    ],
+    [
+     759,
+     767
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 6
+  },
+  "full_mix__notes__canny__s1": {
+   "clip": "full_mix",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 21,
+   "n_out": 17,
+   "recall": 0.7142857142857143,
+   "precision": 0.8823529411764706,
+   "roof_r": 0.409347077574867,
+   "audio_r_sil": 0.21653088230221976,
+   "audio_r_img": 0.1828434987634614,
+   "kept": [
+    [
+     5,
+     87
+    ],
+    [
+     92,
+     142
+    ],
+    [
+     148,
+     228
+    ],
+    [
+     229,
+     242
+    ],
+    [
+     243,
+     277
+    ],
+    [
+     281,
+     335
+    ],
+    [
+     339,
+     382
+    ],
+    [
+     385,
+     431
+    ],
+    [
+     434,
+     480
+    ],
+    [
+     480,
+     492
+    ],
+    [
+     493,
+     526
+    ],
+    [
+     528,
+     575
+    ],
+    [
+     578,
+     628
+    ],
+    [
+     629,
+     645
+    ],
+    [
+     647,
+     735
+    ],
+    [
+     737,
+     762
+    ],
+    [
+     752,
+     767
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 6
+  },
+  "full_mix__loud__canny__mood": {
+   "clip": "full_mix",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, scattered clouds, calm water in the foreground, sharp focus, high quality",
+   "n_in": 32,
+   "n_out": 33,
+   "recall": 1.0,
+   "precision": 0.9696969696969697,
+   "roof_r": 0.5621075206021879,
+   "audio_r_sil": 0.8393878511171206,
+   "audio_r_img": 0.8457934732714443,
+   "kept": [
+    [
+     0,
+     22
+    ],
+    [
+     23,
+     60
+    ],
+    [
+     45,
+     68
+    ],
+    [
+     67,
+     94
+    ],
+    [
+     94,
+     114
+    ],
+    [
+     115,
+     140
+    ],
+    [
+     139,
+     160
+    ],
+    [
+     161,
+     184
+    ],
+    [
+     183,
+     205
+    ],
+    [
+     207,
+     229
+    ],
+    [
+     227,
+     254
+    ],
+    [
+     256,
+     278
+    ],
+    [
+     274,
+     300
+    ],
+    [
+     301,
+     325
+    ],
+    [
+     325,
+     344
+    ],
+    [
+     347,
+     369
+    ],
+    [
+     370,
+     389
+    ],
+    [
+     394,
+     415
+    ],
+    [
+     416,
+     442
+    ],
+    [
+     443,
+     463
+    ],
+    [
+     464,
+     482
+    ],
+    [
+     483,
+     509
+    ],
+    [
+     509,
+     533
+    ],
+    [
+     533,
+     551
+    ],
+    [
+     554,
+     577
+    ],
+    [
+     577,
+     604
+    ],
+    [
+     605,
+     623
+    ],
+    [
+     623,
+     648
+    ],
+    [
+     648,
+     672
+    ],
+    [
+     674,
+     695
+    ],
+    [
+     696,
+     730
+    ],
+    [
+     731,
+     750
+    ],
+    [
+     750,
+     764
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "ode_to_joy__loud__canny__s0": {
+   "clip": "ode_to_joy",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 28,
+   "recall": 1.0,
+   "precision": 0.5357142857142857,
+   "roof_r": 0.5028334770861952,
+   "audio_r_sil": 0.8318603279809188,
+   "audio_r_img": 0.7157459573700664,
+   "kept": [
+    [
+     0,
+     23
+    ],
+    [
+     24,
+     39
+    ],
+    [
+     39,
+     70
+    ],
+    [
+     55,
+     92
+    ],
+    [
+     92,
+     125
+    ],
+    [
+     117,
+     135
+    ],
+    [
+     134,
+     164
+    ],
+    [
+     164,
+     183
+    ],
+    [
+     181,
+     206
+    ],
+    [
+     186,
+     225
+    ],
+    [
+     226,
+     254
+    ],
+    [
+     255,
+     276
+    ],
+    [
+     270,
+     317
+    ],
+    [
+     320,
+     346
+    ],
+    [
+     349,
+     370
+    ],
+    [
+     370,
+     395
+    ],
+    [
+     395,
+     414
+    ],
+    [
+     413,
+     440
+    ],
+    [
+     441,
+     463
+    ],
+    [
+     461,
+     508
+    ],
+    [
+     484,
+     511
+    ],
+    [
+     525,
+     551
+    ],
+    [
+     552,
+     585
+    ],
+    [
+     587,
+     625
+    ],
+    [
+     610,
+     642
+    ],
+    [
+     644,
+     672
+    ],
+    [
+     673,
+     697
+    ],
+    [
+     699,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "ode_to_joy__loud__canny__s1": {
+   "clip": "ode_to_joy",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 24,
+   "recall": 1.0,
+   "precision": 0.625,
+   "roof_r": 0.46716980057680946,
+   "audio_r_sil": 0.8318603279809188,
+   "audio_r_img": 0.6627262058275001,
+   "kept": [
+    [
+     0,
+     7
+    ],
+    [
+     6,
+     39
+    ],
+    [
+     41,
+     74
+    ],
+    [
+     69,
+     87
+    ],
+    [
+     90,
+     122
+    ],
+    [
+     120,
+     135
+    ],
+    [
+     136,
+     163
+    ],
+    [
+     160,
+     180
+    ],
+    [
+     181,
+     218
+    ],
+    [
+     208,
+     226
+    ],
+    [
+     228,
+     268
+    ],
+    [
+     256,
+     274
+    ],
+    [
+     275,
+     317
+    ],
+    [
+     322,
+     363
+    ],
+    [
+     366,
+     407
+    ],
+    [
+     412,
+     455
+    ],
+    [
+     459,
+     503
+    ],
+    [
+     507,
+     546
+    ],
+    [
+     550,
+     587
+    ],
+    [
+     589,
+     618
+    ],
+    [
+     619,
+     654
+    ],
+    [
+     647,
+     694
+    ],
+    [
+     695,
+     738
+    ],
+    [
+     740,
+     767
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "ode_to_joy__loud__depth__s0": {
+   "clip": "ode_to_joy",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 24,
+   "recall": 1.0,
+   "precision": 0.625,
+   "roof_r": 0.5858760553958857,
+   "audio_r_sil": 0.8318603279809188,
+   "audio_r_img": 0.7227664852747138,
+   "kept": [
+    [
+     0,
+     24
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     40,
+     69
+    ],
+    [
+     58,
+     91
+    ],
+    [
+     93,
+     127
+    ],
+    [
+     134,
+     162
+    ],
+    [
+     158,
+     183
+    ],
+    [
+     181,
+     206
+    ],
+    [
+     190,
+     221
+    ],
+    [
+     227,
+     253
+    ],
+    [
+     252,
+     274
+    ],
+    [
+     274,
+     307
+    ],
+    [
+     321,
+     340
+    ],
+    [
+     341,
+     359
+    ],
+    [
+     360,
+     392
+    ],
+    [
+     394,
+     412
+    ],
+    [
+     411,
+     437
+    ],
+    [
+     425,
+     452
+    ],
+    [
+     462,
+     493
+    ],
+    [
+     495,
+     542
+    ],
+    [
+     555,
+     582
+    ],
+    [
+     574,
+     623
+    ],
+    [
+     626,
+     640
+    ],
+    [
+     651,
+     761
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "ode_to_joy__loud__depth__s1": {
+   "clip": "ode_to_joy",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 20,
+   "recall": 1.0,
+   "precision": 0.75,
+   "roof_r": 0.6915654607759111,
+   "audio_r_sil": 0.8318603279809188,
+   "audio_r_img": 0.5768066026122716,
+   "kept": [
+    [
+     0,
+     23
+    ],
+    [
+     8,
+     36
+    ],
+    [
+     46,
+     83
+    ],
+    [
+     91,
+     130
+    ],
+    [
+     139,
+     177
+    ],
+    [
+     184,
+     204
+    ],
+    [
+     185,
+     220
+    ],
+    [
+     229,
+     263
+    ],
+    [
+     271,
+     300
+    ],
+    [
+     277,
+     316
+    ],
+    [
+     322,
+     345
+    ],
+    [
+     327,
+     361
+    ],
+    [
+     369,
+     406
+    ],
+    [
+     414,
+     452
+    ],
+    [
+     464,
+     501
+    ],
+    [
+     508,
+     545
+    ],
+    [
+     555,
+     585
+    ],
+    [
+     569,
+     615
+    ],
+    [
+     619,
+     653
+    ],
+    [
+     649,
+     759
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "ode_to_joy__bands__canny__s0": {
+   "clip": "ode_to_joy",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 16,
+   "recall": 1.0,
+   "precision": 0.9375,
+   "roof_r": 0.016271705125313004,
+   "audio_r_sil": 0.15497000914235054,
+   "audio_r_img": 0.04765874619208309,
+   "kept": [
+    [
+     0,
+     7
+    ],
+    [
+     8,
+     52
+    ],
+    [
+     41,
+     84
+    ],
+    [
+     91,
+     132
+    ],
+    [
+     135,
+     180
+    ],
+    [
+     181,
+     225
+    ],
+    [
+     227,
+     271
+    ],
+    [
+     274,
+     317
+    ],
+    [
+     321,
+     368
+    ],
+    [
+     369,
+     407
+    ],
+    [
+     411,
+     455
+    ],
+    [
+     456,
+     504
+    ],
+    [
+     506,
+     551
+    ],
+    [
+     553,
+     615
+    ],
+    [
+     618,
+     643
+    ],
+    [
+     649,
+     763
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "ode_to_joy__bands__canny__s1": {
+   "clip": "ode_to_joy",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 16,
+   "recall": 1.0,
+   "precision": 0.9375,
+   "roof_r": 0.265657054979638,
+   "audio_r_sil": 0.15497000914235054,
+   "audio_r_img": 0.014617747721198794,
+   "kept": [
+    [
+     0,
+     7
+    ],
+    [
+     8,
+     34
+    ],
+    [
+     43,
+     85
+    ],
+    [
+     89,
+     134
+    ],
+    [
+     137,
+     179
+    ],
+    [
+     182,
+     223
+    ],
+    [
+     227,
+     270
+    ],
+    [
+     275,
+     318
+    ],
+    [
+     323,
+     363
+    ],
+    [
+     367,
+     409
+    ],
+    [
+     412,
+     456
+    ],
+    [
+     460,
+     502
+    ],
+    [
+     508,
+     547
+    ],
+    [
+     551,
+     616
+    ],
+    [
+     617,
+     639
+    ],
+    [
+     646,
+     761
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "ode_to_joy__bands__depth__s0": {
+   "clip": "ode_to_joy",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 18,
+   "recall": 1.0,
+   "precision": 0.8333333333333334,
+   "roof_r": 0.04142723262389345,
+   "audio_r_sil": 0.15497000914235054,
+   "audio_r_img": 0.07850926419058327,
+   "kept": [
+    [
+     0,
+     10
+    ],
+    [
+     9,
+     54
+    ],
+    [
+     40,
+     82
+    ],
+    [
+     77,
+     95
+    ],
+    [
+     92,
+     130
+    ],
+    [
+     132,
+     182
+    ],
+    [
+     184,
+     225
+    ],
+    [
+     228,
+     271
+    ],
+    [
+     272,
+     319
+    ],
+    [
+     321,
+     369
+    ],
+    [
+     371,
+     406
+    ],
+    [
+     406,
+     420
+    ],
+    [
+     418,
+     453
+    ],
+    [
+     462,
+     506
+    ],
+    [
+     509,
+     553
+    ],
+    [
+     556,
+     622
+    ],
+    [
+     619,
+     639
+    ],
+    [
+     650,
+     762
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "ode_to_joy__bands__depth__s1": {
+   "clip": "ode_to_joy",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 16,
+   "recall": 1.0,
+   "precision": 0.9375,
+   "roof_r": 0.6232984388856047,
+   "audio_r_sil": 0.15497000914235054,
+   "audio_r_img": 0.1251878556058703,
+   "kept": [
+    [
+     0,
+     7
+    ],
+    [
+     8,
+     32
+    ],
+    [
+     45,
+     84
+    ],
+    [
+     91,
+     132
+    ],
+    [
+     139,
+     175
+    ],
+    [
+     185,
+     219
+    ],
+    [
+     230,
+     267
+    ],
+    [
+     278,
+     315
+    ],
+    [
+     323,
+     361
+    ],
+    [
+     369,
+     407
+    ],
+    [
+     414,
+     452
+    ],
+    [
+     463,
+     504
+    ],
+    [
+     508,
+     545
+    ],
+    [
+     554,
+     613
+    ],
+    [
+     623,
+     637
+    ],
+    [
+     651,
+     759
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "ode_to_joy__notes__canny__s0": {
+   "clip": "ode_to_joy",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 14,
+   "n_out": 14,
+   "recall": 0.8571428571428571,
+   "precision": 0.8571428571428571,
+   "roof_r": 0.7127544254289456,
+   "audio_r_sil": 0.14190168115126972,
+   "audio_r_img": 0.0884050496291579,
+   "kept": [
+    [
+     2,
+     83
+    ],
+    [
+     28,
+     70
+    ],
+    [
+     97,
+     140
+    ],
+    [
+     142,
+     178
+    ],
+    [
+     182,
+     226
+    ],
+    [
+     238,
+     273
+    ],
+    [
+     275,
+     318
+    ],
+    [
+     321,
+     378
+    ],
+    [
+     383,
+     423
+    ],
+    [
+     425,
+     470
+    ],
+    [
+     472,
+     510
+    ],
+    [
+     509,
+     523
+    ],
+    [
+     526,
+     622
+    ],
+    [
+     633,
+     763
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "ode_to_joy__notes__canny__s1": {
+   "clip": "ode_to_joy",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 14,
+   "n_out": 13,
+   "recall": 0.8571428571428571,
+   "precision": 0.9230769230769231,
+   "roof_r": 0.8555883132675779,
+   "audio_r_sil": 0.14190168115126972,
+   "audio_r_img": 0.08579382159052036,
+   "kept": [
+    [
+     0,
+     4
+    ],
+    [
+     5,
+     37
+    ],
+    [
+     40,
+     82
+    ],
+    [
+     94,
+     132
+    ],
+    [
+     145,
+     225
+    ],
+    [
+     240,
+     274
+    ],
+    [
+     282,
+     318
+    ],
+    [
+     334,
+     377
+    ],
+    [
+     380,
+     426
+    ],
+    [
+     429,
+     470
+    ],
+    [
+     473,
+     508
+    ],
+    [
+     525,
+     621
+    ],
+    [
+     638,
+     763
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "ode_to_joy__loud__canny__mood": {
+   "clip": "ode_to_joy",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear calm sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 15,
+   "n_out": 28,
+   "recall": 1.0,
+   "precision": 0.5357142857142857,
+   "roof_r": 0.5466456920301336,
+   "audio_r_sil": 0.8318603279809188,
+   "audio_r_img": 0.769953014649245,
+   "kept": [
+    [
+     0,
+     23
+    ],
+    [
+     24,
+     39
+    ],
+    [
+     39,
+     70
+    ],
+    [
+     55,
+     92
+    ],
+    [
+     93,
+     126
+    ],
+    [
+     117,
+     135
+    ],
+    [
+     134,
+     164
+    ],
+    [
+     164,
+     183
+    ],
+    [
+     181,
+     206
+    ],
+    [
+     187,
+     225
+    ],
+    [
+     226,
+     254
+    ],
+    [
+     255,
+     276
+    ],
+    [
+     271,
+     317
+    ],
+    [
+     320,
+     346
+    ],
+    [
+     349,
+     371
+    ],
+    [
+     370,
+     395
+    ],
+    [
+     394,
+     411
+    ],
+    [
+     412,
+     441
+    ],
+    [
+     441,
+     460
+    ],
+    [
+     456,
+     509
+    ],
+    [
+     484,
+     549
+    ],
+    [
+     552,
+     585
+    ],
+    [
+     556,
+     588
+    ],
+    [
+     587,
+     625
+    ],
+    [
+     610,
+     642
+    ],
+    [
+     644,
+     671
+    ],
+    [
+     672,
+     697
+    ],
+    [
+     699,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "swell__loud__canny__s0": {
+   "clip": "swell",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 8,
+   "recall": 1.0,
+   "precision": 0.375,
+   "roof_r": 0.9742394005435757,
+   "audio_r_sil": 0.8486311582634518,
+   "audio_r_img": 0.8509868367929686,
+   "kept": [
+    [
+     1,
+     52
+    ],
+    [
+     59,
+     229
+    ],
+    [
+     241,
+     368
+    ],
+    [
+     248,
+     435
+    ],
+    [
+     423,
+     521
+    ],
+    [
+     528,
+     585
+    ],
+    [
+     589,
+     674
+    ],
+    [
+     680,
+     762
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "swell__loud__canny__s1": {
+   "clip": "swell",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.9591233655509098,
+   "audio_r_sil": 0.8486311582634518,
+   "audio_r_img": 0.8344816869870294,
+   "kept": [
+    [
+     10,
+     232
+    ],
+    [
+     250,
+     516
+    ],
+    [
+     540,
+     757
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "swell__loud__depth__s0": {
+   "clip": "swell",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 4,
+   "recall": 1.0,
+   "precision": 0.75,
+   "roof_r": 0.5534841187485294,
+   "audio_r_sil": 0.8486311582634518,
+   "audio_r_img": 0.5708214977236203,
+   "kept": [
+    [
+     7,
+     187
+    ],
+    [
+     159,
+     231
+    ],
+    [
+     253,
+     514
+    ],
+    [
+     533,
+     757
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "swell__loud__depth__s1": {
+   "clip": "swell",
+   "enc": "loud",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 7,
+   "recall": 1.0,
+   "precision": 0.42857142857142855,
+   "roof_r": 0.11341785850003108,
+   "audio_r_sil": 0.8486311582634518,
+   "audio_r_img": 0.09702146513335486,
+   "kept": [
+    [
+     0,
+     5
+    ],
+    [
+     9,
+     183
+    ],
+    [
+     185,
+     230
+    ],
+    [
+     243,
+     278
+    ],
+    [
+     428,
+     468
+    ],
+    [
+     523,
+     570
+    ],
+    [
+     567,
+     753
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "swell__bands__canny__s0": {
+   "clip": "swell",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.3564702919966462,
+   "audio_r_sil": 0.8129612986259923,
+   "audio_r_img": 0.3425919479680183,
+   "kept": [
+    [
+     6,
+     228
+    ],
+    [
+     245,
+     518
+    ],
+    [
+     532,
+     761
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "swell__bands__canny__s1": {
+   "clip": "swell",
+   "enc": "bands",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.9496139269269769,
+   "audio_r_sil": 0.8129612986259923,
+   "audio_r_img": 0.8221311382439846,
+   "kept": [
+    [
+     12,
+     226
+    ],
+    [
+     247,
+     516
+    ],
+    [
+     535,
+     758
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "swell__bands__depth__s0": {
+   "clip": "swell",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.5649014878792592,
+   "audio_r_sil": 0.8129612986259923,
+   "audio_r_img": 0.5292099201040892,
+   "kept": [
+    [
+     5,
+     224
+    ],
+    [
+     241,
+     515
+    ],
+    [
+     530,
+     760
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  },
+  "swell__bands__depth__s1": {
+   "clip": "swell",
+   "enc": "bands",
+   "ctrl": "depth",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.3991209463670487,
+   "audio_r_sil": 0.8129612986259923,
+   "audio_r_img": 0.38490152427417934,
+   "kept": [
+    [
+     5,
+     225
+    ],
+    [
+     252,
+     514
+    ],
+    [
+     532,
+     758
+    ]
+   ],
+   "top1": false,
+   "n_candidates": 7
+  },
+  "swell__notes__canny__s0": {
+   "clip": "swell",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 7,
+   "recall": 0.4375,
+   "precision": 1.0,
+   "roof_r": 0.38154459100316446,
+   "audio_r_sil": -0.11292436189197935,
+   "audio_r_img": 0.01662408247803988,
+   "kept": [
+    [
+     0,
+     20
+    ],
+    [
+     30,
+     91
+    ],
+    [
+     127,
+     159
+    ],
+    [
+     334,
+     357
+    ],
+    [
+     613,
+     631
+    ],
+    [
+     679,
+     699
+    ],
+    [
+     741,
+     764
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "swell__notes__canny__s1": {
+   "clip": "swell",
+   "enc": "notes",
+   "ctrl": "canny",
+   "seed": 1,
+   "prompt": "photo of a city skyline at dusk, tall glass skyscrapers, clear sky, calm water in the foreground, sharp focus, high quality",
+   "n_in": 16,
+   "n_out": 27,
+   "recall": 0.8125,
+   "precision": 0.48148148148148145,
+   "roof_r": 0.8214595792613065,
+   "audio_r_sil": -0.11292436189197935,
+   "audio_r_img": -0.2036030167582328,
+   "kept": [
+    [
+     0,
+     21
+    ],
+    [
+     23,
+     62
+    ],
+    [
+     58,
+     71
+    ],
+    [
+     71,
+     92
+    ],
+    [
+     93,
+     133
+    ],
+    [
+     136,
+     158
+    ],
+    [
+     160,
+     194
+    ],
+    [
+     202,
+     220
+    ],
+    [
+     222,
+     263
+    ],
+    [
+     269,
+     289
+    ],
+    [
+     288,
+     318
+    ],
+    [
+     318,
+     333
+    ],
+    [
+     339,
+     358
+    ],
+    [
+     360,
+     407
+    ],
+    [
+     411,
+     429
+    ],
+    [
+     430,
+     468
+    ],
+    [
+     475,
+     495
+    ],
+    [
+     496,
+     507
+    ],
+    [
+     505,
+     545
+    ],
+    [
+     546,
+     568
+    ],
+    [
+     574,
+     613
+    ],
+    [
+     613,
+     633
+    ],
+    [
+     636,
+     677
+    ],
+    [
+     680,
+     702
+    ],
+    [
+     704,
+     716
+    ],
+    [
+     717,
+     746
+    ],
+    [
+     747,
+     767
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 6
+  },
+  "swell__loud__canny__mood": {
+   "clip": "swell",
+   "enc": "loud",
+   "ctrl": "canny",
+   "seed": 0,
+   "prompt": "photo of a city skyline at night, city lights glowing, tall glass skyscrapers, scattered clouds, calm water in the foreground, sharp focus, high quality",
+   "n_in": 3,
+   "n_out": 3,
+   "recall": 1.0,
+   "precision": 1.0,
+   "roof_r": 0.9782274029497984,
+   "audio_r_sil": 0.8486311582634518,
+   "audio_r_img": 0.8536809644937559,
+   "kept": [
+    [
+     8,
+     228
+    ],
+    [
+     248,
+     512
+    ],
+    [
+     533,
+     757
+    ]
+   ],
+   "top1": true,
+   "n_candidates": 7
+  }
+ }
+}
