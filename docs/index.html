@@ -631,7 +631,7 @@ tr.weak td{color:var(--accent)}
     <div class="stat-box"><div class="n">97%</div><div class="l">of the full mix's 32 buildings found again (loud + Canny)</div></div>
     <div class="stat-box"><div class="n">0.76</div><div class="l">read-back outline vs the audio's loudness (note route: 0.15)</div></div>
     <div class="stat-box"><div class="n">0.43</div><div class="l">outline r after the round trip (note route: 0.36)</div></div>
-    <div class="stat-box"><div class="n">42%</div><div class="l">buildings found by the bands encoding, the weak one</div></div>
+    <div class="stat-box"><div class="n">42%</div><div class="l">buildings found with bands + Canny</div></div>
   </div>
   <p class="mute" style="font-size:14.5px;margin-top:-22px">The full scores are in <a href="#eval-w2s">Evaluation</a>.</p>
 </section>
@@ -670,7 +670,7 @@ tr.weak td{color:var(--accent)}
   </table></div>
 
   <h3 id="eval-w2s">Music → skyline: the full mix</h3>
-  <p class="mute" style="font-size:15.5px;margin-top:0">We ran the same round trip on the full mix from 2B, at two seeds per encoding. <b>Buildings found</b> is the share of silhouette buildings that SAM3 found again. <b>Outline r</b> compares the rooflines before and after. <b>Loudness r</b> compares the read-back rooflines with the song's loudness, which tests whether the image still carries the sound.</p>
+  <p class="mute" style="font-size:15.5px;margin-top:0">We also tested whether the full mix's silhouette survives image generation and read-back. We used two seeds per encoding, except for the audio-derived prompt, which has one image. These scores come from a second run, in which the loudness silhouette has 32 buildings rather than the 31 shown in 2B. <b>Buildings found</b> is the fraction SAM3 recovered; <b>outline r</b> compares the input and recovered rooflines; and <b>loudness r</b> compares the recovered roofline with the audio's loudness.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Encoding</th><th>Buildings found</th><th>Outline r</th><th>Loudness r</th></tr></thead>
     <tbody>
@@ -682,7 +682,29 @@ tr.weak td{color:var(--accent)}
       <tr><td>Note route + Canny <span class="mute">(baseline)</span></td><td class="num">79%</td><td class="num">0.36</td><td class="num">0.15</td></tr>
     </tbody>
   </table></div>
-  <p class="mute" style="font-size:15.5px;margin-top:16px">The loud encoding keeps almost every building, and the city it produces still rises and falls with the song. The exact roof heights drift, which is why outline r stays below 0.5. The bands encoding does not survive ControlNet: its thin back towers are painted over, and on one seed SAM3 found only 1 of 32 buildings. The note route draws pitch rather than loudness, so it cannot follow the drums and chords. The prompt-from-audio row comes from a single image.</p>
+  <p class="mute" style="font-size:15.5px;margin-top:16px">With loud + Canny, SAM3 recovered nearly all the buildings, and the resulting roofline still followed the audio's changes in loudness (r = 0.76). The match to the input outline was weaker (r = 0.43), as roof heights shifted during generation. The bands encoding struggled: thin towers in the back were painted over, and SAM3 found just 1 of 32 buildings for one seed. The note route encodes pitch rather than loudness and had difficulty with the drums and chords. The audio-derived prompt was tested on a single image.</p>
+
+  <h3>Does it work on other sounds?</h3>
+  <p class="mute" style="font-size:15.5px;margin-top:0">To see how these results varied with the input, we tested seven short clips we made, using Canny edges and the same prompt. Each score below is the outline correlation averaged over two seeds. In the last row, we count how often a generated outline matched its own clip more closely than the other six; random guessing would give about 1 in 7.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Clip</th><th>Loud</th><th>Bands</th><th>Note route</th></tr></thead>
+    <tbody>
+      <tr><td>Slow swell</td><td class="num">0.97</td><td class="num">0.65</td><td class="num">0.60</td></tr>
+      <tr><td>Crescendo</td><td class="num">0.76</td><td class="num">0.52</td><td class="num">−0.20</td></tr>
+      <tr><td>Chords</td><td class="num">0.73</td><td class="num">0.63</td><td class="num">0.78</td></tr>
+      <tr><td>Ode to Joy</td><td class="num">0.49</td><td class="num">0.14</td><td class="num">0.78</td></tr>
+      <tr><td>Full mix</td><td class="num">0.43</td><td class="num">0.09</td><td class="num">0.36</td></tr>
+      <tr><td>Amazing Grace</td><td class="num">0.42</td><td class="num">0.14</td><td class="num">0.86</td></tr>
+      <tr class="weak"><td>Drums</td><td class="num">0.22</td><td class="num">0.01</td><td class="num">none</td></tr>
+      <tr><td><b>Matched to the right clip</b></td><td class="num"><b>12 / 14</b></td><td class="num"><b>7 / 14</b></td><td class="num"><b>8 / 12</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="mute" style="font-size:15.5px;margin-top:16px">Loud + Canny matched 12 of its 14 images to the right clip. Its outline score was highest for the slow swell and lowest for drums, where short hits became thin towers that blurred together. The note route found no melody in the drum clip, but preserved the outlines of clean tunes such as <i>Amazing Grace</i> more closely.</p>
+  <div class="grid vision">
+    <figure class="box ex"><img src="assets/w2s/swell_rt_edges.png" width="326" height="161" loading="lazy" alt="Edge map with three stepped buildings"><figcaption style="margin-bottom:0"><b>The swell as edges.</b> Three slow waves of sound become three stepped buildings.</figcaption></figure>
+    <figure class="box ex"><img src="assets/w2s/swell_rt_seed0.jpg" width="326" height="161" loading="lazy" alt="Generated city with the input outline and the read-back outline"><figcaption style="margin-bottom:0"><b>Seed 0, outline r 0.97.</b> SAM3 finds 8 buildings rather than 3, even though the overall outline remains close.</figcaption></figure>
+    <figure class="box ex"><img src="assets/w2s/swell_rt_seed1.jpg" width="326" height="161" loading="lazy" alt="Second generated city with both outlines"><figcaption style="margin-bottom:0"><b>Seed 1, outline r 0.96.</b> The input outline is shown in cyan; the outline read back by SAM3 is red.</figcaption></figure>
+  </div>
 
 </section>
 
