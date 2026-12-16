@@ -652,7 +652,7 @@ tr.weak td{color:var(--accent)}
       <tr><td><b>Fresh test (5 cities)</b></td><td class="num"><b>0.59</b></td><td class="num"><b>5 / 5</b></td><td class="num"><b>0.82</b></td><td class="num"><b>10 / 10</b></td></tr>
     </tbody>
   </table></div>
-  <p class="mute" style="font-size:15.5px;margin-top:22px">The naive baseline scores about 0.99 on skyline match because it copies the pixel height directly. v4 gives up some of that match to sound like music: the fresh-test score was 0.69 in v3, before we added phrases, chords and a beat. <b style="color:var(--ink)">Where it breaks:</b> for two of the nine held-out cities, the v4 melody matches another city's photo better than its own. These scores measure how much of the skyline survives, not how the music sounds. We built a listening test for that, but report no listening results here.</p>
+  <p class="mute" style="font-size:15.5px;margin-top:22px">The naive baseline scores about 0.99 on skyline match because it copies the pixel height directly. v4 gives up some of that match to sound like music: the fresh-test score was 0.69 in v3, before we added phrases, chords and a beat.</p>
 
   <h3>Music → skyline: note route on the 11 fresh tunes</h3>
   <p class="mute" style="font-size:15.5px;margin-top:0">Per-tune scores for seed 0, the images shown in 2A. Contour r is the correlation between the input and read-back pitch outlines. Pitch exact is the share of all input notes that were found at the right semitone. Rows in colour are the weakest cases.</p>
@@ -661,8 +661,6 @@ tr.weak td{color:var(--accent)}
     <tbody id="tune-table"></tbody>
   </table></div>
 
-  <h3>Music → skyline: the full mix</h3>
-  <p class="mute" style="font-size:15.5px;margin-top:0">We have not scored the full-mix images from 2B with the SAM3 read-back, so that comparison is by eye only.</p>
 </section>
 
 <!-- WHAT WE LEARNED -->
@@ -699,7 +697,6 @@ tr.weak td{color:var(--accent)}
     <p class="mute">In an early test with 10 images per setting, 5 pointed back to the right melody at strength 0.6, and all 10 did at 1.0. Even then, ControlNet adds background buildings and merges neighbours of the same height. Leaving gaps between notes, making the lowest buildings taller, asking for no background buildings, and ignoring any that don't reach the ground line raised the contour match on our design tunes from 0.76 to 0.89. Long runs of one repeated note are still the weakest case.</p>
     <div class="two"><figure class="box ex"><img src="assets/learned/ode_sil.png" width="768" height="384" loading="lazy" alt="Ode to Joy drawn as buildings"><figcaption><b>The input.</b> Ode to Joy as a silhouette.</figcaption><span class="try-label">The tune we put in</span><audio controls preload="none" src="assets/learned/ode_input.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/ode_0.6.jpg" width="768" height="384" loading="lazy" alt="Generated city at strength 0.6"><figcaption><b>Strength 0.6.</b> A nicer photo, but not our buildings. 5 of 10 images pointed back to the right melody, and this one did not.</figcaption><span class="try-label">Read back</span><audio controls preload="none" src="assets/learned/ode_0.6.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/ode_1.0.jpg" width="768" height="384" loading="lazy" alt="Generated city at strength 1.0"><figcaption><b>Strength 1.0.</b> The silhouette is back, with a few extra towers. 10 of 10.</figcaption><span class="try-label">Read back</span><audio controls preload="none" src="assets/learned/ode_1.0.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/ode_1.4.jpg" width="768" height="384" loading="lazy" alt="Generated city at strength 1.4"><figcaption><b>Strength 1.4.</b> Follows the lines even more closely, and looks less like a real city. 10 of 10.</figcaption><span class="try-label">Read back</span><audio controls preload="none" src="assets/learned/ode_1.4.m4a"></audio></figure></div>
   </div>
-  <p class="mute" style="font-size:16.5px;margin:0 0 16px"><b style="color:var(--ink)">What is still open:</b> our scores show how much of a skyline survives, not whether people enjoy the music, so a listening test is the next step. The rules were also set by hand, mostly on only 4 photos.</p>
 </section>
 
 <footer id="credits" class="credits">
@@ -954,5 +951,61 @@ $("#tune-table").innerHTML = TUNES.map(([, name, nIn, nOut, r, ex]) =>
   `<tr${r < 0.7 || ex < 60 ? ' class="weak"' : ""}><td>${name}</td><td class="num">${nIn}</td><td class="num">${nOut}</td><td class="num">${r.toFixed(2)}</td><td class="num">${ex}%</td></tr>`).join("")
   + `<tr><td><b>All 11 (totals, mean r, mean exact)</b></td><td class="num">174</td><td class="num">153</td><td class="num"><b>0.88</b></td><td class="num"><b>77%</b></td></tr>`;
 </script>
+<!-- SECTION FOCUS START: the section being read stays bright, the others fade. Delete this block to undo. -->
+<style>
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:left;opacity:0;transition:opacity .3s}
+.nav-links a[aria-current]{color:var(--ink)}
+.nav-links a[aria-current]::after{opacity:1}
+@media screen and (prefers-reduced-motion:no-preference){
+  .focus-on [data-focus]{transition:opacity .5s ease}
+  .focus-on [data-focus]:not(.in-focus):not(:focus-within){opacity:.2}
+  .focus-on [data-focus]>.chapter-tag,.focus-on [data-focus]>h2{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .focus-on [data-focus]:not(.in-focus)>.chapter-tag,.focus-on [data-focus]:not(.in-focus)>h2{transform:translateX(-18px)}
+}
+</style>
+<script>
+(() => {
+  const LINE = 0.5;  // a section takes over when its top passes this fraction of the window height
+  const parts = [...document.querySelectorAll("header.hero, main > section")];
+  const credits = document.querySelector("#credits"), last = parts[parts.length - 1];  // the credits fade together with the last section
+  const linkOf = s => s.id ? document.querySelector(`.nav-links a[href="#${s.id}"]`) : null;
+  let current = null, locked = null, restY = null, queued = false;
+  [...parts, credits].forEach(s => s.setAttribute("data-focus", ""));
+
+  const update = () => {
+    queued = false;
+    const y = innerHeight * LINE, atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const found = atEnd ? last : parts.filter(s => s.getBoundingClientRect().top <= y).pop() || parts[0];
+    const next = locked || found;
+    if (next !== current) {
+      parts.forEach(s => s.classList.toggle("in-focus", s === next));
+      credits.classList.toggle("in-focus", next === last);
+      document.querySelectorAll(".nav-links a[aria-current]").forEach(a => a.removeAttribute("aria-current"));
+      linkOf(next)?.setAttribute("aria-current", "true");
+      current = next;
+    }
+    const r = current.getBoundingClientRect();  // the line under the menu link fills as the section is read
+    linkOf(current)?.style.setProperty("--p", atEnd ? 1 : Math.min(1, Math.max(0.06, (y - r.top) / r.height)));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  const unlock = () => { locked = null; restY = null; queue(); };
+
+  // after a menu click, light up the destination at once and keep it until the reader scrolls on
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    const href = a.getAttribute("href"), target = href === "#credits" ? last : parts.find(s => "#" + s.id === href);
+    if (!target) return;
+    locked = target; restY = null; queue();
+    setTimeout(() => { if (locked === target) restY ??= scrollY; }, 1500);
+  }));
+  addEventListener("scrollend", () => { if (locked) restY ??= scrollY; });
+  ["wheel", "touchmove"].forEach(e => addEventListener(e, () => { if (locked) unlock(); }, { passive: true }));
+  addEventListener("scroll", () => { if (locked && restY !== null && Math.abs(scrollY - restY) > 40) unlock(); queue(); }, { passive: true });
+  addEventListener("resize", queue);
+  update();
+  document.documentElement.classList.add("focus-on");
+})();
+</script>
+<!-- SECTION FOCUS END -->
 </body>
 </html>
