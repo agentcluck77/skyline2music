@@ -225,14 +225,36 @@ tr:last-child td{border-bottom:none}
 td.todo{color:#9c988e;font-style:italic;font-family:ui-monospace,monospace;font-size:14.5px}
 footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+/* PART 2 SUB-CHAPTERS + MELODY ROUND-TRIP EXPLORER */
+.subpart{margin:56px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.subpart h3{margin:0 0 12px;font-size:28px}
+.tune-tabs{display:flex;gap:6px 20px;flex-wrap:wrap}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.trip figure{background:var(--surface);padding:16px 16px 12px}
+.trip figure img{aspect-ratio:2/1;object-fit:cover}
+.trip .step-num{margin-bottom:8px}
+.trip-body{padding:24px 28px;display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}
+.trip-body figure img{border:none;background:none}
+.listen-pair{display:flex;flex-direction:column;gap:14px}
+.listen-pair .try-label{margin-bottom:4px}
+.tune-stats{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tune-stats b{font-family:Georgia,serif;font-weight:400;font-size:19px;color:var(--ink);margin-right:5px}
+.key{font-size:13.5px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:18px;height:9px;vertical-align:0;margin:0 6px 0 0}
+td.num{font-variant-numeric:tabular-nums}
+tr.weak td{color:var(--accent)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:960px){
+  .trip-body{grid-template-columns:1fr}
   .stage-body,.all-row{grid-template-columns:1fr}
   .stage-img{aspect-ratio:16/9}
   .try-box{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:20px}
   .grid,.line-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:580px){
-  .grid,.two,.line-grid{grid-template-columns:1fr}
+  .grid,.two,.line-grid,.trip{grid-template-columns:1fr}
+  .trip-body{padding:20px}
   .hero h1{font-size:38px}
   .stage-body{padding:20px}
 }
@@ -293,7 +315,7 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
     <span class="eyebrow">Prologue · Architecture as Sheet Music</span>
     <h1>Every city has a song.<br>Every song has a <em>skyline</em>.</h1>
     <p class="story-opener">
-      Imagine standing by a harbor at dusk, watching a city's skyline take shape against the fading light. Tall spires resemble high notes, while broad, solid buildings create a lower, steadier rhythm. The spaces between buildings add pauses, much like rests in a melody. What if you could press play on a skyline... and what if a song could build a city in return?
+      Imagine standing by a harbor at dusk, watching a city's skyline take shape. Tall toweres resemble high notes, while broad, solid buildings create a lower, steadier rhythm. The spaces between buildings add pauses, become rests in a melody. What if you could press play on a skyline... and what if a song could build a city in return?
     </p>
   </div>
 
@@ -319,7 +341,7 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
         </div>
 
         <p class="why-note">
-          <b>Why Taipei is placed here:</b> Taipei offers a clear contrast between its low-rise buildings and the towering Taipei 101. The shorter buildings create a steady mid-register rhythm, while Taipei 101 introduces a distinct upward melodic peak. We hold this note slightly longer to reflect its status as a landmark, with the overall melody set in <i>Mixolydian</i> mode, inspired by the colours of the dusk sky
+          Taipei offers a clear contrast between its low-rise buildings and the towering Taipei 101. The shorter buildings create a steady mid-register rhythm, while Taipei 101 introduces a distinct upward melodic peak. We hold this note slightly longer to reflect its status as a landmark, with the overall melody set in <i>Mixolydian</i> mode, inspired by the colours of the dusk sky
         </p>
 
         <audio id="hero-audio" controls preload="metadata" src="assets/s2m/taipei_v4.m4a"></audio>
@@ -334,7 +356,7 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
           </li>
           <li>
             <button class="try-action" data-mode="naive" data-seek="0.28">2. Compare Naive Pitch</button>
-            <span>Hear the same spire as a raw, unphrased siren slide in the baseline.</span>
+            <span>Hear the same spire as a raw, unphrased siren in the baseline.</span>
           </li>
           <li>
             <button class="try-action" data-mode="v4" data-seek="0.0">3. Play From Start</button>
@@ -414,8 +436,65 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
 <!-- PART 2 -->
 <section id="m2s">
   <span class="chapter-tag">Part 2 · Audio to Vision</span>
-  <h2>Music → skyline: a full mix</h2>
-  <p class="lead">Turning audio into notes only works when there is one clean melody line. Chords, drums and full mixes come out wrong, or come out empty. So this route reads the <b>waveform itself</b> and never transcribes notes:</p>
+  <h2>Music → skyline</h2>
+  <p class="lead">Going the other way, the music draws a silhouette, and SD 1.5 + ControlNet paint a city on it. To check that the city still carries the music, SAM3 reads the buildings back out of the generated image and we turn them into notes again. We tried two routes. The <b>note route</b> works on one clean melody line. The <b>waveform route</b> works on anything, including a full mix.</p>
+
+  <!-- 2A: NOTE ROUTE ON FRESH TUNES -->
+  <div class="subpart" id="m2s-notes">
+    <span class="chapter-tag">2A · Clean melodies · note route</span>
+    <h3>Eleven brand new tunes</h3>
+    <p class="mute" style="font-size:16.5px;max-width:820px;margin:0">We chose the encoding and the decoder on a set of 12 design melodies. We then froze every setting (encoding, prompt, seeds, decoder) and typed in 11 new public-domain tunes. Each tune was run exactly once and nothing was changed after seeing the results.</p>
+
+    <div class="line-grid">
+      <div class="step-card"><span class="step-num">01 · Encode</span><b>Melody → silhouette</b><p>One building per note. Height is pitch and width is duration. A gap between neighbours keeps repeated notes as separate buildings.</p></div>
+      <div class="step-card"><span class="step-num">02 · Generate</span><b>ControlNet</b><p>The silhouette's Canny edges guide SD 1.5 with one fixed skyline prompt, at two seeds per tune.</p></div>
+      <div class="step-card"><span class="step-num">03 · Read back</span><b>SAM3</b><p>SAM3 finds the buildings in the generated photo. Rooftops measured from the ground line give the pitches back.</p></div>
+      <div class="step-card"><span class="step-num">04 · Score</span><b>Compare</b><p>We compare the read-back melody with the input: pitch contour, notes found, exact semitones, and which tune it is.</p></div>
+    </div>
+
+    <div class="line-grid alt" style="margin-top:-12px">
+      <div class="stat-box"><div class="n">0.85</div><div class="l">contour correlation, input vs read back</div></div>
+      <div class="stat-box"><div class="n">22 / 22</div><div class="l">images matched to the right tune (chance 9%)</div></div>
+      <div class="stat-box"><div class="n">83%</div><div class="l">of input notes found as buildings</div></div>
+      <div class="stat-box"><div class="n">76%</div><div class="l">read back at the exact semitone (80% within 1.5)</div></div>
+    </div>
+    <p class="mute" style="font-size:14px;margin:-24px 0 0">These averages cover 11 tunes × 2 seeds. The explorer below shows seed 0.</p>
+
+    <div class="toolbar" style="margin-top:36px"><div class="tune-tabs tabs" id="tune-tabs"></div></div>
+
+    <div class="featured-card" id="tune-stage">
+      <div class="featured-top-bar">
+        <span><strong id="tune-name"></strong></span>
+        <div class="tune-stats" id="tune-stats"></div>
+      </div>
+      <div class="trip">
+        <figure><span class="step-num">Melody as silhouette</span><img id="tune-sil" alt="Silhouette drawn from the melody"></figure>
+        <figure><span class="step-num">ControlNet output</span><img id="tune-gen" alt="Generated skyline"></figure>
+        <figure><span class="step-num">Read back by SAM3</span><img id="tune-read" alt="Buildings SAM3 found, one colour each"></figure>
+      </div>
+      <div class="trip-body">
+        <figure>
+          <span class="try-label">Input vs read back, note by note</span>
+          <img id="tune-roll" alt="Piano roll: input notes and read-back notes">
+          <div class="key"><i style="background:#b4b9c2"></i>input melody &nbsp; <i style="border:1.5px solid #e4572e"></i>read back from the image</div>
+        </figure>
+        <div class="listen-pair">
+          <p class="why-note" id="tune-note" style="margin:0"></p>
+          <div><span class="try-label">1 · The melody we put in</span><audio id="tune-in" controls preload="none"></audio></div>
+          <div><span class="try-label">2 · The melody read back from the image</span><audio id="tune-out" controls preload="none"></audio></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mute" style="font-size:15.5px;margin-top:22px;max-width:820px"><b style="color:var(--ink)">Where it breaks:</b> long runs of identical short notes. In <i>Jingle Bells</i> and <i>Hot Cross Buns</i>, ControlNet merges neighbouring buildings of the same height into one block, so the repeats are lost. We also saw one new failure on this test: in <i>Oh Susanna</i> seed 1, ControlNet moved the whole skyline up. The decoder assumes the ground line stays where the silhouette put it, so the read-back pitches came out too high.</p>
+  </div>
+
+  <!-- 2B: WAVEFORM ROUTE ON A FULL MIX -->
+  <div class="subpart" id="m2s-mix">
+    <span class="chapter-tag">2B · A full mix · waveform route</span>
+    <h3>Most songs are not a single melody line</h3>
+    <p class="mute" style="font-size:16.5px;max-width:820px;margin:0">The note route needs one clean melody line to transcribe. Chords, drums and full mixes come out wrong, or come out empty. So to transcribe real music into skylines, we read the <b style="color:var(--ink)">waveform itself</b>:</p>
+  </div>
 
   <div class="line-grid">
     <div class="step-card"><span class="step-num">Horizontal Axis</span><b>Building edges</b><p>Onsets, which are peaks of spectral flux. A drum hit or a strummed chord starts a building just as a note does.</p></div>
@@ -426,7 +505,7 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
 
   <h3>The input</h3>
   <div class="box">
-    <p style="margin-top:0;font-size:16.5px">An 8.3-second synthesized <b>full mix</b>: <i>Ode to Joy</i> lead + a chord track + a drum kit. That gives three overlapping sources, which is the case the note route cannot handle.</p>
+    <p style="margin-top:0;font-size:16.5px">A <b>full mix</b>: <i>Ode to Joy</i> lead + a chord track + a drum kit. That gives three overlapping sources, which is the case the note route cannot handle.</p>
     <audio controls preload="none" src="assets/w2s/full_mix.m4a"></audio>
     <div class="line-grid alt" style="margin:20px 0 0">
       <div class="stat-box"><div class="n">31</div><div class="l">buildings from onsets (waveform route)</div></div>
@@ -451,7 +530,7 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
   </div>
   <div class="box" id="cnet-stage"></div>
 
-  <h3>Side by side: what each route sees</h3>
+  <h3>What each route sees</h3>
   <div class="grid">
     <figure class="box" style="padding:16px"><img src="assets/w2s/full_mix_loud.png" loading="lazy" alt=""><figcaption><b>Waveform: loud.</b> 31 buildings. Every drum hit and chord counts.</figcaption></figure>
     <figure class="box" style="padding:16px"><img src="assets/w2s/full_mix_bands.png" loading="lazy" alt=""><figcaption><b>Waveform: bands.</b> Bass in the front row, cymbals as thin far towers.</figcaption></figure>
@@ -476,6 +555,13 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
   <h3>Skyline → music: listening test</h3>
   <div class="placeholder"><b>[PLACEHOLDER: listening-test results]</b> Run <code>experiments/analyze_listening.py</code> once responses are collected, then add: matching accuracy against 50% chance (binomial test, 95% interval), the held-out-only accuracy, the musicality rating of ours vs the naive baseline (Wilcoxon), and <code>fig_listening.png</code>.</div>
 
+  <h3>Music → skyline: note route on the 11 fresh tunes</h3>
+  <p class="mute" style="font-size:15.5px;margin-top:0">Per-tune scores for seed 0, the images shown in 2A. Contour r is the correlation between the input and read-back pitch outlines. Pitch exact is the share of all input notes that were found at the right semitone. Rows in colour are the weakest cases.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tune</th><th>Notes in</th><th>Buildings read back</th><th>Contour r</th><th>Pitch exact</th></tr></thead>
+    <tbody id="tune-table"></tbody>
+  </table></div>
+
   <h3>Music → skyline: read-back scores for the full mix</h3>
   <p class="mute" style="font-size:15.5px;margin-top:0">SAM3 reads the buildings back from each generated image. The scores check how well the image kept the audio's shape.</p>
 
@@ -492,10 +578,6 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
   <p class="mute" style="font-size:14.5px;margin-top:12px">[PLACEHOLDER] Fill this in from <code>outputs/w2s/gen/results.json</code>, which <code>wave2skyline.py roundtrip</code> writes after the SAM3 scoring step. That file has not been generated yet.</p>
 </section>
 
-<footer>
-  <div>skyline2music · Photos: Wikimedia Commons and Magnific, used under their licences, see <a href="credits.html">photo credits</a>.</div>
-  <div>Code: [PLACEHOLDER: repo link]</div>
-</footer>
 </main>
 
 <script>
@@ -628,6 +710,40 @@ $("#cnet-all-btn").onclick = e => {
   ).join("");
 };
 renderCnet(0);
+
+// 4. Melody -> skyline round trip on the 11 fresh tunes (seed 0, numbers from fig_m2s_fresh)
+const TUNES = [
+  ["london_bridge","London Bridge",13,13,0.86,100,"Every note came back at the exact pitch: 13 buildings for 13 notes."],
+  ["brahms_lullaby","Brahms' Lullaby",13,11,0.96,77,"The best contour of the set (r 0.96). Two of the short notes merge into their neighbours."],
+  ["swan_lake","Swan Lake",16,16,0.95,88,"16 buildings for 16 notes. The quick four-note climb near the start comes back step by step."],
+  ["oh_susanna","Oh Susanna",15,18,0.94,87,"ControlNet adds a few extra slivers (18 buildings for 15 notes), but the outline holds."],
+  ["beethoven_5","Beethoven's 5th",8,6,0.92,75,"The opening three short notes and the long held note come back. The second group of three merges into one building (6 buildings for 8 notes), and the long notes are painted as low glass slabs."],
+  ["mary_lamb","Mary Had a Little Lamb",26,19,0.91,65,"Many repeated notes of the same pitch, so some neighbours merge: 19 buildings for 26 notes."],
+  ["hot_cross_buns","Hot Cross Buns",17,11,0.91,59,"The eight quick repeated notes in the middle merge into a few wide buildings, so the contour holds but notes are lost."],
+  ["auld_lang_syne","Auld Lang Syne",14,15,0.90,86,"A slow rise to the final high note, read back almost note for note."],
+  ["row_your_boat","Row, Row, Row Your Boat",10,11,0.88,90,"The rising staircase of the tune shows up directly in the rooftops."],
+  ["minuet_in_g","Minuet in G",16,17,0.85,69,"The widest pitch range of the set. A few notes in the quick runs come back off pitch."],
+  ["jingle_bells","Jingle Bells",26,16,0.57,54,"The weakest case: long runs of identical E's merge into wide blocks, so the repeats, and the rhythm with them, are lost."],
+];
+const tStage = id => {
+  const [k, name, nIn, nOut, r, ex, note] = TUNES.find(t => t[0] === id);
+  $("#tune-name").textContent = name;
+  $("#tune-stats").innerHTML = `<span><b>${r.toFixed(2)}</b>contour r</span><span><b>${ex}%</b>pitch exact</span><span><b>${nOut} / ${nIn}</b>buildings / notes</span>`;
+  ["sil:png", "gen:jpg", "read:jpg", "roll:png"].forEach(s => { const [p, e] = s.split(":"); $(`#tune-${p}`).src = `assets/m2s/${k}_${p}.${e}`; });
+  $("#tune-in").src = `assets/m2s/${k}_input.m4a`;
+  $("#tune-out").src = `assets/m2s/${k}_decoded.m4a`;
+  $("#tune-note").innerHTML = `<b>What to listen for:</b> ${note}`;
+};
+TUNES.forEach(([k, name], i) => {
+  const b = document.createElement("button");
+  b.className = "tab-btn" + (i === 0 ? " on" : ""); b.textContent = name;
+  b.onclick = () => { $$("#tune-tabs button").forEach(x => x.classList.toggle("on", x === b)); tStage(k); };
+  $("#tune-tabs").appendChild(b);
+});
+tStage(TUNES[0][0]);
+$("#tune-table").innerHTML = TUNES.map(([, name, nIn, nOut, r, ex]) =>
+  `<tr${r < 0.7 || ex < 60 ? ' class="weak"' : ""}><td>${name}</td><td class="num">${nIn}</td><td class="num">${nOut}</td><td class="num">${r.toFixed(2)}</td><td class="num">${ex}%</td></tr>`).join("")
+  + `<tr><td><b>All 11 (totals · mean r · mean exact)</b></td><td class="num">174</td><td class="num">153</td><td class="num"><b>0.88</b></td><td class="num"><b>77%</b></td></tr>`;
 </script>
 </body>
 </html>
