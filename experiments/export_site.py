@@ -73,7 +73,7 @@ def credits():
 main{{max-width:1000px;margin:0 auto;padding:36px 20px 60px}} a{{color:#1d3557}}
 table{{border-collapse:collapse;width:100%;background:#fff;font-size:14px}} td,th{{border:1px solid #e3e3e8;padding:6px 10px;text-align:left;vertical-align:top}}</style>
 </head><body><main><h1>Photo credits</h1>
-<p>Skyline photos from Wikimedia Commons and other sources, used under the licences below. Changes made: resized, converted
+<p>Skyline photos from Wikimedia Commons and other sources. The licence is listed for each photo; Singapore and Taipei are not openly licensed. Changes made: resized, converted
 to JPEG, metadata removed; shown with segmentation overlays on the results page. <a href="index.html">Back to the results</a></p>
 <table><tr><th>City</th><th>Source</th><th>Author</th><th>Licence</th></tr>
 {trs}

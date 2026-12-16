@@ -119,8 +119,8 @@ works, e.g. drag the folder onto Netlify Drop (app.netlify.com/drop), or push it
 Check it locally first with `python3 -m http.server 8778 --directory outputs/site`.
 
 The Wikimedia photos are CC BY / BY-SA, so the public pages must credit them: `credits.html` is built from every
-`CREDITS.md` under `data/` and linked from both pages. The 4 tuning photos have no credits file yet; add
-`data/CREDITS.md` with the same table (File | Source | Author | License) before publishing. The export warns until you do.
+`CREDITS.md` under `data/` and linked from both pages. The Singapore and Taipei
+tuning photos are credited in `data/CREDITS.md` but are not openly licensed, so replace them before any use outside the class.
 Participants' answers never leave their browser; they copy their JSON line and send it to you.
 
 ### Collecting and scoring responses
