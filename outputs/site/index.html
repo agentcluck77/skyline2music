@@ -43,6 +43,14 @@
  .trio figcaption{font-size:12.5px;color:var(--mute);margin-top:4px}
  .m2roll{width:100%;height:120px;display:block;border-radius:6px;background:#fbfbfc;margin-top:4px}
  @media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+ /* ?embed=<city>: one city at a time, for the iframe in the report page (docs/index.html) */
+ .embed body{background:#fff}
+ .embed main{max-width:none;padding:20px 24px 16px;display:flex;flex-direction:column}
+ .embed main>h1,.embed main>.mute,.embed nav,.embed #m2s,.embed #cities>section{display:none}
+ .embed #cities>section.show{display:block;border:0;border-radius:0;padding:0;margin:0}
+ .embed .legend{order:1;margin:14px 0 0} .embed .stage{border-radius:3px}
+ .embed button{border-radius:3px} .embed button.on{background:#141414;border-color:#141414}
+ @media(max-width:700px){.embed main{padding:14px 14px 12px}}
 </style></head><body><main>
 <h1>Skyline → melody</h1>
 <div class="mute">
@@ -74,6 +82,8 @@
 <script src="viewer/data.js"></script>
 <script src="viewer/m2s.js"></script>
 <script>
+const EMBED = new URLSearchParams(location.search).get("embed"); // null on the normal page
+if (EMBED !== null) document.documentElement.classList.add("embed");
 const D = window.SKY, VERS = ["v4", "v3", "v2", "naive"];
 const AUDIO = "m4a"; // export_site.py switches this to "m4a" (compressed) for the hosted copy
 const LABELS = "bin.gz"; // ... and this to "bin.gz" (label maps are mostly runs of equal bytes: ~1 MB -> ~10 KB)
@@ -316,7 +326,7 @@ async function play(c, v, t) {
     cur = { c, v };
     setMode(c, v);
     audio.src = await blobURL(`audio/${c.city}_${v === "naive" ? "naivesweep" : v}.${AUDIO}`);
-    if (cur.c !== c || cur.v !== v) return; // another click won meanwhile
+    if (!cur || cur.c !== c || cur.v !== v) return; // another click won meanwhile
   }
   const go = () => { audio.currentTime = t; audio.play(); };
   audio.readyState >= 1 ? go() : audio.addEventListener("loadedmetadata", go, { once: true });
@@ -336,10 +346,32 @@ document.addEventListener("keydown", e => {
   const p = lastPlayer === "m2" ? window.m2a : audio;
   if (e.code === "Space" && p && p.src) { e.preventDefault(); p.paused ? p.play() : p.pause(); }
 });
-addEventListener("resize", () => D.cities.forEach(c => {
-  if (!c.ready) return;
+const redraw = c => {
+  if (!c.ready || !c.el.offsetWidth) return; // hidden cities (embed) are redrawn when shown
   for (const v of VERS) { drawStaticRoll(c, v); drawRoll(c, v, null, []); }
-}));
+};
+addEventListener("resize", () => D.cities.forEach(redraw));
+
+// ---------------------------------------------------------------- embed mode: the report page picks the city
+if (EMBED !== null) {
+  const tell = m => parent.postMessage({ skyline: true, ...m }, "*");
+  const show = id => {
+    const c = D.cities.find(x => x.city === id);
+    if (!c || c.el.classList.contains("show")) return;
+    if (cur) { const o = cur; audio.pause(); cur = null; stopVisual(o.c, o.v); syncButtons(); }
+    D.cities.forEach(x => x.el.classList.toggle("show", x === c));
+    c.ready ? redraw(c) : setup(c);
+  };
+  addEventListener("message", e => {
+    if (e.source !== parent || !e.data || !e.data.skyline) return;
+    if (e.data.city) show(e.data.city);
+    if (e.data.pause) audio.pause();
+  });
+  audio.addEventListener("play", () => tell({ playing: true }));
+  new ResizeObserver(() => tell({ height: document.querySelector("main").offsetHeight })).observe(document.querySelector("main"));
+  show(D.cities.some(c => c.city === EMBED) ? EMBED : D.cities[0].city);
+  tell({ ready: true });
+}
 (function frame() {
   if (cur && cur.c.ready && !audio.ended && audio.src) {
     const { c, v } = cur, t = audio.currentTime, act = activeNotes(c, v, t);
@@ -353,7 +385,7 @@ addEventListener("resize", () => D.cities.forEach(c => {
 
 // ---------------------------------------------------------------- melody -> skyline (viewer/m2s.js; hidden if not built)
 {
-const M = window.M2S;
+const M = EMBED === null && window.M2S;
 if (M) {
   const pct = x => Math.round(x * 100) + "%", S = M.summary;
   const ROLE = { rec: "recording (mp4)", found: "notes found in it", inp: "original tune", out: "read back from the skyline" };

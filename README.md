@@ -20,6 +20,9 @@ UC Berkeley CS180 final project: turn a city skyline photo into a melody (each b
 | `experiments/make_m2s_section.py` | the results page's "Melody -> skyline" section (demo mp4 + every tune: silhouette, generated skyline, read-back, audio); `make_viewer.py` runs it |
 | `experiments/make_listening_test.py` | builds the listening test page `outputs/listening/test.html` |
 | `experiments/export_site.py` | copies both pages into `outputs/site/` with compressed audio (~28 MB instead of ~270 MB) + a photo credits page, for hosting |
+| `docs/` | the final report page (`docs/index.html`), with the results viewer in `docs/viewer/` (a copy of `outputs/site/`) |
+| `experiments/make_vision_figs.py` | pictures for the report's vision pipeline section, in `docs/assets/vision/` |
+| `experiments/make_learned.py` | images, audio and data for the report's "What we learned" section, in `docs/assets/learned/` |
 | `experiments/analyze_listening.py` | scores the collected test responses (matching accuracy + significance, musicality ratings) |
 
 `data/` and `outputs/` are gitignored: every machine needs its own copy of the photos, and outputs are regenerated.

@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>skyline2music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600&family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf9f6;--surface:#fff;--alt:#f3f1ec;--ink:#141414;--mute:#5c5952;--line:#dfddd4;--accent:#4a2574}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  font:18px/1.7 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",sans-serif;
+  font:18px/1.7 Lato,system-ui,sans-serif;
   color:var(--ink);
   background:var(--bg);
   -webkit-font-smoothing:antialiased;
   position:relative;
   overflow-x:hidden;
 }
-h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+h1,h2,h3,.title{font-weight:700;letter-spacing:-.01em}
+h1{font-weight:900}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 a:hover{text-decoration-color:var(--ink)}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--alt);padding:2px 6px;border-radius:2px}
@@ -40,19 +43,18 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;backgroun
 /* NAV */
 nav{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;gap:16px;flex-wrap:wrap}
-.brand{font-family:Georgia,serif;font-size:20px;text-decoration:none}
+.brand{font-weight:900;font-size:20px;text-decoration:none}
 .nav-links{display:flex;gap:26px;font-size:15px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;color:var(--mute)}
 .nav-links a:hover{color:var(--ink)}
 
 /* HERO & STACKED STORY PROLOGUE */
 header.hero{padding:76px 0 68px;border-bottom:1px solid var(--line);position:relative}
-.hero-intro{max-width:820px;margin-bottom:40px}
+.hero-intro{margin-bottom:40px}
 .eyebrow,.chapter-tag,.cnet-tag,.step-num{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:12px}
 .hero h1{font-size:54px;line-height:1.1;margin:0 0 24px}
-.hero h1 em{font-style:italic;color:var(--accent)}
+.hero h1 em{font-style:normal;color:var(--accent)}
 .story-opener{
-  font-family:Georgia,serif;
   font-size:21px;
   line-height:1.65;
   color:var(--ink);
@@ -62,11 +64,14 @@ header.hero{padding:76px 0 68px;border-bottom:1px solid var(--line);position:rel
 }
 .hero-sub{font-size:19px;color:var(--mute);margin:0}
 .hero-bridge{
-  max-width:840px;
+
   margin-top:36px;
 }
 .hero-detail{font-size:17.5px;line-height:1.7;color:var(--ink);margin:0}
 .hero-meta{font-size:14.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+
+.eyebrow,.chapter-tag,.cnet-tag,.step-num,.try-label{font-family:"Josefin Sans",Lato,sans-serif}
+.eyebrow,.chapter-tag{font-size:14.5px}
 
 /* TAIPEI FEATURED STUDY (HORIZONTAL PANORAMA) */
 .box,.city,.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:4px}
@@ -157,6 +162,8 @@ header.hero{padding:76px 0 68px;border-bottom:1px solid var(--line);position:rel
 }
 .try-action:hover{border-color:var(--accent);background:var(--surface)}
 
+#viewer-frame{display:block;width:100%;height:1150px;border:0}
+
 /* DECORATIVE SECTION DIVIDERS */
 .divider-art{
   margin:56px auto 12px;
@@ -168,17 +175,40 @@ header.hero{padding:76px 0 68px;border-bottom:1px solid var(--line);position:rel
 section{padding:52px 0 16px;scroll-margin-top:68px}
 h2{font-size:36px;line-height:1.18;margin:0 0 14px}
 h3{font-size:23px;margin:48px 0 14px}
-.lead{font-size:18px;max-width:800px;color:var(--mute);margin:0 0 30px}
+.lead{font-size:18px;color:var(--mute);margin:0 0 30px}
 .mute{color:var(--mute)}
 
 /* 1px HAIRLINE BORDER GRIDS */
 .line-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:24px 0 36px}
 .line-grid>div{background:var(--surface);padding:22px 20px}
 .line-grid.alt>div{background:var(--alt);padding:18px}
-.step-card b{display:block;font-family:Georgia,serif;font-weight:400;font-size:19px;margin-bottom:8px}
+.step-card b{display:block;font-weight:700;font-size:19px;margin-bottom:8px}
 .step-card p{margin:0;font-size:15.5px;color:var(--mute);line-height:1.55}
-.stat-box .n{font-family:Georgia,serif;font-size:28px;line-height:1.2}
+.stat-box .n{font-weight:700;font-size:28px;line-height:1.2}
 .stat-box .l{font-size:14px;color:var(--mute);margin-top:6px}
+
+.lesson{padding:36px 0 40px;border-top:1px solid var(--line)}
+.lesson h3{margin:0 0 10px}
+.lesson>p.mute{font-size:16.5px;margin:0 0 22px}
+.lesson .key{margin:14px 0 0}
+.ex{padding:16px;display:flex;flex-direction:column}
+.ex figcaption{margin:12px 0 14px;flex:1}
+.ex figcaption b{color:var(--ink)}
+.ex .try-label{margin:4px 0 6px}
+.ex audio{margin:0 0 8px}
+.ex>img{aspect-ratio:2/1;object-fit:cover}
+.skycard>img{aspect-ratio:16/9;object-position:top}
+.walk-img{position:relative;overflow:hidden;border-radius:3px}
+.walk-img img{display:block;border:0;border-radius:0}
+.walk-img i{position:absolute;top:0;bottom:0;width:2px;background:#e4572e;opacity:0}
+.walk-roll{display:block;width:100%;height:130px;margin-top:8px;background:var(--bg);border-radius:3px}
+.vision .ex>img{aspect-ratio:auto}
+.vision-out{margin:22px 0 0}
+.vision-out .walk-roll{height:170px}
+.walk-img span{position:absolute;left:1%;font-size:13px;line-height:1.5;font-weight:700;color:#f0dcff;text-shadow:0 1px 3px #000}
+#sky-chart svg{display:block;width:100%}
+#sky-chart text{font-family:Lato,system-ui,sans-serif;fill:var(--mute)}
+#sky-chart .hi{fill:var(--ink);font-weight:700}
 
 /* CONTROLS */
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin:24px 0}
@@ -201,7 +231,7 @@ h3{font-size:23px;margin:48px 0 14px}
 .city{display:flex;flex-direction:column;overflow:hidden}
 .city-img{aspect-ratio:16/10;background:var(--alt);border-bottom:1px solid var(--line)}
 .city .body{padding:18px 20px;flex:1;display:flex;flex-direction:column}
-.city b{font-family:Georgia,serif;font-weight:400;font-size:20px;margin-bottom:4px}
+.city b{font-weight:700;font-size:20px;margin-bottom:4px}
 .meta-line{font-size:13.5px;color:var(--mute);margin-bottom:14px}
 .meta-line span{color:var(--accent);font-weight:500}
 .city .seg-toggle{margin-bottom:14px;align-self:flex-start}
@@ -238,7 +268,7 @@ footer{margin:84px 0 56px;font-size:15px;color:var(--mute);border-top:1px solid 
 .listen-pair{display:flex;flex-direction:column;gap:14px}
 .listen-pair .try-label{margin-bottom:4px}
 .tune-stats{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.tune-stats b{font-family:Georgia,serif;font-weight:400;font-size:19px;color:var(--ink);margin-right:5px}
+.tune-stats b{font-weight:700;font-size:19px;color:var(--ink);margin-right:5px}
 .key{font-size:13.5px;color:var(--mute);margin-top:8px}
 .key i{display:inline-block;width:18px;height:9px;vertical-align:0;margin:0 6px 0 0}
 td.num{font-variant-numeric:tabular-nums}
@@ -253,6 +283,7 @@ tr.weak td{color:var(--accent)}
   .grid,.line-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:580px){
+  nav{position:static}
   .grid,.two,.line-grid,.trip{grid-template-columns:1fr}
   .trip-body{padding:20px}
   .hero h1{font-size:38px}
@@ -302,9 +333,11 @@ tr.weak td{color:var(--accent)}
 <nav><div class="wrap">
   <a href="#" class="brand">skyline2music</a>
   <div class="nav-links">
+    <a href="#problem">The Problem</a>
     <a href="#s2m">I. Skyline → Music</a>
     <a href="#m2s">II. Music → Skyline</a>
     <a href="#eval">III. Evaluation</a>
+    <a href="#learned">IV. What We Learned</a>
     <a href="credits.html">Photo Credits</a>
   </div>
 </div></nav>
@@ -312,17 +345,17 @@ tr.weak td{color:var(--accent)}
 <!-- HERO: STORY INTRO -> HORIZONTAL TAIPEI FEATURE -> TECHNICAL OVERVIEW -->
 <header class="hero"><div class="wrap">
   <div class="hero-intro">
-    <span class="eyebrow">Prologue · Architecture as Sheet Music</span>
-    <h1>Every city has a song.<br>Every song has a <em>skyline</em>.</h1>
+    <span class="eyebrow">A CS180 final project</span>
+    <h1>Turning skylines into music<br>and music into <em>skylines</em>.</h1>
     <p class="story-opener">
-      Imagine standing by a harbor at dusk, watching a city's skyline take shape. Tall toweres resemble high notes, while broad, solid buildings create a lower, steadier rhythm. The spaces between buildings add pauses, become rests in a melody. What if you could press play on a skyline... and what if a song could build a city in return?
+      What would a skyline sound like if we read it from left to right? We built a system that turns buildings into notes, then explored the reverse: using music to shape a generated city. Along the way, we had to decide how much of the original shape could survive an arrangement that sounds like music.
     </p>
   </div>
 
   <!-- TAIPEI FEATURED STUDY CARD (HORIZONTAL SKYLINE IMAGE) -->
   <div class="featured-card">
     <div class="featured-top-bar">
-      <span>tuning photo · mixolydian · 116 bpm</span>
+      <span>Tuning photo, mixolydian, 116 bpm</span>
     </div>
 
     <div class="stage-img">
@@ -333,7 +366,7 @@ tr.weak td{color:var(--accent)}
     <div class="stage-body">
       <div>
         <div class="stage-top">
-          <span class="serif" style="font-size:21px">The Anatomy of a Skyline Melody</span>
+          <span class="title" style="font-size:21px">Listen to Taipei</span>
           <div class="seg-toggle" id="hero-toggle">
             <button class="on" data-v="v4">Ours (v4)</button>
             <button data-v="naive">Naive baseline</button>
@@ -341,7 +374,7 @@ tr.weak td{color:var(--accent)}
         </div>
 
         <p class="why-note">
-          Taipei offers a clear contrast between its low-rise buildings and the towering Taipei 101. The shorter buildings create a steady mid-register rhythm, while Taipei 101 introduces a distinct upward melodic peak. We hold this note slightly longer to reflect its status as a landmark, with the overall melody set in <i>Mixolydian</i> mode, inspired by the colours of the dusk sky
+          Taipei 101 stands well above the surrounding buildings, so it becomes a high note in the melody. Our mapping holds landmark notes longer; the shorter buildings around it stay closer to the middle register. The sky's colour also selects the mode, which is <i>mixolydian</i> for this photo.
         </p>
 
         <audio id="hero-audio" controls preload="metadata" src="assets/s2m/taipei_v4.m4a"></audio>
@@ -356,7 +389,7 @@ tr.weak td{color:var(--accent)}
           </li>
           <li>
             <button class="try-action" data-mode="naive" data-seek="0.28">2. Compare Naive Pitch</button>
-            <span>Hear the same spire as a raw, unphrased siren in the baseline.</span>
+            <span>Compare it with the baseline's continuous pitch sweep.</span>
           </li>
           <li>
             <button class="try-action" data-mode="v4" data-seek="0.0">3. Play From Start</button>
@@ -369,12 +402,20 @@ tr.weak td{color:var(--accent)}
 
   <!-- TECHNICAL OVERVIEW PLACED AFTER HEARING TAIPEI -->
   <div class="hero-bridge">
-    <p class="hero-detail">In a skyline melody, each building plays one note: taller buildings play higher notes, wider ones play longer notes, and depth decides the instrument layer. In the other direction, the sound's loudness, onsets and frequency bands set the shape of a silhouette, and ControlNet paints a city from that silhouette.</p>
-    <div class="hero-meta">Aloysius Chia | Han Yuxuan | Jing Xinling | Yu Wenhao · CS180 Computer Vision · 12/15/26</div>
+    <p class="hero-detail">In a skyline melody, the lead line follows the top edge of the city from left to right: taller buildings play higher notes and wider ones play longer notes. Buildings hidden behind that edge play a quiet accompaniment, with depth deciding the instrument. In the other direction, a melody's notes, or a recording's loudness, onsets and frequency bands, set the shape of a silhouette, and ControlNet paints a city from it.</p>
+    <div class="hero-meta">Aloysius Chia | Han Yuxuan | Jing Xinling | Yu Wenhao | CS180 Computer Vision | 12/15/26</div>
   </div>
 </div></header>
 
 <main class="wrap">
+
+<!-- THE PROBLEM -->
+<section id="problem" style="padding-top:64px">
+  <span class="chapter-tag">The Problem</span>
+  <h2>What should a skyline sound like?</h2>
+  <p class="lead" style="margin-bottom:16px">We wanted each melody to reflect its source photo while having a rhythm and structure of its own. Those goals compete: mapping every change in rooftop height directly to pitch preserves the outline, but produces a continuous sweep. A more structured melody has to leave some detail behind.</p>
+  <p class="mute" style="font-size:16.5px;margin:0 0 16px">There is no ground-truth melody for a photograph. We had to decide which buildings matter, how to compare heights across differently framed photos, and where musical phrases should end. To evaluate our choices, we asked whether a melody matches its own skyline and whether a tune can be recovered from the city generated from it.</p>
+</section>
 
 <!-- DECORATIVE DIVIDER 1: ARCHITECTURAL STAFF -->
 <div class="divider-art" aria-hidden="true">
@@ -394,19 +435,54 @@ tr.weak td{color:var(--accent)}
 
 <!-- PART 1 -->
 <section id="s2m">
-  <span class="chapter-tag">Part 1 · Vision to Audio</span>
+  <span class="chapter-tag">Part 1: Vision to Audio</span>
   <h2>Skyline → music</h2>
-  <p class="lead">SAM3 finds each building in the photo, and Depth Anything V2 estimates how far away it is. Each building then becomes a note. The final mapping (<b>v4</b>) makes the lead line trace the top edge of the skyline. The melody is arranged in phrases that end at gaps in the sky, with one chord per bar and a bass line. The <b>mode</b> comes from the sky colour (grey or overcast gives aeolian, vivid blue gives lydian), and the <b>tempo</b> comes from how jagged the outline is.</p>
+  <p class="lead">SAM3 finds each building in the photo, and Depth Anything V2 estimates how far away it is. Each stretch of the top edge that belongs to one building then becomes a note, so in our final mapping (<b>v4</b>) the lead line traces the skyline. The melody is arranged in phrases that end at gaps in the sky, with one chord per bar and a bass line. The <b>mode</b> comes from the sky colour (grey or overcast gives aeolian, vivid blue gives lydian), and the <b>tempo</b> comes from how jagged the outline is.</p>
 
   <div class="line-grid">
-    <div class="step-card"><span class="step-num">01 · Segmentation</span><b>1. Segment</b><p>SAM3 "building" instance masks. Nested masks are cleaned up.</p></div>
-    <div class="step-card"><span class="step-num">02 · Perspective</span><b>2. Depth</b><p>Depth Anything V2 sorts the buildings into adaptive near, mid and far layers.</p></div>
-    <div class="step-card"><span class="step-num">03 · Translation</span><b>3. Map</b><p>The outline sets the lead pitch and width sets note length. Landmarks are held one beat longer.</p></div>
-    <div class="step-card"><span class="step-num">04 · Arrangement</span><b>4. Arrange</b><p>Phrases, chords, a 4/4 beat, and a mode and tempo chosen for each photo.</p></div>
+    <div class="step-card"><span class="step-num">01: Segmentation</span><b>1. Segment</b><p>SAM3 "building" instance masks. Specks, foreground and pieces of buildings are removed.</p></div>
+    <div class="step-card"><span class="step-num">02: Perspective</span><b>2. Depth</b><p>Depth Anything V2 sorts the buildings into adaptive near, mid and far layers.</p></div>
+    <div class="step-card"><span class="step-num">03: Translation</span><b>3. Map</b><p>The outline sets the lead pitch and width sets note length. Landmarks are held one beat longer.</p></div>
+    <div class="step-card"><span class="step-num">04: Arrangement</span><b>4. Arrange</b><p>Phrases, chords, a 4/4 beat, and a mode and tempo chosen for each photo.</p></div>
   </div>
 
+  <h3>The data</h3>
+  <p class="mute" style="font-size:16.5px;margin:0 0 16px">We use 18 skyline photos. The 4 tuning photos were found online, and the other 14 come from Wikimedia Commons (<a href="credits.html">credits</a>). For the other direction, we used 12 design melodies (9 typed in, 3 from our own skylines), 11 new public-domain tunes, and one full mix we made with chords and drums. We did not train any models. SAM3, Depth Anything V2, Stable Diffusion 1.5 and ControlNet are all used as released, and the rules that connect them are our own.</p>
+
+  <h3>Inside the vision pipeline</h3>
+  <p class="mute" style="font-size:16.5px;margin:0 0 16px">Here is one photo, Rotterdam, on its way from pixels to notes.</p>
+  <div class="two vision">
+    <figure class="box ex"><img src="assets/vision/raw.jpg" loading="lazy" alt="Rotterdam with all 36 SAM3 masks in colour"><figcaption style="margin-bottom:0"><b>1. What SAM3 returns.</b> We give it the photo and the word &quot;building&quot;, and get back one mask and one confidence score per building. We keep scores of at least 0.5. Here that gives 36 masks, including houses in the foreground and pieces of towers.</figcaption></figure>
+    <figure class="box ex"><img src="assets/vision/clean.jpg" loading="lazy" alt="Rotterdam with the 23 masks that are kept"><figcaption style="margin-bottom:0"><b>2. After our cleanup: 23 buildings.</b> We drop 9 foreground masks whose top is in the lowest fifth of the photo, 2 specks, and 2 masks that are only a piece of another building. Over all 18 photos, this removes 108 of 737 masks.</figcaption></figure>
+    <figure class="box ex"><img src="assets/vision/depth.jpg" loading="lazy" alt="Depth map of Rotterdam, darker is closer"><figcaption style="margin-bottom:0"><b>3. Depth Anything V2.</b> Relative depth for every pixel, darker means closer. It tells us the order of the buildings, not the distance in metres. We run it on the photo, a mirrored copy and a smaller copy, and take the disagreement between the three as the uncertainty of each building.</figcaption></figure>
+    <figure class="box ex"><img src="assets/vision/layers.jpg" loading="lazy" alt="Rotterdam buildings coloured by depth layer"><figcaption style="margin-bottom:0"><b>4. Depth layers.</b> Each building gets the median depth inside its mask, and we group these values into far (blue), middle (yellow) and near (red). We only add a layer if it is clearly separated compared with the uncertainty, so 14 photos get three layers, 2 get two and 2 get one.</figcaption></figure>
+  </div>
+  <figure class="box ex walk vision-out" data-city="rotterdam" data-v="v4">
+    <div class="walk-img"><img src="assets/vision/outline.jpg" loading="lazy" alt="The traced outline of Rotterdam, with the ground line and the typical rooftop"><i></i>
+      <span style="top:72.4%;transform:translateY(-105%)">typical rooftop = C4</span><span style="top:87%">ground line</span></div>
+    <svg class="walk-roll" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="The notes made from the outline"></svg>
+    <figcaption><b>5. From outline to notes.</b> In every column of the image, we find the mask whose top edge is highest. Neighbouring columns with the same building become one segment (white and yellow), very thin slivers are merged into the segment next to them, and each segment becomes one note. Rotterdam has 21 segments. The other 2 buildings never reach the outline, so they play in the accompaniment. The orange note is the landmark.</figcaption>
+    <audio controls preload="none" src="viewer/audio/rotterdam_v4.m4a"></audio>
+  </figure>
+
+  <h3>How a photo becomes a melody</h3>
+  <p class="mute" style="font-size:16.5px;margin:0 0 16px">We measure height from a ground line set so that 90% of buildings end above it, then compare each height with the <b style="color:var(--ink)">typical rooftop</b>, the median along the outline. This normalization reduces the effect of differences in framing and scale.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>In the photo</th><th>In the music</th><th>The rule</th></tr></thead>
+    <tbody>
+      <tr><td><b>Roof height</b></td><td>Pitch</td><td>The city's typical rooftop plays C4. A building twice that height plays 8 scale steps higher. Notes stay between C3 and C6.</td></tr>
+      <tr><td><b>Left to right, and width</b></td><td>Time</td><td>The outline is read from left to right. Wider buildings get longer notes, rounded to musical lengths so that most notes start on a beat.</td></tr>
+      <tr><td><b>Gaps in the sky and deep valleys</b></td><td>Phrase endings</td><td>A gap becomes a rest. A building lower than 65% of the typical height, with taller neighbours, can also end a phrase.</td></tr>
+      <tr><td><b>Towers that stand out</b></td><td>Landmark notes</td><td>Held for at least three beats, and played louder.</td></tr>
+      <tr><td><b>Buildings behind the outline</b></td><td>Quiet accompaniment</td><td>Their depth layer sets the instrument and the volume.</td></tr>
+      <tr><td><b>Sky colour</b></td><td>Mode</td><td>The average saturation of the sky picks one of five modes, from grey to vivid blue: aeolian, dorian, mixolydian, ionian, lydian.</td></tr>
+      <tr><td><b>How jagged the outline is</b></td><td>Tempo</td><td>70 bpm, plus up to 56 more as neighbouring buildings differ more in height. The slowest allowed is 76 bpm.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mute" style="font-size:15.5px;margin-top:16px">Two things do not come from the photo: the chords, which we pick one per bar to fit the melody and use for the bass line and soft pad, and a few passing notes that fill large leaps.</p>
+
   <h3>All 18 Cities</h3>
-  <p class="mute" style="font-size:15.5px;margin-top:0">All 18 cities are below. <b>Tuning photos</b> are the 4 we tuned on. <b>Held-out</b> (9) and <b>fresh test</b> (5) were never used for tuning. Each card can switch between our v4 melody and the <b>naive baseline</b>, a continuous pitch that follows the pixel height.</p>
+  <p class="mute" style="font-size:15.5px;margin-top:0">All 18 cities are below. <b>Tuning photos</b> are the 4 we tuned on. <b>Held-out</b> (9) were kept out of the tuning, but after seeing their results we changed how the mode is chosen and shortened the landmark hold. <b>Fresh test</b> (5) were added after those changes and never used for tuning, so they are the clean test. Each card can switch between our v4 melody and the <b>naive baseline</b>, a continuous pitch that follows the pixel height.</p>
 
   <div class="toolbar"><div class="tabs" id="filters">
     <button class="tab-btn on" data-f="all">All 18</button>
@@ -419,7 +495,9 @@ tr.weak td{color:var(--accent)}
   <div id="more-wrap" style="text-align:center;margin-top:32px"><button class="btn-minimal" id="toggle-cities">Show all 18 cities</button></div>
 
   <h3>Interactive viewer</h3>
-  <div class="placeholder"><b>[PLACEHOLDER]</b> Link to the full results viewer, where a playhead follows the audio over the photo and piano rolls and v2/v3/v4 can be compared. It is built in <code>outputs/site/</code>. Once it is hosted (for example at <code>/viewer/</code> on this site), put the link here.</div>
+  <p class="mute" style="font-size:15.5px;margin-top:0">Pick a city and press play on any version. The playhead moves over the photo in time with the audio, each building lights up as its note sounds, and the piano rolls show v4, our earlier v3 and v2 mappings, and the naive baseline. Click the photo or a piano roll to jump. You can also <a href="viewer/index.html">open the viewer on its own page</a>.</p>
+  <div class="toolbar"><div class="tune-tabs tabs" id="viewer-tabs"></div></div>
+  <div class="featured-card"><iframe id="viewer-frame" src="viewer/index.html?embed=auckland" title="Interactive skyline viewer" scrolling="no"></iframe></div>
 </section>
 
 <!-- DECORATIVE DIVIDER 2: WAVEFORM TO SKYLINE SILHOUETTE -->
@@ -435,21 +513,30 @@ tr.weak td{color:var(--accent)}
 
 <!-- PART 2 -->
 <section id="m2s">
-  <span class="chapter-tag">Part 2 · Audio to Vision</span>
+  <span class="chapter-tag">Part 2: Audio to Vision</span>
   <h2>Music → skyline</h2>
   <p class="lead">Going the other way, the music draws a silhouette, and SD 1.5 + ControlNet paint a city on it. To check that the city still carries the music, SAM3 reads the buildings back out of the generated image and we turn them into notes again. We tried two routes. The <b>note route</b> works on one clean melody line. The <b>waveform route</b> works on anything, including a full mix.</p>
 
+  <h3>Why edges, and where the city comes from</h3>
+  <p class="mute" style="font-size:16.5px;margin:0 0 16px">The silhouette is not a starting image that gets painted over. Stable Diffusion starts from <b style="color:var(--ink)">random noise</b> and removes it over 25 steps, guided by our text prompt. A prompt can ask for a city at dusk, but it cannot say how tall the fourth building should be. That is the job of ControlNet, a second network that looks at a guide picture at every step and pushes the result to fit it.</p>
+  <p class="mute" style="font-size:16.5px;margin:0 0 16px">The main ControlNet we use was trained on <b style="color:var(--ink)">Canny edge maps</b>, thin white lines on black, so we run Canny on the silhouette before passing it on. The lines fix the rooftops, widths and gaps, which is where the melody is. Everything between the lines is left to Stable Diffusion, so a new random seed gives a new city with the same buildings.</p>
+  <div class="grid vision">
+    <figure class="box ex"><img src="assets/vision/edges.png" loading="lazy" alt="Edge map with one box per note"><figcaption style="margin-bottom:0"><b>The guide.</b> Canny edges of Auld Lang Syne, one box per note.</figcaption></figure>
+    <figure class="box ex"><img src="assets/vision/seed0.jpg" loading="lazy" alt="City generated with seed 0"><figcaption style="margin-bottom:0"><b>Seed 0.</b> Generated from noise, following the lines.</figcaption></figure>
+    <figure class="box ex"><img src="assets/vision/seed1.jpg" loading="lazy" alt="City generated with seed 1"><figcaption style="margin-bottom:0"><b>Seed 1.</b> Different noise, same melody.</figcaption></figure>
+  </div>
+
   <!-- 2A: NOTE ROUTE ON FRESH TUNES -->
   <div class="subpart" id="m2s-notes">
-    <span class="chapter-tag">2A · Clean melodies · note route</span>
-    <h3>Eleven brand new tunes</h3>
-    <p class="mute" style="font-size:16.5px;max-width:820px;margin:0">We chose the encoding and the decoder on a set of 12 design melodies. We then froze every setting (encoding, prompt, seeds, decoder) and typed in 11 new public-domain tunes. Each tune was run exactly once and nothing was changed after seeing the results.</p>
+    <span class="chapter-tag">2A: Clean melodies, note route</span>
+  <h3>Testing on eleven new tunes</h3>
+    <p class="mute" style="font-size:16.5px;margin:0">We developed the encoding and decoder using 12 design melodies, then froze the settings and entered 11 new public-domain tunes. We generated images at two fixed seeds per tune and made no changes after seeing the results.</p>
 
     <div class="line-grid">
-      <div class="step-card"><span class="step-num">01 · Encode</span><b>Melody → silhouette</b><p>One building per note. Height is pitch and width is duration. A gap between neighbours keeps repeated notes as separate buildings.</p></div>
-      <div class="step-card"><span class="step-num">02 · Generate</span><b>ControlNet</b><p>The silhouette's Canny edges guide SD 1.5 with one fixed skyline prompt, at two seeds per tune.</p></div>
-      <div class="step-card"><span class="step-num">03 · Read back</span><b>SAM3</b><p>SAM3 finds the buildings in the generated photo. Rooftops measured from the ground line give the pitches back.</p></div>
-      <div class="step-card"><span class="step-num">04 · Score</span><b>Compare</b><p>We compare the read-back melody with the input: pitch contour, notes found, exact semitones, and which tune it is.</p></div>
+      <div class="step-card"><span class="step-num">01: Encode</span><b>Melody → silhouette</b><p>One building per note. Height is pitch and width is duration. A gap between neighbours keeps repeated notes as separate buildings.</p></div>
+      <div class="step-card"><span class="step-num">02: Generate</span><b>ControlNet</b><p>The silhouette's Canny edges guide SD 1.5 with one fixed skyline prompt, at two seeds per tune.</p></div>
+      <div class="step-card"><span class="step-num">03: Read back</span><b>SAM3</b><p>SAM3 finds the buildings in the generated photo. Rooftops measured from the ground line give the pitches back.</p></div>
+      <div class="step-card"><span class="step-num">04: Score</span><b>Compare</b><p>We compare the read-back melody with the input: pitch contour, notes found, exact semitones, and which tune it is.</p></div>
     </div>
 
     <div class="line-grid alt" style="margin-top:-12px">
@@ -480,20 +567,20 @@ tr.weak td{color:var(--accent)}
         </figure>
         <div class="listen-pair">
           <p class="why-note" id="tune-note" style="margin:0"></p>
-          <div><span class="try-label">1 · The melody we put in</span><audio id="tune-in" controls preload="none"></audio></div>
-          <div><span class="try-label">2 · The melody read back from the image</span><audio id="tune-out" controls preload="none"></audio></div>
+          <div><span class="try-label">1: The melody we put in</span><audio id="tune-in" controls preload="none"></audio></div>
+          <div><span class="try-label">2: The melody read back from the image</span><audio id="tune-out" controls preload="none"></audio></div>
         </div>
       </div>
     </div>
 
-    <p class="mute" style="font-size:15.5px;margin-top:22px;max-width:820px"><b style="color:var(--ink)">Where it breaks:</b> long runs of identical short notes. In <i>Jingle Bells</i> and <i>Hot Cross Buns</i>, ControlNet merges neighbouring buildings of the same height into one block, so the repeats are lost. We also saw one new failure on this test: in <i>Oh Susanna</i> seed 1, ControlNet moved the whole skyline up. The decoder assumes the ground line stays where the silhouette put it, so the read-back pitches came out too high.</p>
+    <p class="mute" style="font-size:15.5px;margin-top:22px"><b style="color:var(--ink)">Where it breaks:</b> long runs of identical short notes. In <i>Jingle Bells</i> and <i>Hot Cross Buns</i>, ControlNet merges neighbouring buildings of the same height into one block, so the repeats are lost. We also saw one new failure on this test: in <i>Oh Susanna</i> seed 1, ControlNet moved the whole skyline up. The decoder assumes the ground line stays where the silhouette put it, so the read-back pitches came out too high.</p>
   </div>
 
   <!-- 2B: WAVEFORM ROUTE ON A FULL MIX -->
   <div class="subpart" id="m2s-mix">
-    <span class="chapter-tag">2B · A full mix · waveform route</span>
+    <span class="chapter-tag">2B: A full mix, waveform route</span>
     <h3>Most songs are not a single melody line</h3>
-    <p class="mute" style="font-size:16.5px;max-width:820px;margin:0">The note route needs one clean melody line to transcribe. Chords, drums and full mixes come out wrong, or come out empty. So to transcribe real music into skylines, we read the <b style="color:var(--ink)">waveform itself</b>:</p>
+    <p class="mute" style="font-size:16.5px;margin:0">The note route needs a clean melody line; chords and drums can confuse its pitch tracker. For a full mix, we instead use features of the <b style="color:var(--ink)">audio signal</b> to draw the skyline:</p>
   </div>
 
   <div class="line-grid">
@@ -549,11 +636,20 @@ tr.weak td{color:var(--accent)}
 
 <!-- PART 3 -->
 <section id="eval">
-  <span class="chapter-tag">Part 3 · Quantitative & Human Validation</span>
+  <span class="chapter-tag">Part 3: Quantitative Validation</span>
   <h2>Evaluation</h2>
 
-  <h3>Skyline → music: listening test</h3>
-  <div class="placeholder"><b>[PLACEHOLDER: listening-test results]</b> Run <code>experiments/analyze_listening.py</code> once responses are collected, then add: matching accuracy against 50% chance (binomial test, 95% interval), the held-out-only accuracy, the musicality rating of ours vs the naive baseline (Wilcoxon), and <code>fig_listening.png</code>.</div>
+  <h3>Skyline → music: does the melody keep the skyline?</h3>
+  <p class="mute" style="font-size:15.5px;margin-top:0">These are automatic scores for the v4 lead line. <b>Skyline match</b> is the correlation between the melody's pitch over time and the skyline's height from left to right. <b>Own photo</b> counts the melodies that match their own photo better than any other photo in the same set. For the <b>round trip</b>, we draw the melody as a silhouette, generate a city from it with ControlNet at two seeds, read the buildings back with SAM3, and compare the result with the original melody.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Photos</th><th>Skyline match r</th><th>Own photo</th><th>Round trip r</th><th>Round trip: right melody</th></tr></thead>
+    <tbody>
+      <tr><td>Tuning (4 cities)</td><td class="num">0.55</td><td class="num">4 / 4</td><td class="num">0.68</td><td class="num">8 / 8</td></tr>
+      <tr><td>Held-out (9 cities)</td><td class="num">0.52</td><td class="num">7 / 9</td><td class="num">0.82</td><td class="num">18 / 18</td></tr>
+      <tr><td><b>Fresh test (5 cities)</b></td><td class="num"><b>0.59</b></td><td class="num"><b>5 / 5</b></td><td class="num"><b>0.82</b></td><td class="num"><b>10 / 10</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="mute" style="font-size:15.5px;margin-top:22px">The naive baseline scores about 0.99 on skyline match because it copies the pixel height directly. v4 gives up some of that match to sound like music: the fresh-test score was 0.69 in v3, before we added phrases, chords and a beat. <b style="color:var(--ink)">Where it breaks:</b> for two of the nine held-out cities, the v4 melody matches another city's photo better than its own. These scores measure how much of the skyline survives, not how the music sounds. We built a listening test for that, but report no listening results here.</p>
 
   <h3>Music → skyline: note route on the 11 fresh tunes</h3>
   <p class="mute" style="font-size:15.5px;margin-top:0">Per-tune scores for seed 0, the images shown in 2A. Contour r is the correlation between the input and read-back pitch outlines. Pitch exact is the share of all input notes that were found at the right semitone. Rows in colour are the weakest cases.</p>
@@ -562,24 +658,50 @@ tr.weak td{color:var(--accent)}
     <tbody id="tune-table"></tbody>
   </table></div>
 
-  <h3>Music → skyline: read-back scores for the full mix</h3>
-  <p class="mute" style="font-size:15.5px;margin-top:0">SAM3 reads the buildings back from each generated image. The scores check how well the image kept the audio's shape.</p>
+  <h3>Music → skyline: the full mix</h3>
+  <p class="mute" style="font-size:15.5px;margin-top:0">We have not scored the full-mix images from 2B with the SAM3 read-back, so that comparison is by eye only.</p>
+</section>
 
-  <div class="table-wrap"><table>
-    <thead><tr><th>Encoding / control</th><th>Outline r</th><th>Buildings recall</th><th>Buildings precision</th><th>Clip identified (top-1)</th><th>Read-back vs loudness r</th></tr></thead>
-    <tbody>
-      <tr><td>loud / canny</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
-      <tr><td>loud / depth</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
-      <tr><td>bands / canny</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
-      <tr><td>bands / depth</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
-      <tr><td>note route / canny</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td><td class="todo">TBD</td></tr>
-    </tbody>
-  </table></div>
-  <p class="mute" style="font-size:14.5px;margin-top:12px">[PLACEHOLDER] Fill this in from <code>outputs/w2s/gen/results.json</code>, which <code>wave2skyline.py roundtrip</code> writes after the SAM3 scoring step. That file has not been generated yet.</p>
+<!-- WHAT WE LEARNED -->
+<section id="learned">
+  <span class="chapter-tag">Part 4: Looking Back</span>
+  <h2>What we learned</h2>
+  <div class="lesson">
+    <span class="step-num">01</span>
+    <h3>Copying the skyline is not the same as hearing it</h3>
+    <p class="mute">The naive baseline matches the skyline almost perfectly (0.99), but it is one continuous sweep. Adding phrases, chords and a beat lowered the match on the fresh cities from 0.69 to 0.59, and all 5 melodies still matched their own photo. A melody can give up some accuracy and stay recognisable.</p>
+    <div class="two"><figure class="box ex walk" data-city="rotterdam" data-v="naive"><div class="walk-img"><img src="viewer/img/rotterdam_view.jpg" loading="lazy" alt="Rotterdam skyline"><i></i></div><svg class="walk-roll" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Naive baseline."></svg><figcaption><b>Naive baseline.</b> Follows every pixel of the outline, and sounds like a siren.</figcaption><audio controls preload="none" src="viewer/audio/rotterdam_naivesweep.m4a"></audio></figure><figure class="box ex walk" data-city="rotterdam" data-v="v4"><div class="walk-img"><img src="viewer/img/rotterdam_view.jpg" loading="lazy" alt="Rotterdam skyline"><i></i></div><svg class="walk-roll" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Ours (v4)."></svg><figcaption><b>Ours (v4).</b> The same skyline in separate notes, with chords and a beat. It follows the shape of the outline, not its exact height.</figcaption><audio controls preload="none" src="viewer/audio/rotterdam_v4.m4a"></audio></figure></div><p class="key"><i style="background:#dcd7e6"></i>the skyline's outline &nbsp; <i style="background:#4a2574"></i>the melody, higher = higher pitch &nbsp; <i style="background:#e4572e"></i>landmark, and the playhead</p>
+  </div>
+  <div class="lesson">
+    <span class="step-num">02</span>
+    <h3>Following the outline improved our match score</h3>
+    <p class="mute">Our earlier v2 mapping gave every building its own note, and only 2 of the 5 fresh melodies matched their own photo. Once the lead followed the outline (v3), all 5 did. Part of that is by design, since the score compares the melody with the outline.</p>
+    <div class="two"><figure class="box ex walk" data-city="bangkok" data-v="v2"><div class="walk-img"><img src="viewer/img/bangkok_view.jpg" loading="lazy" alt="Bangkok skyline"><i></i></div><svg class="walk-roll" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="One note per building (v2)."></svg><figcaption><b>One note per building (v2).</b> Match with its own photo: 0.26. It matched Shenzhen better.</figcaption><audio controls preload="none" src="viewer/audio/bangkok_v2.m4a"></audio></figure><figure class="box ex walk" data-city="bangkok" data-v="v3"><div class="walk-img"><img src="viewer/img/bangkok_view.jpg" loading="lazy" alt="Bangkok skyline"><i></i></div><svg class="walk-roll" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Following the outline (v3)."></svg><figcaption><b>Following the outline (v3).</b> Match with its own photo: 0.82, the best of the five.</figcaption><audio controls preload="none" src="viewer/audio/bangkok_v3.m4a"></audio></figure></div><p class="key"><i style="background:#dcd7e6"></i>the skyline's outline &nbsp; <i style="background:#4a2574"></i>the melody, higher = higher pitch &nbsp; <i style="background:#e4572e"></i>landmark, and the playhead</p>
+  </div>
+  <div class="lesson">
+    <span class="step-num">03</span>
+    <h3>Sky colour says more than brightness</h3>
+    <p class="mute">We first chose the mode from the photo's brightness, but our photos are all about equally bright (0.43 to 0.69). Sky saturation runs from 0.03 to 0.61 and follows something you can see: haze or clear blue. It is still uneven, because many city skies are grey. 8 of the 9 held-out cities got one of the two darkest modes.</p>
+    <div class="box" id="sky-chart"></div><div class="grid" style="margin-top:22px"><figure class="box ex skycard"><img src="viewer/img/doha_view.jpg" loading="lazy" alt="Doha sky"><figcaption><b>Doha</b> sky saturation 0.03, so aeolian</figcaption><audio controls preload="none" src="assets/s2m/doha_v4.m4a"></audio></figure><figure class="box ex skycard"><img src="viewer/img/sydney_view.jpg" loading="lazy" alt="Sydney sky"><figcaption><b>Sydney</b> sky saturation 0.20, so dorian</figcaption><audio controls preload="none" src="assets/s2m/sydney_v4.m4a"></audio></figure><figure class="box ex skycard"><img src="viewer/img/shanghai_view.jpg" loading="lazy" alt="Shanghai sky"><figcaption><b>Shanghai</b> sky saturation 0.61, so lydian</figcaption><audio controls preload="none" src="assets/s2m/shanghai_v4.m4a"></audio></figure></div>
+  </div>
+  <div class="lesson">
+    <span class="step-num">04</span>
+    <h3>An image can hold a tune, but not all of it</h3>
+    <p class="mute">All 22 images from the new tunes were matched to the right tune, and 76% of the notes came back at the exact pitch. To get exact pitches, the decoder has to be told the tune's lowest and highest note, because the image only shows relative height. Tempo is not in the image at all, and asking for a grey or blue sky in the prompt returned the exact mode only 30% of the time.</p>
+    <div class="grid"><figure class="box ex"><img src="assets/m2s/auld_lang_syne_gen.jpg" loading="lazy" alt="City generated from Auld Lang Syne"><figcaption><b>The tune stays.</b> Auld Lang Syne, one of the new tunes. Contour match 0.90.</figcaption><span class="try-label">Put in</span><audio controls preload="none" src="assets/m2s/auld_lang_syne_input.m4a"></audio><span class="try-label">Read back from the image</span><audio controls preload="none" src="assets/m2s/auld_lang_syne_decoded.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/twinkle_aeolian.jpg" loading="lazy" alt="Generated city under a grey sky"><figcaption><b>A grey sky works.</b> We asked for a grey, foggy sky (aeolian), and it read back as aeolian.</figcaption><span class="try-label">Twinkle in aeolian</span><audio controls preload="none" src="assets/learned/twinkle_in_aeolian.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/twinkle_lydian.jpg" loading="lazy" alt="Generated city under a cloudy sky"><figcaption><b>A vivid blue sky does not.</b> We asked for a deep blue sky (lydian). The clouds and pale light read back as dorian.</figcaption><span class="try-label">What we asked for: lydian</span><audio controls preload="none" src="assets/learned/twinkle_in_lydian.m4a"></audio><span class="try-label">What came back: dorian</span><audio controls preload="none" src="assets/learned/twinkle_in_dorian.m4a"></audio></figure></div><p class="key">The Twinkle clips only show how each mode sounds. They are not read back from the images.</p>
+  </div>
+  <div class="lesson">
+    <span class="step-num">05</span>
+    <h3>ControlNet has to be firm, and it still improvises</h3>
+    <p class="mute">In an early test with 10 images per setting, 5 pointed back to the right melody at strength 0.6, and all 10 did at 1.0. Even then, ControlNet adds background buildings and merges neighbours of the same height. Leaving gaps between notes, making the lowest buildings taller, asking for no background buildings, and ignoring any that don't reach the ground line raised the contour match on our design tunes from 0.76 to 0.89. Long runs of one repeated note are still the weakest case.</p>
+    <div class="two"><figure class="box ex"><img src="assets/learned/ode_sil.png" loading="lazy" alt="Ode to Joy drawn as buildings"><figcaption><b>The input.</b> Ode to Joy as a silhouette.</figcaption><span class="try-label">The tune we put in</span><audio controls preload="none" src="assets/learned/ode_input.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/ode_0.6.jpg" loading="lazy" alt="Generated city at strength 0.6"><figcaption><b>Strength 0.6.</b> A nicer photo, but not our buildings. 5 of 10 images pointed back to the right melody, and this one did not.</figcaption><span class="try-label">Read back</span><audio controls preload="none" src="assets/learned/ode_0.6.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/ode_1.0.jpg" loading="lazy" alt="Generated city at strength 1.0"><figcaption><b>Strength 1.0.</b> The silhouette is back, with a few extra towers. 10 of 10.</figcaption><span class="try-label">Read back</span><audio controls preload="none" src="assets/learned/ode_1.0.m4a"></audio></figure><figure class="box ex"><img src="assets/learned/ode_1.4.jpg" loading="lazy" alt="Generated city at strength 1.4"><figcaption><b>Strength 1.4.</b> Follows the lines even more closely, and looks less like a real city. 10 of 10.</figcaption><span class="try-label">Read back</span><audio controls preload="none" src="assets/learned/ode_1.4.m4a"></audio></figure></div>
+  </div>
+  <p class="mute" style="font-size:16.5px;margin:0 0 16px"><b style="color:var(--ink)">What is still open:</b> our scores show how much of a skyline survives, not whether people enjoy the music, so a listening test is the next step. The rules were also set by hand, mostly on only 4 photos.</p>
 </section>
 
 </main>
 
+<script src="assets/learned/data.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 
@@ -645,7 +767,7 @@ CITIES.forEach(([id, name, split, mode, bpm]) => {
   el.className = "city"; el.dataset.split = split;
   el.innerHTML = `<div class="city-img"><img src="assets/s2m/${id}.jpg" alt="${name}" loading="lazy"></div>
     <div class="body"><b>${name}</b>
-      <div class="meta-line"><span>${SPLIT[split]}</span> · ${mode} · ${bpm} bpm</div>
+      <div class="meta-line"><span>${SPLIT[split]}</span>, ${mode}, ${bpm} bpm</div>
       <div class="seg-toggle"><button class="on" data-v="v4">Ours (v4)</button><button data-v="naive">Naive baseline</button></div>
       <audio controls preload="none" src="assets/s2m/${id}_v4.m4a"></audio>
     </div>`;
@@ -675,20 +797,38 @@ $$("#filters button").forEach(b => b.onclick = () => {
 $("#toggle-cities").onclick = () => { showAll = !showAll; updateCities(); };
 updateCities();
 
+// Interactive viewer (viewer/index.html?embed=<city> in an iframe): city tabs, height, one player at a time
+const vFrame = $("#viewer-frame");
+let vCity = "auckland";
+const tellViewer = m => vFrame.contentWindow.postMessage({ skyline: true, ...m }, "*");
+CITIES.forEach(([id, name]) => {
+  const b = document.createElement("button");
+  b.className = "tab-btn" + (id === vCity ? " on" : ""); b.textContent = name;
+  b.onclick = () => { $$("#viewer-tabs button").forEach(x => x.classList.toggle("on", x === b)); vCity = id; tellViewer({ city: id }); };
+  $("#viewer-tabs").appendChild(b);
+});
+addEventListener("message", e => {
+  if (e.source !== vFrame.contentWindow || !e.data || !e.data.skyline) return;
+  if (e.data.ready) tellViewer({ city: vCity });
+  if (e.data.height) vFrame.style.height = e.data.height + "px";
+  if (e.data.playing) $$("audio").forEach(a => a.pause());
+});
+document.addEventListener("play", () => tellViewer({ pause: true }), true);
+
 // 3. ControlNet Explorer
 const CNET = [
-  ["1. Loud · Canny","Loud · Canny","waveform route, one row","Fixed Prompt",[["loud__canny__s0.jpg","seed 0"],["loud__canny__s1.jpg","seed 1"]]],
-  ["2. Loud · Depth","Loud · Depth","grey level used as depth","Fixed Prompt",[["loud__depth__s0.jpg","seed 0"],["loud__depth__s1.jpg","seed 1"]]],
-  ["3. Bands · Canny","Bands · Canny","three frequency rows","Fixed Prompt",[["bands__canny__s0.jpg","seed 0"],["bands__canny__s1.jpg","seed 1"]]],
-  ["4. Bands · Depth","Bands · Depth","three frequency rows encoded as depth","Fixed Prompt",[["bands__depth__s0.jpg","seed 0"],["bands__depth__s1.jpg","seed 1"]]],
-  ["5. Note route · Canny","Note route · Canny","baseline: one building per pitched note","Baseline",[["notes__canny__s0.jpg","seed 0"],["notes__canny__s1.jpg","seed 1"]]],
-  ["6. Prompt from audio","Loud · Canny · prompt from the audio","\"…at dusk, …scattered clouds\"","Audio Prompt",[["loud__canny__mood.jpg","seed 0"]]]
+  ["1. Loud + Canny","Loud + Canny","waveform route, one row","Fixed Prompt",[["loud__canny__s0.jpg","seed 0"],["loud__canny__s1.jpg","seed 1"]]],
+  ["2. Loud + Depth","Loud + Depth","grey level used as depth","Fixed Prompt",[["loud__depth__s0.jpg","seed 0"],["loud__depth__s1.jpg","seed 1"]]],
+  ["3. Bands + Canny","Bands + Canny","three frequency rows","Fixed Prompt",[["bands__canny__s0.jpg","seed 0"],["bands__canny__s1.jpg","seed 1"]]],
+  ["4. Bands + Depth","Bands + Depth","three frequency rows encoded as depth","Fixed Prompt",[["bands__depth__s0.jpg","seed 0"],["bands__depth__s1.jpg","seed 1"]]],
+  ["5. Note route + Canny","Note route + Canny","baseline: one building per pitched note","Baseline",[["notes__canny__s0.jpg","seed 0"],["notes__canny__s1.jpg","seed 1"]]],
+  ["6. Prompt from audio","Loud + Canny, prompt from the audio","\"…at dusk, …scattered clouds\"","Audio Prompt",[["loud__canny__mood.jpg","seed 0"]]]
 ];
 
 const figHTML = imgs => imgs.map(([f, cap]) => `<figure><img src="assets/w2s/full_mix__${f}" loading="lazy" alt=""><figcaption>${cap}</figcaption></figure>`).join("");
 const renderCnet = idx => {
   const [, title, sub, tag, imgs] = CNET[idx];
-  $("#cnet-stage").innerHTML = `<div class="cnet-desc"><div><b class="serif" style="font-size:20px;font-weight:400">${title}</b><div class="mute" style="font-size:15px">${sub}</div></div><span class="cnet-tag" style="margin:0">${tag}</span></div><div class="two">${figHTML(imgs)}</div>`;
+  $("#cnet-stage").innerHTML = `<div class="cnet-desc"><div><b class="title" style="font-size:20px">${title}</b><div class="mute" style="font-size:15px">${sub}</div></div><span class="cnet-tag" style="margin:0">${tag}</span></div><div class="two">${figHTML(imgs)}</div>`;
 };
 
 const tabs = $("#cnet-tabs");
@@ -706,7 +846,7 @@ $("#cnet-all-btn").onclick = e => {
   e.target.textContent = viewAll ? "Back to tabbed view" : "View all 6 rows";
   if (!viewAll) return renderCnet(0);
   $("#cnet-stage").innerHTML = CNET.map(([, title, sub,, imgs]) =>
-    `<div class="all-row"><div><div class="serif" style="font-size:18.5px;margin-bottom:4px">${title}</div><span class="mute" style="font-size:14.5px">${sub}</span></div>${figHTML(imgs)}${imgs.length === 1 ? "<div></div>" : ""}</div>`
+    `<div class="all-row"><div><div class="title" style="font-size:18.5px;margin-bottom:4px">${title}</div><span class="mute" style="font-size:14.5px">${sub}</span></div>${figHTML(imgs)}${imgs.length === 1 ? "<div></div>" : ""}</div>`
   ).join("");
 };
 renderCnet(0);
@@ -741,9 +881,69 @@ TUNES.forEach(([k, name], i) => {
   $("#tune-tabs").appendChild(b);
 });
 tStage(TUNES[0][0]);
+
+// 5. What we learned (data: assets/learned/data.js, built by experiments/make_learned.py)
+// the melody under its photo: x = position in the photo, for the notes, the outline and the playhead
+const L = window.LEARNED, NS = "http://www.w3.org/2000/svg";
+$$(".walk").forEach(fig => {
+  const c = L[fig.dataset.city], v = fig.dataset.v, svg = fig.querySelector("svg"), N = c.naive.length;
+  const X = x => x / c.W * 1000, Y = m => 245 - (m - 45) / (86 - 45) * 235;
+  const add = (tag, at, tip) => {
+    const e = document.createElementNS(NS, tag);
+    Object.entries(at).forEach(([k, a]) => e.setAttribute(k, a));
+    if (tip) { const s = document.createElementNS(NS, "title"); s.textContent = tip; e.appendChild(s); }
+    return svg.appendChild(e);
+  };
+  const pts = c.naive.map((m, i) => `${(i / (N - 1) * 1000).toFixed(1)},${Y(m).toFixed(1)}`).join(" ");
+  add("polygon", { points: `0,260 ${pts} 1000,260`, fill: "#dcd7e6" });
+  if (v === "naive") add("polyline", { points: pts, fill: "none", stroke: "#4a2574", "stroke-width": 2, "vector-effect": "non-scaling-stroke" });
+  else c[v].forEach(n => add("rect", { x: X(n.x0), y: Y(n.midi) - 5, width: Math.max(X(n.x1 - n.x0) - 2, 3), height: 10, rx: 2, fill: n.landmark ? "#e4572e" : "#4a2574" },
+    ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"][n.midi % 12] + (Math.floor(n.midi / 12) - 1)));
+  const line = add("line", { y1: 0, y2: 260, stroke: "#e4572e", "stroke-width": 2, "vector-effect": "non-scaling-stroke", opacity: 0 });
+  // time -> x, as in the viewer
+  const a = fig.querySelector("audio"), mark = fig.querySelector("i"), end = v === "naive" ? c.naive_end : Math.max(...c[v].map(n => n.t1));
+  const knots = v === "naive" ? [[0, 0], [end, c.W]] : v === "v2" ? [[0, 0], [c.sweep, c.W]]
+    : [[0, 0], ...c[v].flatMap(n => [[n.t0, n.x0], [n.t1, n.x1]]), [end + 1.5, c.W]];
+  const at = t => {
+    for (let i = 1; i < knots.length; i++) if (t <= knots[i][0]) {
+      const [p, q] = [knots[i - 1], knots[i]];
+      return q[0] === p[0] ? q[1] : p[1] + (q[1] - p[1]) * (t - p[0]) / (q[0] - p[0]);
+    }
+    return c.W;
+  };
+  const draw = on => {
+    const x = at(a.currentTime);
+    line.setAttribute("x1", X(x)); line.setAttribute("x2", X(x)); line.setAttribute("opacity", on ? 1 : 0);
+    mark.style.left = x / c.W * 100 + "%"; mark.style.opacity = on ? 1 : 0;
+  };
+  const tick = () => { draw(!a.ended); if (!a.paused && !a.ended) requestAnimationFrame(tick); };
+  a.addEventListener("play", tick); a.addEventListener("seeked", () => draw(true)); a.addEventListener("ended", () => draw(false));
+});
+// brightness vs sky saturation of the 18 photos, on one shared scale
+const skyChart = () => {
+  const box = $("#sky-chart"), w = box.clientWidth - 48, narrow = w < 560, l = narrow ? 8 : 150, r = 16, top = narrow ? 30 : 12;
+  const X = s => l + s / .7 * (w - l - r), y1 = top + 46, y2 = y1 + (narrow ? 104 : 92), H = y2 + 74, fs = narrow ? 12 : 14;
+  const NAMED = ["Doha", "Sydney", "Shanghai"], cuts = [0, .1125, .2375, .3625, .4875, .7], modes = ["aeolian", "dorian", "mixolydian", "ionian", "lydian"];
+  const row = (y, key, name) => `<text x="${narrow ? l : 0}" y="${narrow ? y - 44 : y + 5}" font-size="${fs}" class="hi">${name}</text>
+    <line x1="${X(0)}" x2="${X(.7)}" y1="${y}" y2="${y}" stroke="#dfddd4"/>`
+    + [...L.sky].sort((a, b) => NAMED.includes(a.name) - NAMED.includes(b.name)).map(c => {
+      const hi = NAMED.includes(c.name), x = X(c[key]);
+      return `<g><title>${c.name}: ${name.toLowerCase()} ${c[key].toFixed(2)}${key === "sat" ? ", " + c.mode : ""}</title><circle cx="${x}" cy="${y}" r="13" fill="transparent"/>
+        <circle cx="${x}" cy="${y}" r="6.5" fill="${hi ? "#4a2574" : "#b3aec0"}" stroke="#fff" stroke-width="2"/>
+        ${hi ? `<text x="${x}" y="${narrow && key === "lum" && c.name === "Doha" ? y + 24 : y - 15}" text-anchor="middle" font-size="${fs}" class="hi">${c.name}</text>` : ""}</g>`;
+    }).join("");
+  box.innerHTML = `<svg width="${w}" height="${H}" role="img" aria-label="Brightness and sky saturation of the 18 photos. Brightness bunches between 0.43 and 0.69; saturation runs from 0.03 to 0.61.">`
+    + cuts.slice(1, -1).map(s => `<line x1="${X(s)}" x2="${X(s)}" y1="${y2 - 10}" y2="${y2 + 22}" stroke="#9c988e" stroke-dasharray="3 3"/>`).join("")
+    + modes.map((m, i) => `<text x="${(X(cuts[i]) + X(cuts[i + 1])) / 2}" y="${y2 + (narrow && i % 2 ? 46 : 30)}" text-anchor="middle" font-size="${narrow ? 11 : 13}">${m}</text>`).join("")
+    + [0, .2, .4, .6].map(s => `<text x="${X(s)}" y="${H - 4}" text-anchor="middle" font-size="12">${s}</text>`).join("")
+    + row(y1, "lum", "Brightness") + row(y2, "sat", "Sky saturation") + "</svg>"
+    + `<div class="key">Each dot is one of the 18 photos. The dashed lines show where the mode changes. Hover over a dot for the city.</div>`;
+};
+skyChart(); addEventListener("resize", skyChart);
+
 $("#tune-table").innerHTML = TUNES.map(([, name, nIn, nOut, r, ex]) =>
   `<tr${r < 0.7 || ex < 60 ? ' class="weak"' : ""}><td>${name}</td><td class="num">${nIn}</td><td class="num">${nOut}</td><td class="num">${r.toFixed(2)}</td><td class="num">${ex}%</td></tr>`).join("")
-  + `<tr><td><b>All 11 (totals · mean r · mean exact)</b></td><td class="num">174</td><td class="num">153</td><td class="num"><b>0.88</b></td><td class="num"><b>77%</b></td></tr>`;
+  + `<tr><td><b>All 11 (totals, mean r, mean exact)</b></td><td class="num">174</td><td class="num">153</td><td class="num"><b>0.88</b></td><td class="num"><b>77%</b></td></tr>`;
 </script>
 </body>
 </html>
